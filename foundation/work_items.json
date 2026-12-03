@@ -1,0 +1,62 @@
+[
+  {
+    "id": "G01",
+    "project": "GameOps AI",
+    "title": "합성 관측 입력·정상/이상 비교",
+    "status": "로컬 완료",
+    "acceptance": "활동 감소·재화 공급 변화와 정상 입력을 화면에서 비교",
+    "depends": "C01",
+    "evidence": "portfolio_validation_v14/gameops.png",
+    "common_prototype_status": "로컬 완료",
+    "independent_project_status": "개발 대기",
+    "note": "공통 시연에서 확인된 기능은 참고 근거일 뿐 독립 저장소의 완료로 계산하지 않음."
+  },
+  {
+    "id": "G02",
+    "project": "GameOps AI",
+    "title": "근거 보고·JSON 내보내기",
+    "status": "로컬 완료",
+    "acceptance": "event ID, 지표 정의, 불확실성, 동일 report ID 내보내기",
+    "depends": "G01",
+    "evidence": "portfolio_validation_v14/gameops_result.json",
+    "common_prototype_status": "로컬 완료",
+    "independent_project_status": "개발 대기",
+    "note": "공통 시연에서 확인된 기능은 참고 근거일 뿐 독립 저장소의 완료로 계산하지 않음."
+  },
+  {
+    "id": "G03",
+    "project": "GameOps AI",
+    "title": "실제 분석 Agent와 읽기 커넥터",
+    "status": "계정·모델 결정 필요",
+    "acceptance": "실제 읽기 전용 데이터에서 근거 보고·비용 상한·오답 평가",
+    "depends": "C04·대상 게임 접근",
+    "evidence": "미수행 / 현재 결정적 규칙",
+    "common_prototype_status": "계정·모델 결정 필요",
+    "independent_project_status": "개발 대기",
+    "note": "공통 시연에서 확인된 기능은 참고 근거일 뿐 독립 저장소의 완료로 계산하지 않음."
+  },
+  {
+    "id": "G04",
+    "project": "GameOps AI",
+    "title": "사용자 피드백·이력 제품 화면",
+    "status": "추가 구현",
+    "acceptance": "보고 간 비교·피드백·누가 언제 검토했는지 보관·재조회",
+    "depends": "C05·제품 흐름 합의",
+    "evidence": "현재 화면 결과 JSON 저장만 지원",
+    "common_prototype_status": "추가 구현",
+    "independent_project_status": "개발 대기",
+    "note": "공통 시연에서 확인된 기능은 참고 근거일 뿐 독립 저장소의 완료로 계산하지 않음."
+  },
+  {
+    "id": "G05",
+    "project": "GameOps AI",
+    "title": "운영자 파일럿",
+    "status": "사용자·고객 참여 필요",
+    "acceptance": "업무 시간·수정량·유용성·오탐을 비교하고 파일럿 결정",
+    "depends": "대상 사용자",
+    "evidence": "인터뷰/파일럿 계획만 준비",
+    "common_prototype_status": "사용자·고객 참여 필요",
+    "independent_project_status": "개발 대기",
+    "note": "공통 시연에서 확인된 기능은 참고 근거일 뿐 독립 저장소의 완료로 계산하지 않음."
+  }
+]

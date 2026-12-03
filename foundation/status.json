@@ -1,0 +1,10 @@
+{
+  "project": "GameOps AI",
+  "repository": "https://github.com/xo-yeon/gameops-ai",
+  "prepared_date_kst": "2026-12-03",
+  "phase": "foundation_only_application_not_started",
+  "data_source_count": 11,
+  "user_flow_review_required_before_implementation": true,
+  "parallel_product_development": false,
+  "common_existing_prototype": "https://github.com/xo-yeon/ai-portfolio-hub"
+}

@@ -1,0 +1,561 @@
+{
+  "schema_version": "portfolio-observations-1",
+  "source": "synthetic",
+  "users": [
+    {
+      "user_id": "U001",
+      "segment": "new"
+    },
+    {
+      "user_id": "U002",
+      "segment": "new"
+    },
+    {
+      "user_id": "U003",
+      "segment": "new"
+    },
+    {
+      "user_id": "U004",
+      "segment": "new"
+    },
+    {
+      "user_id": "U005",
+      "segment": "new"
+    },
+    {
+      "user_id": "U006",
+      "segment": "new"
+    }
+  ],
+  "until_tick": 604800,
+  "events": [
+    {
+      "event_id": "OBS_1",
+      "event_type": "session_started",
+      "virtual_tick": 100,
+      "user_id": "U001",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S0_0"
+      }
+    },
+    {
+      "event_id": "OBS_3",
+      "event_type": "session_started",
+      "virtual_tick": 100,
+      "user_id": "U002",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S0_1"
+      }
+    },
+    {
+      "event_id": "OBS_5",
+      "event_type": "session_started",
+      "virtual_tick": 100,
+      "user_id": "U003",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S0_2"
+      }
+    },
+    {
+      "event_id": "OBS_7",
+      "event_type": "session_started",
+      "virtual_tick": 100,
+      "user_id": "U004",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S0_3"
+      }
+    },
+    {
+      "event_id": "OBS_9",
+      "event_type": "session_started",
+      "virtual_tick": 100,
+      "user_id": "U005",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S0_4"
+      }
+    },
+    {
+      "event_id": "OBS_11",
+      "event_type": "session_started",
+      "virtual_tick": 100,
+      "user_id": "U006",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S0_5"
+      }
+    },
+    {
+      "event_id": "OBS_2",
+      "event_type": "currency_changed",
+      "virtual_tick": 200,
+      "user_id": "U001",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "T0_0",
+        "currency": "gold",
+        "delta": 20,
+        "balance_after": 1000,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "OBS_4",
+      "event_type": "currency_changed",
+      "virtual_tick": 200,
+      "user_id": "U002",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "T0_1",
+        "currency": "gold",
+        "delta": 20,
+        "balance_after": 1000,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "OBS_6",
+      "event_type": "currency_changed",
+      "virtual_tick": 200,
+      "user_id": "U003",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "T0_2",
+        "currency": "gold",
+        "delta": 20,
+        "balance_after": 1000,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "OBS_8",
+      "event_type": "currency_changed",
+      "virtual_tick": 200,
+      "user_id": "U004",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "T0_3",
+        "currency": "gold",
+        "delta": 20,
+        "balance_after": 1000,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "OBS_10",
+      "event_type": "currency_changed",
+      "virtual_tick": 200,
+      "user_id": "U005",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "T0_4",
+        "currency": "gold",
+        "delta": 20,
+        "balance_after": 1000,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "OBS_12",
+      "event_type": "currency_changed",
+      "virtual_tick": 200,
+      "user_id": "U006",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "T0_5",
+        "currency": "gold",
+        "delta": 20,
+        "balance_after": 1000,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "OBS_13",
+      "event_type": "session_started",
+      "virtual_tick": 86500,
+      "user_id": "U001",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S1_0"
+      }
+    },
+    {
+      "event_id": "OBS_15",
+      "event_type": "session_started",
+      "virtual_tick": 86500,
+      "user_id": "U002",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S1_1"
+      }
+    },
+    {
+      "event_id": "OBS_17",
+      "event_type": "session_started",
+      "virtual_tick": 86500,
+      "user_id": "U003",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S1_2"
+      }
+    },
+    {
+      "event_id": "OBS_19",
+      "event_type": "session_started",
+      "virtual_tick": 86500,
+      "user_id": "U004",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S1_3"
+      }
+    },
+    {
+      "event_id": "OBS_21",
+      "event_type": "session_started",
+      "virtual_tick": 86500,
+      "user_id": "U005",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S1_4"
+      }
+    },
+    {
+      "event_id": "OBS_23",
+      "event_type": "session_started",
+      "virtual_tick": 86500,
+      "user_id": "U006",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S1_5"
+      }
+    },
+    {
+      "event_id": "OBS_14",
+      "event_type": "currency_changed",
+      "virtual_tick": 86600,
+      "user_id": "U001",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "T1_0",
+        "currency": "gold",
+        "delta": 20,
+        "balance_after": 1000,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "OBS_16",
+      "event_type": "currency_changed",
+      "virtual_tick": 86600,
+      "user_id": "U002",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "T1_1",
+        "currency": "gold",
+        "delta": 20,
+        "balance_after": 1000,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "OBS_18",
+      "event_type": "currency_changed",
+      "virtual_tick": 86600,
+      "user_id": "U003",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "T1_2",
+        "currency": "gold",
+        "delta": 20,
+        "balance_after": 1000,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "OBS_20",
+      "event_type": "currency_changed",
+      "virtual_tick": 86600,
+      "user_id": "U004",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "T1_3",
+        "currency": "gold",
+        "delta": 20,
+        "balance_after": 1000,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "OBS_22",
+      "event_type": "currency_changed",
+      "virtual_tick": 86600,
+      "user_id": "U005",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "T1_4",
+        "currency": "gold",
+        "delta": 20,
+        "balance_after": 1000,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "OBS_24",
+      "event_type": "currency_changed",
+      "virtual_tick": 86600,
+      "user_id": "U006",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "T1_5",
+        "currency": "gold",
+        "delta": 20,
+        "balance_after": 1000,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "OBS_25",
+      "event_type": "session_started",
+      "virtual_tick": 172900,
+      "user_id": "U001",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S2_0"
+      }
+    },
+    {
+      "event_id": "OBS_27",
+      "event_type": "session_started",
+      "virtual_tick": 172900,
+      "user_id": "U002",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S2_1"
+      }
+    },
+    {
+      "event_id": "OBS_29",
+      "event_type": "session_started",
+      "virtual_tick": 172900,
+      "user_id": "U003",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S2_2"
+      }
+    },
+    {
+      "event_id": "OBS_31",
+      "event_type": "session_started",
+      "virtual_tick": 172900,
+      "user_id": "U004",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S2_3"
+      }
+    },
+    {
+      "event_id": "OBS_33",
+      "event_type": "session_started",
+      "virtual_tick": 172900,
+      "user_id": "U005",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S2_4"
+      }
+    },
+    {
+      "event_id": "OBS_35",
+      "event_type": "session_started",
+      "virtual_tick": 172900,
+      "user_id": "U006",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S2_5"
+      }
+    },
+    {
+      "event_id": "OBS_26",
+      "event_type": "currency_changed",
+      "virtual_tick": 173000,
+      "user_id": "U001",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "T2_0",
+        "currency": "gold",
+        "delta": 20,
+        "balance_after": 1000,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "OBS_28",
+      "event_type": "currency_changed",
+      "virtual_tick": 173000,
+      "user_id": "U002",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "T2_1",
+        "currency": "gold",
+        "delta": 20,
+        "balance_after": 1000,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "OBS_30",
+      "event_type": "currency_changed",
+      "virtual_tick": 173000,
+      "user_id": "U003",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "T2_2",
+        "currency": "gold",
+        "delta": 20,
+        "balance_after": 1000,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "OBS_32",
+      "event_type": "currency_changed",
+      "virtual_tick": 173000,
+      "user_id": "U004",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "T2_3",
+        "currency": "gold",
+        "delta": 20,
+        "balance_after": 1000,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "OBS_34",
+      "event_type": "currency_changed",
+      "virtual_tick": 173000,
+      "user_id": "U005",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "T2_4",
+        "currency": "gold",
+        "delta": 20,
+        "balance_after": 1000,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "OBS_36",
+      "event_type": "currency_changed",
+      "virtual_tick": 173000,
+      "user_id": "U006",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "T2_5",
+        "currency": "gold",
+        "delta": 20,
+        "balance_after": 1000,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "OBS_37",
+      "event_type": "session_started",
+      "virtual_tick": 259300,
+      "user_id": "U001",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S3_0"
+      }
+    },
+    {
+      "event_id": "OBS_38",
+      "event_type": "currency_changed",
+      "virtual_tick": 259400,
+      "user_id": "U001",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "T3_0",
+        "currency": "gold",
+        "delta": 400,
+        "balance_after": 1000,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "OBS_39",
+      "event_type": "session_started",
+      "virtual_tick": 345700,
+      "user_id": "U001",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S4_0"
+      }
+    },
+    {
+      "event_id": "OBS_40",
+      "event_type": "currency_changed",
+      "virtual_tick": 345800,
+      "user_id": "U001",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "T4_0",
+        "currency": "gold",
+        "delta": 400,
+        "balance_after": 1000,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "OBS_41",
+      "event_type": "session_started",
+      "virtual_tick": 432100,
+      "user_id": "U001",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S5_0"
+      }
+    },
+    {
+      "event_id": "OBS_42",
+      "event_type": "currency_changed",
+      "virtual_tick": 432200,
+      "user_id": "U001",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "T5_0",
+        "currency": "gold",
+        "delta": 400,
+        "balance_after": 1000,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "OBS_43",
+      "event_type": "session_started",
+      "virtual_tick": 518500,
+      "user_id": "U001",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S6_0"
+      }
+    },
+    {
+      "event_id": "OBS_44",
+      "event_type": "currency_changed",
+      "virtual_tick": 518600,
+      "user_id": "U001",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "T6_0",
+        "currency": "gold",
+        "delta": 400,
+        "balance_after": 1000,
+        "source": "quest"
+      }
+    }
+  ]
+}

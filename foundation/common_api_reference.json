@@ -1,0 +1,73 @@
+{
+  "project": "GameOps AI",
+  "status": "reference_to_existing_common_prototype_not_independent_service",
+  "endpoints": [
+    {
+      "method": "POST",
+      "route": "/v1/simulation/runs",
+      "scope": "operate",
+      "fields": [
+        "seed"
+      ],
+      "description": "Create deterministic synthetic initial state"
+    },
+    {
+      "method": "GET",
+      "route": "/v1/events",
+      "scope": "read",
+      "fields": [],
+      "description": "Query run_id, after_seq, limit; current timeline observations only"
+    },
+    {
+      "method": "GET",
+      "route": "/v1/metrics/daily",
+      "scope": "read",
+      "fields": [],
+      "description": "Query run_id; UTC DAU, source/sink, errors; partial day marked"
+    },
+    {
+      "method": "POST",
+      "route": "/v1/agent-runs",
+      "scope": "execution.open",
+      "fields": [
+        "agent_id",
+        "config_version",
+        "run_id",
+        "expected_epoch"
+      ],
+      "description": "Open bounded local mock execution; immutable configuration and timeline"
+    },
+    {
+      "method": "POST",
+      "route": "/v1/agent-runs/:agent_run_id/report",
+      "scope": "execution.report",
+      "fields": [
+        "product"
+      ],
+      "optionalFields": [
+        "source_stream_id",
+        "as_of_tick"
+      ],
+      "description": "Budgeted deterministic read-only report with event citations; no model or recovery action"
+    },
+    {
+      "method": "POST",
+      "route": "/v1/observation-streams",
+      "scope": "observation.write",
+      "fields": [
+        "run_id",
+        "expected_epoch",
+        "users",
+        "source"
+      ],
+      "description": "Create separate synthetic observation replay stream, never mutate game wallets"
+    },
+    {
+      "method": "GET",
+      "route": "/v1/reports/:report_id",
+      "scope": "observation.read",
+      "fields": [],
+      "description": "Read immutable observation report in own tenant/domain"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "schema_version": "project-data-contract-foundation-1",
+  "project": "GameOps AI",
+  "status": "design_reference_not_new_implementation",
+  "data_types": [
+    "합성 세션·재화 이벤트",
+    "DAU·재화 source/sink 정의",
+    "이벤트/업데이트 맥락",
+    "외부 공개 동향은 내부 유저 데이터와 별개"
+  ],
+  "inputs_must_exclude": [
+    "api_keys",
+    "personal_identifiers",
+    "patient_records",
+    "evaluator_answers",
+    "generator_seed"
+  ],
+  "input_output_flow": [
+    "합성 또는 허용된 읽기 데이터 입력",
+    "필드·중복·가상 날짜 검증",
+    "활동/경제 지표 계산",
+    "이상 후보와 근거 event ID 보고",
+    "사람이 결과를 검토하고 피드백"
+  ],
+  "storage_layers": [
+    "01_raw",
+    "02_synthetic",
+    "05_curated",
+    "03_evaluation",
+    "04_operations",
+    "06_feedback"
+  ],
+  "separation": "Synthetic observations are separate from live wallet state; evaluator answers remain outside runtime input.",
+  "unimplemented_product_outputs": [
+    "Actual LLM/Agent product output"
+  ],
+  "common_runtime_contract_version": "0.14.0",
+  "shared_common_repository": "https://github.com/xo-yeon/ai-portfolio-hub"
+}

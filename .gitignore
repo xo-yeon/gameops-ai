@@ -1,0 +1,10 @@
+.env
+.env.*
+*.key
+*.pem
+secrets.json
+node_modules/
+.local/
+raw/
+evaluator_only/
+*.sqlite*
