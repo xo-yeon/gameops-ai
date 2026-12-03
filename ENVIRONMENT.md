@@ -56,3 +56,7 @@ gameops-foundation은 Codex에서 $gameops-foundation, Claude Code에서 /gameop
 이번에는 문서/import/스킬 경로와 독립 checkout을 검증합니다. 이 PC에서 Claude CLI 실행/인증을 테스트하거나 Claude 앱을 설치한 것은 아닙니다.
 
 공식 참고: [Claude 프로젝트 지침](https://code.claude.com/docs/en/memory), [Claude 프로젝트 스킬](https://code.claude.com/docs/en/skills).
+
+## AI API·공유 예산
+
+[AI_STACK.md](AI_STACK.md)에 무료 주력/유료 품질 검토 선택과 **네 프로젝트 합산 월3만원** 예산을 기록했습니다. 실제 계정 한도·과금 연결과 한도 집행 코드는 아직 준비하지 않았습니다. 모델 선택이 필요한 작업은 이 문서부터 확인하세요.

@@ -1,0 +1,109 @@
+{
+  "schema_version": "portfolio-ai-budget-choice-1",
+  "checked_date_kst": "2026-12-03",
+  "decision": "free_first_selective_paid_quality_review",
+  "budget": {
+    "user_approved_monthly_total_krw": 30000,
+    "scope": "All four projects combined; not30000 per repository",
+    "paid_service_spend_target_krw": 20000,
+    "fee_fx_reserve_krw": 10000,
+    "required_before_paid_execution": "Shared spend accounting and provider-side limit/credit/auto-reload checks; stop when total budget cannot be established",
+    "runtime_enforcement_implemented": false,
+    "paid_calls_performed": 0,
+    "api_credentials_configured": false
+  },
+  "models": {
+    "primary": {
+      "provider": "Google Gemini Developer API",
+      "id": "gemini-4-hydrogen",
+      "tier": "Free quota only",
+      "account_free_access_verified": false
+    },
+    "lightweight_candidate": {
+      "provider": "Google Gemini Developer API",
+      "id": "gemini-3.5-flash-lite",
+      "status": "Optional cheap/free alternative, not automatic fallback"
+    },
+    "quality_review": {
+      "provider": "Anthropic Claude API",
+      "id": "claude-sonnet-5-5",
+      "status": "Selective paid comparisons after account/usage controls are ready",
+      "standard_usd_per_million_input": 2,
+      "standard_usd_per_million_output": 10
+    },
+    "embedding": {
+      "provider": "Google Gemini Developer API",
+      "id": "gemini-embedding-2",
+      "tier": "Free quota only when actually needed"
+    }
+  },
+  "alternatives": {
+    "groq": "Free tier exists but an extra account/integration is not needed initially; leave unconfigured",
+    "claude_haiku_5_5": "Cheaper paid classification/extraction option if later workload justifies it; do not add immediately",
+    "openai": "Use existing eligible subscriber credits if available; no new paid subscription solely for API credits",
+    "ollama": "Local execution possible, but current16GiB RAM/2GiB GPU has limited headroom; no model downloaded, speed not measured"
+  },
+  "privacy": {
+    "free_cloud_input": "Only public or disclosure-approved synthetic materials; no confidential/customer/personal/patient records",
+    "bio": "Public research retrieval only; no clinical use, medical advice, incidence/causality or approval determination"
+  },
+  "guardrails": [
+    "No automatic Free-to-Paid upgrade or billing attachment",
+    "On free quota errors: stop/queue/cache rather than silently charge",
+    "No default paid search grounding, hosted vector DB, fine-tuning, autonomous agent loops or parallel full-document calls",
+    "Cache by input and configuration; deduplicate requests and cap output/retries",
+    "Do not treat a paid model as independent ground truth or expert review",
+    "Document price/rate/quota and FX/taxes before actual paid execution"
+  ],
+  "sources": {
+    "gemini_pricing": "https://aistudio.google.com/docs/pricing",
+    "gemini_quotas": "https://aistudio.google.com/docs/rate-limits",
+    "gemini_terms": "https://aistudio.google.com/docs/terms",
+    "sonnet": "https://platform.claude.com/docs/en/models/sonnet-5-5/overview",
+    "haiku": "https://platform.claude.com/docs/en/models/haiku-5-5/overview",
+    "groq": "https://console.groq.com/docs/rate-limits",
+    "ollama": "https://docs.ollama.com/faq",
+    "openai_subscriber_credits": "https://developers.openai.com/api/docs/guides/chatgpt-api-credits",
+    "claude_subscriber_credits": "https://platform.claude.com/docs/en/about-claude/api-credits-for-subscribers"
+  },
+  "project_roles": {
+    "ai-portfolio-hub": {
+      "project": "공통 기반",
+      "free": "모든 프로젝트의 공개·합성 예제 설명/보고",
+      "paid": "각 프로젝트가 정한 어려운 사례의 비교·검토",
+      "local": "원본/정답 분리·집계·출처 검증·재현 평가",
+      "embedding": "문서 검색이 필요할 때만 Gemini Embedding 2 무료 한도"
+    },
+    "gameops-ai": {
+      "project": "GameOps AI",
+      "free": "코드로 계산한 활동/경제 지표를 근거와 함께 설명",
+      "paid": "복수 이상 후보가 엮인 사례의 해석 비교·최종 시연 보고 다듬기",
+      "local": "Node/SQL로 지표·기간·정상/이상 후보·근거 event ID 계산",
+      "embedding": "첫 MVP에서는 불필요; 이벤트/지표 구조 검색부터"
+    },
+    "loregraph": {
+      "project": "LoreGraph",
+      "free": "공개해도 되는 자체 창작 설정의 관계 추출·근거 답변 초안",
+      "paid": "애매한 표현·버전·기간이 섞인 설정 충돌 후보 비교",
+      "local": "문서 ID/버전/반열림 유효기간 검증, 처음에는 키워드·구조형 검색",
+      "embedding": "키워드 검색 한계 확인 후 Gemini Embedding 2 무료 한도로 단락 검색"
+    },
+    "qa-sentinel": {
+      "project": "QA Sentinel",
+      "free": "노출 제거한 로컬 실패 로그·응답·화면의 요약과 분류 초안",
+      "paid": "복잡한 실패 묶음의 원인 가설·추가 재현 절차 비교",
+      "local": "Playwright/실제 응답으로 재현·회귀 확인; 모델이 승인/복구 실행을 결정하지 않음",
+      "embedding": "첫 MVP에서는 불필요; 재현 ID·오류·trace로 검색"
+    },
+    "bioguard-ai": {
+      "project": "BioGuard AI",
+      "free": "허용된 공개 집계/라벨의 출처 있는 구절 검색·연구용 설명",
+      "paid": "인용된 원문과 답변 간 의미·누락 비교; 전문가 검토를 대체하지 않음",
+      "local": "BioGuard 전용 문서 저장·키워드 검색·출처/버전/날짜 검증; 게임과 분리",
+      "embedding": "권리 허용 공개 자료만 Gemini Embedding 2 무료 한도로 색인"
+    }
+  },
+  "quality_comparison_performed": false,
+  "project": "GameOps AI",
+  "project_slug": "gameops-ai"
+}

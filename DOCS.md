@@ -21,3 +21,7 @@
 Codex: [AGENTS.md](AGENTS.md)와 [.agents 스킬](.agents/skills/gameops-foundation/SKILL.md). Claude Code: [CLAUDE.md](CLAUDE.md)와 [.claude 스킬](.claude/skills/gameops-foundation/SKILL.md).
 
 [프로젝트 작업 기록](WORKLOG.md)을 갱신하고 이 저장소의 첫 기능부터 진행합니다. 프로젝트를 선택하고 흐름을 확인한 구현 요청은 진행할 수 있으며, '개발 대기'는 현재 구현 상태를 설명하는 말입니다.
+
+## AI API·공유 예산
+
+[AI_STACK.md](AI_STACK.md)에 무료 주력/유료 품질 검토 선택과 **네 프로젝트 합산 월3만원** 예산을 기록했습니다. 실제 계정 한도·과금 연결과 한도 집행 코드는 아직 준비하지 않았습니다. 모델 선택이 필요한 작업은 이 문서부터 확인하세요.
