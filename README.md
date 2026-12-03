@@ -33,3 +33,9 @@
 - 데이터 파일은 기존 Google Drive의 원본/합성/정제/평가/운영/피드백 폴더를 사용합니다.
 
 활동 감소는 리텐션·이탈 원인의 증명이 아닙니다. 재화 공급 증가는 가격 인플레이션의 증명이 아닙니다.
+
+## 기획·에이전트·환경 문서
+
+[전체 문서 순서](DOCS.md) · [기획](PROJECT.md) · [구조](ARCHITECTURE.md) · [환경](ENVIRONMENT.md) · [에이전트 지침](AGENTS.md) · [스킬](SKILLS.md) · [플러그인](INTEGRATIONS.md) · [현재 상태](STATUS.md)
+
+전용 스킬: [gameops-foundation](.agents/skills/gameops-foundation/SKILL.md). 현재는 문서/스킬 설정 단계이며 독립 앱 구현은 대기입니다.

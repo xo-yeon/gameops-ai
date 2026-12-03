@@ -1,0 +1,6 @@
+interface:
+  display_name: "GameOps AI 기반 안내"
+  short_description: "GameOps AI의 자료·데이터 규칙·근거를 지키며 한 기능씩 진행하기"
+  default_prompt: "$gameops-foundation로 GameOps AI의 현재 기획·환경·입력과 결과 흐름부터 확인해 주세요."
+policy:
+  allow_implicit_invocation: true

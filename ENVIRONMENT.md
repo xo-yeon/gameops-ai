@@ -1,0 +1,48 @@
+# GameOps AI 환경
+
+기준일2026-12-03. **이 독립 저장소는 문서·설계·스킬만 있고 실행할 앱은 없습니다.**
+
+## 현재 확인한 환경
+
+| 항목 | 확인 상태 | 이 저장소에서의 의미 |
+|---|---|---|
+| Windows / PowerShell | 현재 작업 환경 | 파일·Git·문서 관리 |
+| Git | 2.43.0.windows.1 실행 확인 | 비공개 remote main과 로컬 commit 대조 가능 |
+| Node.js | 22.17.0 실행 확인 | 기존 공통 시연 환경. 독립 앱의 기술 선택을 확정한 것은 아님 |
+| Python | Codex 번들3.12.16 실행 확인 | 선택적 자료/문서 작업용. 기본 터미널 python 명령은 별도 확인 필요 |
+| Playwright / JSZip | 공통 QA 환경의1.62.1 /3.10.1 사용 기록 | 각 독립 저장소에 설치한 런타임 의존성이 아님 |
+| 모델 API 키 | 이 저장소에 저장하지 않음 | 실제 LLM 연동 미착수 |
+| 운영 DB·클라우드 | 독립 제품용 생성 없음 | 비용·계정·데이터 범위 결정 후 별도 작업 |
+
+## 지금 필요한 것
+
+Markdown은 GitHub나 편집기에서 읽으면 됩니다. Git 변경 상태와 문서 차이는 아래처럼 확인할 수 있습니다.
+
+```text
+git status --short
+git diff --check
+```
+
+여기에는 package.json이나 requirements.txt, npm test 대상 앱이 없습니다. 기존 공통 시연의 명령을 이 독립 저장소에서 실행하지 마세요.
+
+## 나중에 결정할 환경
+
+- 실제 구현 언어·프레임워크·DB·모델 공급자 또는 로컬 모델
+- 실제 데이터의 읽기 권한·원본 보관·삭제·평가 분리
+- Agent/도구 권한, 모델 비용 상한, 필요한 테스트 도구
+
+SimPy/Faker/Locust/OpenTelemetry/LangGraph/MCP는 카탈로그나 설계에 있다는 이유로 이 프로젝트에 설치·연결됐다고 간주하지 않습니다. 현재 독립 프로젝트의 의존성으로 설치·고정하지 않았습니다.
+
+## 스킬 위치
+
+이 저장소의 전용 스킬은 [.agents/skills/gameops-foundation/SKILL.md](.agents/skills/gameops-foundation/SKILL.md)에 있습니다. 해당 저장소를 작업 폴더로 연 다음 턴부터 사용할 수 있습니다. 현재 프로젝트 없는 채팅에서 모든 하위 저장소의 스킬이 전역으로 노출되는 구성은 아닙니다.
+
+스킬이 보이지 않으면 [AGENTS.md](AGENTS.md)의 경로로 파일을 직접 읽고, 필요하면 Codex를 다시 열어 확인합니다. 사용자 전역 모델·권한·MCP 설정은 변경하지 않았습니다.
+
+공식 근거: [스킬 위치/동작](https://learn.chatgpt.com/docs/build-skills) · [AGENTS.md 지침](https://developers.openai.com/codex/guides/agents-md)
+
+[스킬](SKILLS.md) · [플러그인/연결](INTEGRATIONS.md)
+
+## 이번 설정 검증 도구
+
+공식 스킬 구조 검증기에 필요한 PyYAML6.0.4를 작업 공간의 검증 전용 폴더에 추가했습니다. 사용자 전역 Python이나 독립 앱 의존성은 변경하지 않았습니다. 실제 설치 범위와 해시는 설정 검증 보고서에 기록했습니다.
