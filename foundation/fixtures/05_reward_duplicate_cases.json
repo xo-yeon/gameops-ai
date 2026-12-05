@@ -1,0 +1,272 @@
+{
+  "schema_version": "portfolio-observations-1",
+  "source": "synthetic",
+  "dataset_label": "05 · 보상 중복 검토 4종 합성 예시 (정상 지급 / 로그만 중복 / 실제 중복 지급 / 기록 부족)",
+  "epoch_start_utc": "2026-11-10T00:00:00Z",
+  "until_tick": 432000,
+  "users": [
+    { "user_id": "u_normal", "segment": "regular" },
+    { "user_id": "u_retry", "segment": "regular" },
+    { "user_id": "u_dup", "segment": "returning" },
+    { "user_id": "u_missing", "segment": "regular" }
+  ],
+  "annotations": [
+    {
+      "annotation_id": "ann_rwd_01",
+      "type": "event",
+      "virtual_tick": 172800,
+      "label": "주간 보스 보상 우편 지급 시작",
+      "game_version": "1.2.0"
+    }
+  ],
+  "events": [
+    {
+      "event_id": "ev_rwd_001",
+      "event_type": "session_started",
+      "virtual_tick": 3600,
+      "user_id": "u_normal",
+      "game_version": "1.2.0",
+      "payload": { "session_id": "s_norm_0" }
+    },
+    {
+      "event_id": "ev_rwd_002",
+      "event_type": "currency_changed",
+      "virtual_tick": 3700,
+      "user_id": "u_normal",
+      "game_version": "1.2.0",
+      "payload": {
+        "transaction_id": "tx_norm_init",
+        "currency": "gold",
+        "delta": 1000,
+        "balance_after": 1000,
+        "source": "starting_grant"
+      }
+    },
+    {
+      "event_id": "ev_rwd_003",
+      "event_type": "currency_changed",
+      "virtual_tick": 14400,
+      "user_id": "u_normal",
+      "game_version": "1.2.0",
+      "payload": {
+        "transaction_id": "tx_norm_quest_1",
+        "currency": "gold",
+        "delta": 500,
+        "balance_after": 1500,
+        "source": "daily_quest_reward"
+      }
+    },
+    {
+      "event_id": "ev_rwd_004",
+      "event_type": "currency_changed",
+      "virtual_tick": 21600,
+      "user_id": "u_normal",
+      "game_version": "1.2.0",
+      "payload": {
+        "transaction_id": "tx_norm_shop_1",
+        "currency": "gold",
+        "delta": -200,
+        "balance_after": 1300,
+        "source": "potion_shop"
+      }
+    },
+    {
+      "event_id": "ev_rwd_005",
+      "event_type": "currency_changed",
+      "virtual_tick": 32400,
+      "user_id": "u_normal",
+      "game_version": "1.2.0",
+      "payload": {
+        "transaction_id": "tx_norm_quest_2",
+        "currency": "gold",
+        "delta": 500,
+        "balance_after": 1800,
+        "source": "daily_quest_reward"
+      }
+    },
+
+    {
+      "event_id": "ev_rwd_101",
+      "event_type": "session_started",
+      "virtual_tick": 90000,
+      "user_id": "u_retry",
+      "game_version": "1.2.0",
+      "payload": { "session_id": "s_retry_1" }
+    },
+    {
+      "event_id": "ev_rwd_102",
+      "event_type": "currency_changed",
+      "virtual_tick": 90200,
+      "user_id": "u_retry",
+      "game_version": "1.2.0",
+      "payload": {
+        "transaction_id": "tx_retry_init",
+        "currency": "gold",
+        "delta": 1000,
+        "balance_after": 1000,
+        "source": "starting_grant"
+      }
+    },
+    {
+      "event_id": "ev_rwd_103",
+      "event_type": "currency_changed",
+      "virtual_tick": 180000,
+      "user_id": "u_retry",
+      "game_version": "1.2.0",
+      "payload": {
+        "transaction_id": "tx_retry_boss_01",
+        "currency": "gold",
+        "delta": 800,
+        "balance_after": 1800,
+        "source": "boss_clear_reward"
+      }
+    },
+    {
+      "event_id": "ev_rwd_104",
+      "event_type": "currency_changed",
+      "virtual_tick": 180003,
+      "user_id": "u_retry",
+      "game_version": "1.2.0",
+      "payload": {
+        "transaction_id": "tx_retry_boss_01",
+        "currency": "gold",
+        "delta": 800,
+        "balance_after": 1800,
+        "source": "boss_clear_reward"
+      }
+    },
+    {
+      "event_id": "ev_rwd_105",
+      "event_type": "currency_changed",
+      "virtual_tick": 183600,
+      "user_id": "u_retry",
+      "game_version": "1.2.0",
+      "payload": {
+        "transaction_id": "tx_retry_shop_01",
+        "currency": "gold",
+        "delta": -300,
+        "balance_after": 1500,
+        "source": "upgrade_shop"
+      }
+    },
+
+    {
+      "event_id": "ev_rwd_201",
+      "event_type": "session_started",
+      "virtual_tick": 176400,
+      "user_id": "u_dup",
+      "game_version": "1.2.0",
+      "payload": { "session_id": "s_dup_2" }
+    },
+    {
+      "event_id": "ev_rwd_202",
+      "event_type": "currency_changed",
+      "virtual_tick": 176500,
+      "user_id": "u_dup",
+      "game_version": "1.2.0",
+      "payload": {
+        "transaction_id": "tx_dup_init",
+        "currency": "gold",
+        "delta": 1000,
+        "balance_after": 1000,
+        "source": "starting_grant"
+      }
+    },
+    {
+      "event_id": "ev_rwd_203",
+      "event_type": "currency_changed",
+      "virtual_tick": 187200,
+      "user_id": "u_dup",
+      "game_version": "1.2.0",
+      "payload": {
+        "transaction_id": "tx_dup_mail_01",
+        "currency": "gold",
+        "delta": 1000,
+        "balance_after": 2000,
+        "source": "event_mail_reward"
+      }
+    },
+    {
+      "event_id": "ev_rwd_204",
+      "event_type": "currency_changed",
+      "virtual_tick": 187212,
+      "user_id": "u_dup",
+      "game_version": "1.2.0",
+      "payload": {
+        "transaction_id": "tx_dup_mail_02",
+        "currency": "gold",
+        "delta": 1000,
+        "balance_after": 3000,
+        "source": "event_mail_reward"
+      }
+    },
+    {
+      "event_id": "ev_rwd_205",
+      "event_type": "currency_changed",
+      "virtual_tick": 190800,
+      "user_id": "u_dup",
+      "game_version": "1.2.0",
+      "payload": {
+        "transaction_id": "tx_dup_shop_01",
+        "currency": "gold",
+        "delta": -400,
+        "balance_after": 2600,
+        "source": "cosmetic_shop"
+      }
+    },
+
+    {
+      "event_id": "ev_rwd_301",
+      "event_type": "session_started",
+      "virtual_tick": 262800,
+      "user_id": "u_missing",
+      "game_version": "1.2.0",
+      "payload": { "session_id": "s_miss_3" }
+    },
+    {
+      "event_id": "ev_rwd_302",
+      "event_type": "currency_changed",
+      "virtual_tick": 263000,
+      "user_id": "u_missing",
+      "game_version": "1.2.0",
+      "payload": {
+        "transaction_id": "tx_miss_raid_01",
+        "currency": "gold",
+        "delta": 600,
+        "balance_after": 1600,
+        "source": "raid_reward"
+      }
+    },
+    {
+      "event_id": "ev_rwd_303",
+      "event_type": "currency_changed",
+      "virtual_tick": 263025,
+      "user_id": "u_missing",
+      "game_version": "1.2.0",
+      "payload": {
+        "transaction_id": "tx_miss_raid_02",
+        "currency": "gold",
+        "delta": 600,
+        "balance_after": 1950,
+        "source": "raid_reward"
+      }
+    },
+
+    {
+      "event_id": "ev_rwd_401",
+      "event_type": "session_started",
+      "virtual_tick": 350000,
+      "user_id": "u_normal",
+      "game_version": "1.2.0",
+      "payload": { "session_id": "s_norm_4" }
+    },
+    {
+      "event_id": "ev_rwd_402",
+      "event_type": "session_started",
+      "virtual_tick": 351000,
+      "user_id": "u_retry",
+      "game_version": "1.2.0",
+      "payload": { "session_id": "s_retry_4" }
+    }
+  ]
+}

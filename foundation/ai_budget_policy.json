@@ -12,6 +12,14 @@
     "paid_calls_performed": 0,
     "api_credentials_configured": false
   },
+  "project_override": {
+    "date": "2026-12-05",
+    "project": "gameops-ai",
+    "first_provider": "Anthropic Claude API",
+    "model": "claude-sonnet-5-5",
+    "monthly_cap_krw": 5000,
+    "paid_enabled_by_default": false
+  },
   "models": {
     "primary": {
       "provider": "Google Gemini Developer API",

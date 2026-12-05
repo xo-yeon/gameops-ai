@@ -1,0 +1,1515 @@
+{
+  "schema_version": "portfolio-observations-1",
+  "source": "synthetic",
+  "dataset_label": "03 Data Quality Edge Cases (Retry Dup, Business Reward Dup, Ledger Drift, Partial Day)",
+  "epoch_start_utc": "2026-12-01T00:00:00Z",
+  "until_tick": 561600,
+  "users": [
+    {
+      "user_id": "U001",
+      "segment": "new"
+    },
+    {
+      "user_id": "U002",
+      "segment": "new"
+    },
+    {
+      "user_id": "U003",
+      "segment": "new"
+    },
+    {
+      "user_id": "U004",
+      "segment": "returning"
+    },
+    {
+      "user_id": "U005",
+      "segment": "returning"
+    },
+    {
+      "user_id": "U006",
+      "segment": "returning"
+    }
+  ],
+  "annotations": [
+    {
+      "annotation_id": "ANN_MAINT_D4",
+      "type": "maintenance",
+      "virtual_tick": 345660,
+      "label": "Hotfix Restart Window"
+    }
+  ],
+  "events": [
+    {
+      "event_id": "QLT_1",
+      "event_type": "session_started",
+      "virtual_tick": 100,
+      "user_id": "U001",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_QLT_0_0"
+      }
+    },
+    {
+      "event_id": "QLT_2",
+      "event_type": "currency_changed",
+      "virtual_tick": 300,
+      "user_id": "U001",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SUP_0_0",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1100,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "QLT_3",
+      "event_type": "currency_changed",
+      "virtual_tick": 900,
+      "user_id": "U001",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SNK_0_0",
+        "currency": "gold",
+        "delta": -60,
+        "balance_after": 1040,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "QLT_4",
+      "event_type": "session_started",
+      "virtual_tick": 110,
+      "user_id": "U002",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_QLT_0_1"
+      }
+    },
+    {
+      "event_id": "QLT_5",
+      "event_type": "currency_changed",
+      "virtual_tick": 310,
+      "user_id": "U002",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SUP_0_1",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1100,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "QLT_6",
+      "event_type": "currency_changed",
+      "virtual_tick": 910,
+      "user_id": "U002",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SNK_0_1",
+        "currency": "gold",
+        "delta": -60,
+        "balance_after": 1040,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "QLT_7",
+      "event_type": "session_started",
+      "virtual_tick": 120,
+      "user_id": "U003",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_QLT_0_2"
+      }
+    },
+    {
+      "event_id": "QLT_8",
+      "event_type": "currency_changed",
+      "virtual_tick": 320,
+      "user_id": "U003",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SUP_0_2",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1100,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "QLT_9",
+      "event_type": "currency_changed",
+      "virtual_tick": 920,
+      "user_id": "U003",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SNK_0_2",
+        "currency": "gold",
+        "delta": -60,
+        "balance_after": 1040,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "QLT_10",
+      "event_type": "session_started",
+      "virtual_tick": 130,
+      "user_id": "U004",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_QLT_0_3"
+      }
+    },
+    {
+      "event_id": "QLT_11",
+      "event_type": "currency_changed",
+      "virtual_tick": 330,
+      "user_id": "U004",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SUP_0_3",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1100,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "QLT_12",
+      "event_type": "currency_changed",
+      "virtual_tick": 930,
+      "user_id": "U004",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SNK_0_3",
+        "currency": "gold",
+        "delta": -60,
+        "balance_after": 1040,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "QLT_13",
+      "event_type": "session_started",
+      "virtual_tick": 140,
+      "user_id": "U005",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_QLT_0_4"
+      }
+    },
+    {
+      "event_id": "QLT_14",
+      "event_type": "currency_changed",
+      "virtual_tick": 340,
+      "user_id": "U005",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SUP_0_4",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1100,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "QLT_15",
+      "event_type": "currency_changed",
+      "virtual_tick": 940,
+      "user_id": "U005",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SNK_0_4",
+        "currency": "gold",
+        "delta": -60,
+        "balance_after": 1040,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "QLT_16",
+      "event_type": "session_started",
+      "virtual_tick": 150,
+      "user_id": "U006",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_QLT_0_5"
+      }
+    },
+    {
+      "event_id": "QLT_17",
+      "event_type": "currency_changed",
+      "virtual_tick": 350,
+      "user_id": "U006",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SUP_0_5",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1100,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "QLT_18",
+      "event_type": "currency_changed",
+      "virtual_tick": 950,
+      "user_id": "U006",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SNK_0_5",
+        "currency": "gold",
+        "delta": -60,
+        "balance_after": 1040,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "QLT_19",
+      "event_type": "session_started",
+      "virtual_tick": 86500,
+      "user_id": "U001",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_QLT_1_0"
+      }
+    },
+    {
+      "event_id": "QLT_20",
+      "event_type": "currency_changed",
+      "virtual_tick": 86700,
+      "user_id": "U001",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SUP_1_0",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1140,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "QLT_21",
+      "event_type": "currency_changed",
+      "virtual_tick": 87300,
+      "user_id": "U001",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SNK_1_0",
+        "currency": "gold",
+        "delta": -60,
+        "balance_after": 1080,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "QLT_22",
+      "event_type": "session_started",
+      "virtual_tick": 86510,
+      "user_id": "U002",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_QLT_1_1"
+      }
+    },
+    {
+      "event_id": "QLT_23",
+      "event_type": "currency_changed",
+      "virtual_tick": 86710,
+      "user_id": "U002",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SUP_1_1",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1140,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "QLT_24",
+      "event_type": "currency_changed",
+      "virtual_tick": 87310,
+      "user_id": "U002",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SNK_1_1",
+        "currency": "gold",
+        "delta": -60,
+        "balance_after": 1080,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "QLT_25",
+      "event_type": "session_started",
+      "virtual_tick": 86520,
+      "user_id": "U003",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_QLT_1_2"
+      }
+    },
+    {
+      "event_id": "QLT_26",
+      "event_type": "currency_changed",
+      "virtual_tick": 86720,
+      "user_id": "U003",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SUP_1_2",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1140,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "QLT_27",
+      "event_type": "currency_changed",
+      "virtual_tick": 87320,
+      "user_id": "U003",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SNK_1_2",
+        "currency": "gold",
+        "delta": -60,
+        "balance_after": 1080,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "QLT_28",
+      "event_type": "session_started",
+      "virtual_tick": 86530,
+      "user_id": "U004",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_QLT_1_3"
+      }
+    },
+    {
+      "event_id": "QLT_29",
+      "event_type": "currency_changed",
+      "virtual_tick": 86730,
+      "user_id": "U004",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SUP_1_3",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1140,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "QLT_30",
+      "event_type": "currency_changed",
+      "virtual_tick": 87330,
+      "user_id": "U004",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SNK_1_3",
+        "currency": "gold",
+        "delta": -60,
+        "balance_after": 1080,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "QLT_31",
+      "event_type": "session_started",
+      "virtual_tick": 86540,
+      "user_id": "U005",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_QLT_1_4"
+      }
+    },
+    {
+      "event_id": "QLT_32",
+      "event_type": "currency_changed",
+      "virtual_tick": 86740,
+      "user_id": "U005",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SUP_1_4",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1140,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "QLT_33",
+      "event_type": "currency_changed",
+      "virtual_tick": 87340,
+      "user_id": "U005",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SNK_1_4",
+        "currency": "gold",
+        "delta": -60,
+        "balance_after": 1080,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "QLT_34",
+      "event_type": "session_started",
+      "virtual_tick": 86550,
+      "user_id": "U006",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_QLT_1_5"
+      }
+    },
+    {
+      "event_id": "QLT_35",
+      "event_type": "currency_changed",
+      "virtual_tick": 86750,
+      "user_id": "U006",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SUP_1_5",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1140,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "QLT_36",
+      "event_type": "currency_changed",
+      "virtual_tick": 87350,
+      "user_id": "U006",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SNK_1_5",
+        "currency": "gold",
+        "delta": -60,
+        "balance_after": 1080,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "QLT_37",
+      "event_type": "session_started",
+      "virtual_tick": 172900,
+      "user_id": "U001",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_QLT_2_0"
+      }
+    },
+    {
+      "event_id": "QLT_38",
+      "event_type": "currency_changed",
+      "virtual_tick": 173100,
+      "user_id": "U001",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SUP_2_0",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1180,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "QLT_39",
+      "event_type": "currency_changed",
+      "virtual_tick": 173700,
+      "user_id": "U001",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SNK_2_0",
+        "currency": "gold",
+        "delta": -60,
+        "balance_after": 1120,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "QLT_40",
+      "event_type": "session_started",
+      "virtual_tick": 172910,
+      "user_id": "U002",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_QLT_2_1"
+      }
+    },
+    {
+      "event_id": "QLT_41",
+      "event_type": "currency_changed",
+      "virtual_tick": 173110,
+      "user_id": "U002",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SUP_2_1",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1180,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "QLT_42",
+      "event_type": "currency_changed",
+      "virtual_tick": 173112,
+      "user_id": "U002",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SUP_2_1",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1180,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "QLT_43",
+      "event_type": "currency_changed",
+      "virtual_tick": 173710,
+      "user_id": "U002",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SNK_2_1",
+        "currency": "gold",
+        "delta": -60,
+        "balance_after": 1120,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "QLT_44",
+      "event_type": "session_started",
+      "virtual_tick": 172920,
+      "user_id": "U003",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_QLT_2_2"
+      }
+    },
+    {
+      "event_id": "QLT_45",
+      "event_type": "currency_changed",
+      "virtual_tick": 173120,
+      "user_id": "U003",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SUP_2_2",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1180,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "QLT_46",
+      "event_type": "currency_changed",
+      "virtual_tick": 173720,
+      "user_id": "U003",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SNK_2_2",
+        "currency": "gold",
+        "delta": -60,
+        "balance_after": 1120,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "QLT_47",
+      "event_type": "session_started",
+      "virtual_tick": 172930,
+      "user_id": "U004",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_QLT_2_3"
+      }
+    },
+    {
+      "event_id": "QLT_48",
+      "event_type": "currency_changed",
+      "virtual_tick": 173130,
+      "user_id": "U004",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SUP_2_3",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1180,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "QLT_49",
+      "event_type": "currency_changed",
+      "virtual_tick": 173730,
+      "user_id": "U004",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SNK_2_3",
+        "currency": "gold",
+        "delta": -60,
+        "balance_after": 1120,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "QLT_50",
+      "event_type": "session_started",
+      "virtual_tick": 172940,
+      "user_id": "U005",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_QLT_2_4"
+      }
+    },
+    {
+      "event_id": "QLT_51",
+      "event_type": "currency_changed",
+      "virtual_tick": 173140,
+      "user_id": "U005",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SUP_2_4",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1180,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "QLT_52",
+      "event_type": "currency_changed",
+      "virtual_tick": 173740,
+      "user_id": "U005",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SNK_2_4",
+        "currency": "gold",
+        "delta": -60,
+        "balance_after": 1120,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "QLT_53",
+      "event_type": "session_started",
+      "virtual_tick": 172950,
+      "user_id": "U006",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_QLT_2_5"
+      }
+    },
+    {
+      "event_id": "QLT_54",
+      "event_type": "currency_changed",
+      "virtual_tick": 173150,
+      "user_id": "U006",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SUP_2_5",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1180,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "QLT_55",
+      "event_type": "currency_changed",
+      "virtual_tick": 173750,
+      "user_id": "U006",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SNK_2_5",
+        "currency": "gold",
+        "delta": -60,
+        "balance_after": 1120,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "QLT_56",
+      "event_type": "session_started",
+      "virtual_tick": 259300,
+      "user_id": "U001",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_QLT_3_0"
+      }
+    },
+    {
+      "event_id": "QLT_57",
+      "event_type": "currency_changed",
+      "virtual_tick": 259500,
+      "user_id": "U001",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SUP_3_0",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1220,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "QLT_58",
+      "event_type": "currency_changed",
+      "virtual_tick": 260100,
+      "user_id": "U001",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SNK_3_0",
+        "currency": "gold",
+        "delta": -60,
+        "balance_after": 1160,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "QLT_59",
+      "event_type": "session_started",
+      "virtual_tick": 259310,
+      "user_id": "U002",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_QLT_3_1"
+      }
+    },
+    {
+      "event_id": "QLT_60",
+      "event_type": "currency_changed",
+      "virtual_tick": 259510,
+      "user_id": "U002",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SUP_3_1",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1220,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "QLT_61",
+      "event_type": "currency_changed",
+      "virtual_tick": 260110,
+      "user_id": "U002",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SNK_3_1",
+        "currency": "gold",
+        "delta": -60,
+        "balance_after": 1160,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "QLT_62",
+      "event_type": "session_started",
+      "virtual_tick": 259320,
+      "user_id": "U003",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_QLT_3_2"
+      }
+    },
+    {
+      "event_id": "QLT_63",
+      "event_type": "currency_changed",
+      "virtual_tick": 259520,
+      "user_id": "U003",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SUP_3_2",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1220,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "QLT_64",
+      "event_type": "currency_changed",
+      "virtual_tick": 260120,
+      "user_id": "U003",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SNK_3_2",
+        "currency": "gold",
+        "delta": -60,
+        "balance_after": 1160,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "QLT_65",
+      "event_type": "session_started",
+      "virtual_tick": 259330,
+      "user_id": "U004",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_QLT_3_3"
+      }
+    },
+    {
+      "event_id": "QLT_66",
+      "event_type": "currency_changed",
+      "virtual_tick": 259530,
+      "user_id": "U004",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SUP_3_3",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1220,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "QLT_67",
+      "event_type": "currency_changed",
+      "virtual_tick": 260130,
+      "user_id": "U004",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SNK_3_3",
+        "currency": "gold",
+        "delta": -60,
+        "balance_after": 1160,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "QLT_68",
+      "event_type": "session_started",
+      "virtual_tick": 259340,
+      "user_id": "U005",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_QLT_3_4"
+      }
+    },
+    {
+      "event_id": "QLT_69",
+      "event_type": "currency_changed",
+      "virtual_tick": 259540,
+      "user_id": "U005",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SUP_3_4",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1220,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "QLT_70",
+      "event_type": "currency_changed",
+      "virtual_tick": 260140,
+      "user_id": "U005",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SNK_3_4",
+        "currency": "gold",
+        "delta": -60,
+        "balance_after": 1160,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "QLT_71",
+      "event_type": "session_started",
+      "virtual_tick": 259350,
+      "user_id": "U006",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_QLT_3_5"
+      }
+    },
+    {
+      "event_id": "QLT_72",
+      "event_type": "currency_changed",
+      "virtual_tick": 259550,
+      "user_id": "U006",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SUP_3_5",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1220,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "QLT_73",
+      "event_type": "currency_changed",
+      "virtual_tick": 260150,
+      "user_id": "U006",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SNK_3_5",
+        "currency": "gold",
+        "delta": -60,
+        "balance_after": 1160,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "QLT_74",
+      "event_type": "session_started",
+      "virtual_tick": 345700,
+      "user_id": "U001",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_QLT_4_0"
+      }
+    },
+    {
+      "event_id": "QLT_75",
+      "event_type": "currency_changed",
+      "virtual_tick": 345900,
+      "user_id": "U001",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SUP_4_0",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1260,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "QLT_76",
+      "event_type": "currency_changed",
+      "virtual_tick": 346500,
+      "user_id": "U001",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SNK_4_0",
+        "currency": "gold",
+        "delta": -60,
+        "balance_after": 1200,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "QLT_77",
+      "event_type": "session_started",
+      "virtual_tick": 345710,
+      "user_id": "U002",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_QLT_4_1"
+      }
+    },
+    {
+      "event_id": "QLT_78",
+      "event_type": "currency_changed",
+      "virtual_tick": 345910,
+      "user_id": "U002",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SUP_4_1",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1260,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "QLT_79",
+      "event_type": "currency_changed",
+      "virtual_tick": 346510,
+      "user_id": "U002",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SNK_4_1",
+        "currency": "gold",
+        "delta": -60,
+        "balance_after": 1200,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "QLT_80",
+      "event_type": "session_started",
+      "virtual_tick": 345720,
+      "user_id": "U003",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_QLT_4_2"
+      }
+    },
+    {
+      "event_id": "QLT_81",
+      "event_type": "currency_changed",
+      "virtual_tick": 345920,
+      "user_id": "U003",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SUP_4_2",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1260,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "QLT_82",
+      "event_type": "currency_changed",
+      "virtual_tick": 345925,
+      "user_id": "U003",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SUP_4_2_DUPBIZ",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1360,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "QLT_83",
+      "event_type": "currency_changed",
+      "virtual_tick": 346520,
+      "user_id": "U003",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SNK_4_2",
+        "currency": "gold",
+        "delta": -60,
+        "balance_after": 1300,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "QLT_84",
+      "event_type": "session_started",
+      "virtual_tick": 345730,
+      "user_id": "U004",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_QLT_4_3"
+      }
+    },
+    {
+      "event_id": "QLT_85",
+      "event_type": "currency_changed",
+      "virtual_tick": 345930,
+      "user_id": "U004",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SUP_4_3",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1260,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "QLT_86",
+      "event_type": "currency_changed",
+      "virtual_tick": 346530,
+      "user_id": "U004",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SNK_4_3",
+        "currency": "gold",
+        "delta": -60,
+        "balance_after": 1200,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "QLT_87",
+      "event_type": "session_started",
+      "virtual_tick": 345740,
+      "user_id": "U005",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_QLT_4_4"
+      }
+    },
+    {
+      "event_id": "QLT_88",
+      "event_type": "currency_changed",
+      "virtual_tick": 345940,
+      "user_id": "U005",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SUP_4_4",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1260,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "QLT_89",
+      "event_type": "currency_changed",
+      "virtual_tick": 346540,
+      "user_id": "U005",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SNK_4_4",
+        "currency": "gold",
+        "delta": -60,
+        "balance_after": 1200,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "QLT_90",
+      "event_type": "session_started",
+      "virtual_tick": 345750,
+      "user_id": "U006",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_QLT_4_5"
+      }
+    },
+    {
+      "event_id": "QLT_91",
+      "event_type": "currency_changed",
+      "virtual_tick": 345950,
+      "user_id": "U006",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SUP_4_5",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1260,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "QLT_92",
+      "event_type": "currency_changed",
+      "virtual_tick": 346550,
+      "user_id": "U006",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SNK_4_5",
+        "currency": "gold",
+        "delta": -60,
+        "balance_after": 1200,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "QLT_93",
+      "event_type": "session_started",
+      "virtual_tick": 432100,
+      "user_id": "U001",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_QLT_5_0"
+      }
+    },
+    {
+      "event_id": "QLT_94",
+      "event_type": "currency_changed",
+      "virtual_tick": 432300,
+      "user_id": "U001",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SUP_5_0",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1300,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "QLT_95",
+      "event_type": "currency_changed",
+      "virtual_tick": 432900,
+      "user_id": "U001",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SNK_5_0",
+        "currency": "gold",
+        "delta": -60,
+        "balance_after": 1240,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "QLT_96",
+      "event_type": "session_started",
+      "virtual_tick": 432110,
+      "user_id": "U002",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_QLT_5_1"
+      }
+    },
+    {
+      "event_id": "QLT_97",
+      "event_type": "currency_changed",
+      "virtual_tick": 432310,
+      "user_id": "U002",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SUP_5_1",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1300,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "QLT_98",
+      "event_type": "currency_changed",
+      "virtual_tick": 432910,
+      "user_id": "U002",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SNK_5_1",
+        "currency": "gold",
+        "delta": -60,
+        "balance_after": 1240,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "QLT_99",
+      "event_type": "session_started",
+      "virtual_tick": 432120,
+      "user_id": "U003",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_QLT_5_2"
+      }
+    },
+    {
+      "event_id": "QLT_100",
+      "event_type": "currency_changed",
+      "virtual_tick": 432320,
+      "user_id": "U003",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SUP_5_2",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1400,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "QLT_101",
+      "event_type": "currency_changed",
+      "virtual_tick": 432920,
+      "user_id": "U003",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SNK_5_2",
+        "currency": "gold",
+        "delta": -60,
+        "balance_after": 1340,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "QLT_102",
+      "event_type": "session_started",
+      "virtual_tick": 432130,
+      "user_id": "U004",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_QLT_5_3"
+      }
+    },
+    {
+      "event_id": "QLT_103",
+      "event_type": "currency_changed",
+      "virtual_tick": 432330,
+      "user_id": "U004",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SUP_5_3",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1580,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "QLT_104",
+      "event_type": "currency_changed",
+      "virtual_tick": 432930,
+      "user_id": "U004",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SNK_5_3",
+        "currency": "gold",
+        "delta": -60,
+        "balance_after": 1520,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "QLT_105",
+      "event_type": "session_started",
+      "virtual_tick": 432140,
+      "user_id": "U005",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_QLT_5_4"
+      }
+    },
+    {
+      "event_id": "QLT_106",
+      "event_type": "currency_changed",
+      "virtual_tick": 432340,
+      "user_id": "U005",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SUP_5_4",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1300,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "QLT_107",
+      "event_type": "currency_changed",
+      "virtual_tick": 432940,
+      "user_id": "U005",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SNK_5_4",
+        "currency": "gold",
+        "delta": -60,
+        "balance_after": 1240,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "QLT_108",
+      "event_type": "session_started",
+      "virtual_tick": 432150,
+      "user_id": "U006",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_QLT_5_5"
+      }
+    },
+    {
+      "event_id": "QLT_109",
+      "event_type": "currency_changed",
+      "virtual_tick": 432350,
+      "user_id": "U006",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SUP_5_5",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1300,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "QLT_110",
+      "event_type": "currency_changed",
+      "virtual_tick": 432950,
+      "user_id": "U006",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SNK_5_5",
+        "currency": "gold",
+        "delta": -60,
+        "balance_after": 1240,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "QLT_111",
+      "event_type": "session_started",
+      "virtual_tick": 518500,
+      "user_id": "U001",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_QLT_6_0"
+      }
+    },
+    {
+      "event_id": "QLT_112",
+      "event_type": "currency_changed",
+      "virtual_tick": 518700,
+      "user_id": "U001",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SUP_6_0",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1340,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "QLT_113",
+      "event_type": "currency_changed",
+      "virtual_tick": 519300,
+      "user_id": "U001",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SNK_6_0",
+        "currency": "gold",
+        "delta": -60,
+        "balance_after": 1280,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "QLT_114",
+      "event_type": "session_started",
+      "virtual_tick": 518510,
+      "user_id": "U002",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_QLT_6_1"
+      }
+    },
+    {
+      "event_id": "QLT_115",
+      "event_type": "currency_changed",
+      "virtual_tick": 518710,
+      "user_id": "U002",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SUP_6_1",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1340,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "QLT_116",
+      "event_type": "currency_changed",
+      "virtual_tick": 519310,
+      "user_id": "U002",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_QLT_SNK_6_1",
+        "currency": "gold",
+        "delta": -60,
+        "balance_after": 1280,
+        "source": "shop_purchase"
+      }
+    }
+  ]
+}

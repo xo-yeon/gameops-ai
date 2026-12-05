@@ -1,0 +1,258 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/xo-yeon/gameops-ai/foundation/schemas/review_report.schema.json",
+  "title": "GameOps AI Deterministic Review Report",
+  "description": "Reproducible, evidence-cited review report produced by deterministic GameOps AI analysis before optional AI explanation.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "report_id",
+    "generated_at_utc",
+    "engine_version",
+    "input_sha256",
+    "input_source",
+    "status",
+    "observation_window",
+    "metric_definitions",
+    "daily_metrics",
+    "data_quality",
+    "anomaly_candidates",
+    "limitations"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "gameops-review-report-1"
+    },
+    "report_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "generated_at_utc": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"
+    },
+    "engine_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "input_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "input_source": {
+      "type": "string",
+      "enum": ["synthetic", "approved_readonly"]
+    },
+    "dataset_label": {
+      "type": ["string", "null"]
+    },
+    "epoch_start_utc": {
+      "type": ["string", "null"]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["normal", "review_needed", "insufficient_data"]
+    },
+    "observation_window": {
+      "type": "object",
+      "required": [
+        "until_tick",
+        "completed_utc_days",
+        "has_partial_day",
+        "partial_day_utc",
+        "total_events",
+        "deduped_events"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "until_tick": { "type": "integer", "minimum": 0 },
+        "completed_utc_days": { "type": "integer", "minimum": 0 },
+        "has_partial_day": { "type": "boolean" },
+        "partial_day_utc": { "type": ["string", "null"] },
+        "total_events": { "type": "integer", "minimum": 0 },
+        "deduped_events": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "metric_definitions": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    },
+    "daily_metrics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "day_index",
+          "utc_date",
+          "is_partial",
+          "dau",
+          "session_count",
+          "currency_supply",
+          "currency_sink",
+          "net_currency_delta",
+          "supply_per_active_user",
+          "top1_user_supply_share",
+          "top1_user_id",
+          "game_versions",
+          "annotations"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "day_index": { "type": "integer", "minimum": 0 },
+          "utc_date": { "type": "string" },
+          "is_partial": { "type": "boolean" },
+          "dau": { "type": "integer", "minimum": 0 },
+          "session_count": { "type": "integer", "minimum": 0 },
+          "currency_supply": { "type": "number", "minimum": 0 },
+          "currency_sink": { "type": "number", "minimum": 0 },
+          "net_currency_delta": { "type": "number" },
+          "supply_per_active_user": { "type": "number", "minimum": 0 },
+          "top1_user_supply_share": { "type": "number", "minimum": 0, "maximum": 1 },
+          "top1_user_id": { "type": ["string", "null"] },
+          "game_versions": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "annotations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["annotation_id", "type", "virtual_tick", "label"],
+              "additionalProperties": false,
+              "properties": {
+                "annotation_id": { "type": "string" },
+                "type": { "type": "string", "enum": ["patch", "event", "maintenance"] },
+                "virtual_tick": { "type": "integer", "minimum": 0 },
+                "label": { "type": "string" },
+                "game_version": { "type": ["string", "null"] }
+              }
+            }
+          }
+        }
+      }
+    },
+    "data_quality": {
+      "type": "object",
+      "required": [
+        "transport_retry_duplicates",
+        "business_reward_duplicates",
+        "ledger_balance_mismatches",
+        "out_of_window_events"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "transport_retry_duplicates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["transaction_id", "event_ids", "reason"],
+            "additionalProperties": false,
+            "properties": {
+              "transaction_id": { "type": "string" },
+              "event_ids": { "type": "array", "items": { "type": "string" } },
+              "reason": { "type": "string" }
+            }
+          }
+        },
+        "business_reward_duplicates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["user_id", "source", "delta", "event_ids", "transaction_ids", "tick_gap_seconds"],
+            "additionalProperties": false,
+            "properties": {
+              "user_id": { "type": "string" },
+              "source": { "type": "string" },
+              "delta": { "type": "number" },
+              "event_ids": { "type": "array", "items": { "type": "string" } },
+              "transaction_ids": { "type": "array", "items": { "type": "string" } },
+              "tick_gap_seconds": { "type": "integer", "minimum": 0 }
+            }
+          }
+        },
+        "ledger_balance_mismatches": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["user_id", "currency", "event_id", "previous_event_id", "expected_balance", "observed_balance"],
+            "additionalProperties": false,
+            "properties": {
+              "user_id": { "type": "string" },
+              "currency": { "type": "string" },
+              "event_id": { "type": "string" },
+              "previous_event_id": { "type": "string" },
+              "expected_balance": { "type": "number" },
+              "observed_balance": { "type": "number" }
+            }
+          }
+        },
+        "out_of_window_events": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "anomaly_candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "candidate_id",
+          "category",
+          "severity",
+          "title",
+          "summary",
+          "baseline_value",
+          "recent_value",
+          "evidence_event_ids",
+          "temporal_context",
+          "uncertainty",
+          "recommended_checks"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "candidate_id": { "type": "string" },
+          "category": {
+            "type": "string",
+            "enum": [
+              "activity_drop",
+              "currency_supply_surge",
+              "supply_concentration",
+              "sink_ratio_drop",
+              "business_reward_duplicate",
+              "ledger_balance_mismatch",
+              "insufficient_data"
+            ]
+          },
+          "severity": {
+            "type": "string",
+            "enum": ["info", "medium", "high"]
+          },
+          "title": { "type": "string" },
+          "summary": { "type": "string" },
+          "baseline_value": { "type": ["number", "string", "null"] },
+          "recent_value": { "type": ["number", "string", "null"] },
+          "evidence_event_ids": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "temporal_context": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "uncertainty": { "type": "string" },
+          "recommended_checks": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

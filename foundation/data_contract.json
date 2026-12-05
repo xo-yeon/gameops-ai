@@ -35,5 +35,15 @@
     "Actual LLM/Agent product output"
   ],
   "common_runtime_contract_version": "0.14.0",
-  "shared_common_repository": "https://github.com/xo-yeon/ai-portfolio-hub"
+  "shared_common_repository": "https://github.com/xo-yeon/ai-portfolio-hub",
+  "schemas": {
+    "observation_input": "foundation/schemas/observation_input.schema.json",
+    "review_report": "foundation/schemas/review_report.schema.json"
+  },
+  "synthetic_fixtures": [
+    "foundation/fixtures/01_normal_baseline.json",
+    "foundation/fixtures/02_activity_drop_supply_concentration.json",
+    "foundation/fixtures/03_quality_edge_cases.json",
+    "foundation/fixtures/04_insufficient_data.json"
+  ]
 }

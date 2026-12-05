@@ -1,0 +1,1632 @@
+{
+  "schema_version": "portfolio-observations-1",
+  "source": "synthetic",
+  "dataset_label": "01 Normal Baseline (7d Completed, Balanced Economy)",
+  "epoch_start_utc": "2026-12-01T00:00:00Z",
+  "until_tick": 604800,
+  "users": [
+    {
+      "user_id": "U001",
+      "segment": "new"
+    },
+    {
+      "user_id": "U002",
+      "segment": "new"
+    },
+    {
+      "user_id": "U003",
+      "segment": "new"
+    },
+    {
+      "user_id": "U004",
+      "segment": "returning"
+    },
+    {
+      "user_id": "U005",
+      "segment": "returning"
+    },
+    {
+      "user_id": "U006",
+      "segment": "returning"
+    }
+  ],
+  "annotations": [],
+  "events": [
+    {
+      "event_id": "NRM_1",
+      "event_type": "session_started",
+      "virtual_tick": 100,
+      "user_id": "U001",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_NRM_0_0"
+      }
+    },
+    {
+      "event_id": "NRM_2",
+      "event_type": "currency_changed",
+      "virtual_tick": 300,
+      "user_id": "U001",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SUP_0_0",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1100,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "NRM_3",
+      "event_type": "currency_changed",
+      "virtual_tick": 900,
+      "user_id": "U001",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SNK_0_0",
+        "currency": "gold",
+        "delta": -80,
+        "balance_after": 1020,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "NRM_4",
+      "event_type": "session_started",
+      "virtual_tick": 110,
+      "user_id": "U002",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_NRM_0_1"
+      }
+    },
+    {
+      "event_id": "NRM_5",
+      "event_type": "currency_changed",
+      "virtual_tick": 310,
+      "user_id": "U002",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SUP_0_1",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1100,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "NRM_6",
+      "event_type": "currency_changed",
+      "virtual_tick": 910,
+      "user_id": "U002",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SNK_0_1",
+        "currency": "gold",
+        "delta": -80,
+        "balance_after": 1020,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "NRM_7",
+      "event_type": "session_started",
+      "virtual_tick": 120,
+      "user_id": "U003",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_NRM_0_2"
+      }
+    },
+    {
+      "event_id": "NRM_8",
+      "event_type": "currency_changed",
+      "virtual_tick": 320,
+      "user_id": "U003",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SUP_0_2",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1100,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "NRM_9",
+      "event_type": "currency_changed",
+      "virtual_tick": 920,
+      "user_id": "U003",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SNK_0_2",
+        "currency": "gold",
+        "delta": -80,
+        "balance_after": 1020,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "NRM_10",
+      "event_type": "session_started",
+      "virtual_tick": 130,
+      "user_id": "U004",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_NRM_0_3"
+      }
+    },
+    {
+      "event_id": "NRM_11",
+      "event_type": "currency_changed",
+      "virtual_tick": 330,
+      "user_id": "U004",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SUP_0_3",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1100,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "NRM_12",
+      "event_type": "currency_changed",
+      "virtual_tick": 930,
+      "user_id": "U004",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SNK_0_3",
+        "currency": "gold",
+        "delta": -80,
+        "balance_after": 1020,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "NRM_13",
+      "event_type": "session_started",
+      "virtual_tick": 140,
+      "user_id": "U005",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_NRM_0_4"
+      }
+    },
+    {
+      "event_id": "NRM_14",
+      "event_type": "currency_changed",
+      "virtual_tick": 340,
+      "user_id": "U005",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SUP_0_4",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1100,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "NRM_15",
+      "event_type": "currency_changed",
+      "virtual_tick": 940,
+      "user_id": "U005",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SNK_0_4",
+        "currency": "gold",
+        "delta": -80,
+        "balance_after": 1020,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "NRM_16",
+      "event_type": "session_started",
+      "virtual_tick": 150,
+      "user_id": "U006",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_NRM_0_5"
+      }
+    },
+    {
+      "event_id": "NRM_17",
+      "event_type": "currency_changed",
+      "virtual_tick": 350,
+      "user_id": "U006",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SUP_0_5",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1100,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "NRM_18",
+      "event_type": "currency_changed",
+      "virtual_tick": 950,
+      "user_id": "U006",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SNK_0_5",
+        "currency": "gold",
+        "delta": -80,
+        "balance_after": 1020,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "NRM_19",
+      "event_type": "session_started",
+      "virtual_tick": 86500,
+      "user_id": "U001",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_NRM_1_0"
+      }
+    },
+    {
+      "event_id": "NRM_20",
+      "event_type": "currency_changed",
+      "virtual_tick": 86700,
+      "user_id": "U001",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SUP_1_0",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1120,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "NRM_21",
+      "event_type": "currency_changed",
+      "virtual_tick": 87300,
+      "user_id": "U001",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SNK_1_0",
+        "currency": "gold",
+        "delta": -80,
+        "balance_after": 1040,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "NRM_22",
+      "event_type": "session_started",
+      "virtual_tick": 86510,
+      "user_id": "U002",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_NRM_1_1"
+      }
+    },
+    {
+      "event_id": "NRM_23",
+      "event_type": "currency_changed",
+      "virtual_tick": 86710,
+      "user_id": "U002",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SUP_1_1",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1120,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "NRM_24",
+      "event_type": "currency_changed",
+      "virtual_tick": 87310,
+      "user_id": "U002",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SNK_1_1",
+        "currency": "gold",
+        "delta": -80,
+        "balance_after": 1040,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "NRM_25",
+      "event_type": "session_started",
+      "virtual_tick": 86520,
+      "user_id": "U003",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_NRM_1_2"
+      }
+    },
+    {
+      "event_id": "NRM_26",
+      "event_type": "currency_changed",
+      "virtual_tick": 86720,
+      "user_id": "U003",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SUP_1_2",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1120,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "NRM_27",
+      "event_type": "currency_changed",
+      "virtual_tick": 87320,
+      "user_id": "U003",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SNK_1_2",
+        "currency": "gold",
+        "delta": -80,
+        "balance_after": 1040,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "NRM_28",
+      "event_type": "session_started",
+      "virtual_tick": 86530,
+      "user_id": "U004",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_NRM_1_3"
+      }
+    },
+    {
+      "event_id": "NRM_29",
+      "event_type": "currency_changed",
+      "virtual_tick": 86730,
+      "user_id": "U004",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SUP_1_3",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1120,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "NRM_30",
+      "event_type": "currency_changed",
+      "virtual_tick": 87330,
+      "user_id": "U004",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SNK_1_3",
+        "currency": "gold",
+        "delta": -80,
+        "balance_after": 1040,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "NRM_31",
+      "event_type": "session_started",
+      "virtual_tick": 86540,
+      "user_id": "U005",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_NRM_1_4"
+      }
+    },
+    {
+      "event_id": "NRM_32",
+      "event_type": "currency_changed",
+      "virtual_tick": 86740,
+      "user_id": "U005",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SUP_1_4",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1120,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "NRM_33",
+      "event_type": "currency_changed",
+      "virtual_tick": 87340,
+      "user_id": "U005",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SNK_1_4",
+        "currency": "gold",
+        "delta": -80,
+        "balance_after": 1040,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "NRM_34",
+      "event_type": "session_started",
+      "virtual_tick": 86550,
+      "user_id": "U006",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_NRM_1_5"
+      }
+    },
+    {
+      "event_id": "NRM_35",
+      "event_type": "currency_changed",
+      "virtual_tick": 86750,
+      "user_id": "U006",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SUP_1_5",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1120,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "NRM_36",
+      "event_type": "currency_changed",
+      "virtual_tick": 87350,
+      "user_id": "U006",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SNK_1_5",
+        "currency": "gold",
+        "delta": -80,
+        "balance_after": 1040,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "NRM_37",
+      "event_type": "session_started",
+      "virtual_tick": 172900,
+      "user_id": "U001",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_NRM_2_0"
+      }
+    },
+    {
+      "event_id": "NRM_38",
+      "event_type": "currency_changed",
+      "virtual_tick": 173100,
+      "user_id": "U001",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SUP_2_0",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1140,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "NRM_39",
+      "event_type": "currency_changed",
+      "virtual_tick": 173700,
+      "user_id": "U001",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SNK_2_0",
+        "currency": "gold",
+        "delta": -80,
+        "balance_after": 1060,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "NRM_40",
+      "event_type": "session_started",
+      "virtual_tick": 172910,
+      "user_id": "U002",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_NRM_2_1"
+      }
+    },
+    {
+      "event_id": "NRM_41",
+      "event_type": "currency_changed",
+      "virtual_tick": 173110,
+      "user_id": "U002",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SUP_2_1",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1140,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "NRM_42",
+      "event_type": "currency_changed",
+      "virtual_tick": 173710,
+      "user_id": "U002",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SNK_2_1",
+        "currency": "gold",
+        "delta": -80,
+        "balance_after": 1060,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "NRM_43",
+      "event_type": "session_started",
+      "virtual_tick": 172920,
+      "user_id": "U003",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_NRM_2_2"
+      }
+    },
+    {
+      "event_id": "NRM_44",
+      "event_type": "currency_changed",
+      "virtual_tick": 173120,
+      "user_id": "U003",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SUP_2_2",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1140,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "NRM_45",
+      "event_type": "currency_changed",
+      "virtual_tick": 173720,
+      "user_id": "U003",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SNK_2_2",
+        "currency": "gold",
+        "delta": -80,
+        "balance_after": 1060,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "NRM_46",
+      "event_type": "session_started",
+      "virtual_tick": 172930,
+      "user_id": "U004",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_NRM_2_3"
+      }
+    },
+    {
+      "event_id": "NRM_47",
+      "event_type": "currency_changed",
+      "virtual_tick": 173130,
+      "user_id": "U004",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SUP_2_3",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1140,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "NRM_48",
+      "event_type": "currency_changed",
+      "virtual_tick": 173730,
+      "user_id": "U004",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SNK_2_3",
+        "currency": "gold",
+        "delta": -80,
+        "balance_after": 1060,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "NRM_49",
+      "event_type": "session_started",
+      "virtual_tick": 172940,
+      "user_id": "U005",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_NRM_2_4"
+      }
+    },
+    {
+      "event_id": "NRM_50",
+      "event_type": "currency_changed",
+      "virtual_tick": 173140,
+      "user_id": "U005",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SUP_2_4",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1140,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "NRM_51",
+      "event_type": "currency_changed",
+      "virtual_tick": 173740,
+      "user_id": "U005",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SNK_2_4",
+        "currency": "gold",
+        "delta": -80,
+        "balance_after": 1060,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "NRM_52",
+      "event_type": "session_started",
+      "virtual_tick": 172950,
+      "user_id": "U006",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_NRM_2_5"
+      }
+    },
+    {
+      "event_id": "NRM_53",
+      "event_type": "currency_changed",
+      "virtual_tick": 173150,
+      "user_id": "U006",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SUP_2_5",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1140,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "NRM_54",
+      "event_type": "currency_changed",
+      "virtual_tick": 173750,
+      "user_id": "U006",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SNK_2_5",
+        "currency": "gold",
+        "delta": -80,
+        "balance_after": 1060,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "NRM_55",
+      "event_type": "session_started",
+      "virtual_tick": 259300,
+      "user_id": "U001",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_NRM_3_0"
+      }
+    },
+    {
+      "event_id": "NRM_56",
+      "event_type": "currency_changed",
+      "virtual_tick": 259500,
+      "user_id": "U001",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SUP_3_0",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1160,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "NRM_57",
+      "event_type": "currency_changed",
+      "virtual_tick": 260100,
+      "user_id": "U001",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SNK_3_0",
+        "currency": "gold",
+        "delta": -80,
+        "balance_after": 1080,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "NRM_58",
+      "event_type": "session_started",
+      "virtual_tick": 259310,
+      "user_id": "U002",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_NRM_3_1"
+      }
+    },
+    {
+      "event_id": "NRM_59",
+      "event_type": "currency_changed",
+      "virtual_tick": 259510,
+      "user_id": "U002",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SUP_3_1",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1160,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "NRM_60",
+      "event_type": "currency_changed",
+      "virtual_tick": 260110,
+      "user_id": "U002",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SNK_3_1",
+        "currency": "gold",
+        "delta": -80,
+        "balance_after": 1080,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "NRM_61",
+      "event_type": "session_started",
+      "virtual_tick": 259320,
+      "user_id": "U003",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_NRM_3_2"
+      }
+    },
+    {
+      "event_id": "NRM_62",
+      "event_type": "currency_changed",
+      "virtual_tick": 259520,
+      "user_id": "U003",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SUP_3_2",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1160,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "NRM_63",
+      "event_type": "currency_changed",
+      "virtual_tick": 260120,
+      "user_id": "U003",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SNK_3_2",
+        "currency": "gold",
+        "delta": -80,
+        "balance_after": 1080,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "NRM_64",
+      "event_type": "session_started",
+      "virtual_tick": 259330,
+      "user_id": "U004",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_NRM_3_3"
+      }
+    },
+    {
+      "event_id": "NRM_65",
+      "event_type": "currency_changed",
+      "virtual_tick": 259530,
+      "user_id": "U004",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SUP_3_3",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1160,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "NRM_66",
+      "event_type": "currency_changed",
+      "virtual_tick": 260130,
+      "user_id": "U004",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SNK_3_3",
+        "currency": "gold",
+        "delta": -80,
+        "balance_after": 1080,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "NRM_67",
+      "event_type": "session_started",
+      "virtual_tick": 259340,
+      "user_id": "U005",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_NRM_3_4"
+      }
+    },
+    {
+      "event_id": "NRM_68",
+      "event_type": "currency_changed",
+      "virtual_tick": 259540,
+      "user_id": "U005",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SUP_3_4",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1160,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "NRM_69",
+      "event_type": "currency_changed",
+      "virtual_tick": 260140,
+      "user_id": "U005",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SNK_3_4",
+        "currency": "gold",
+        "delta": -80,
+        "balance_after": 1080,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "NRM_70",
+      "event_type": "session_started",
+      "virtual_tick": 259350,
+      "user_id": "U006",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_NRM_3_5"
+      }
+    },
+    {
+      "event_id": "NRM_71",
+      "event_type": "currency_changed",
+      "virtual_tick": 259550,
+      "user_id": "U006",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SUP_3_5",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1160,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "NRM_72",
+      "event_type": "currency_changed",
+      "virtual_tick": 260150,
+      "user_id": "U006",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SNK_3_5",
+        "currency": "gold",
+        "delta": -80,
+        "balance_after": 1080,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "NRM_73",
+      "event_type": "session_started",
+      "virtual_tick": 345700,
+      "user_id": "U001",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_NRM_4_0"
+      }
+    },
+    {
+      "event_id": "NRM_74",
+      "event_type": "currency_changed",
+      "virtual_tick": 345900,
+      "user_id": "U001",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SUP_4_0",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1180,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "NRM_75",
+      "event_type": "currency_changed",
+      "virtual_tick": 346500,
+      "user_id": "U001",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SNK_4_0",
+        "currency": "gold",
+        "delta": -80,
+        "balance_after": 1100,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "NRM_76",
+      "event_type": "session_started",
+      "virtual_tick": 345710,
+      "user_id": "U002",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_NRM_4_1"
+      }
+    },
+    {
+      "event_id": "NRM_77",
+      "event_type": "currency_changed",
+      "virtual_tick": 345910,
+      "user_id": "U002",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SUP_4_1",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1180,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "NRM_78",
+      "event_type": "currency_changed",
+      "virtual_tick": 346510,
+      "user_id": "U002",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SNK_4_1",
+        "currency": "gold",
+        "delta": -80,
+        "balance_after": 1100,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "NRM_79",
+      "event_type": "session_started",
+      "virtual_tick": 345720,
+      "user_id": "U003",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_NRM_4_2"
+      }
+    },
+    {
+      "event_id": "NRM_80",
+      "event_type": "currency_changed",
+      "virtual_tick": 345920,
+      "user_id": "U003",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SUP_4_2",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1180,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "NRM_81",
+      "event_type": "currency_changed",
+      "virtual_tick": 346520,
+      "user_id": "U003",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SNK_4_2",
+        "currency": "gold",
+        "delta": -80,
+        "balance_after": 1100,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "NRM_82",
+      "event_type": "session_started",
+      "virtual_tick": 345730,
+      "user_id": "U004",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_NRM_4_3"
+      }
+    },
+    {
+      "event_id": "NRM_83",
+      "event_type": "currency_changed",
+      "virtual_tick": 345930,
+      "user_id": "U004",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SUP_4_3",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1180,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "NRM_84",
+      "event_type": "currency_changed",
+      "virtual_tick": 346530,
+      "user_id": "U004",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SNK_4_3",
+        "currency": "gold",
+        "delta": -80,
+        "balance_after": 1100,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "NRM_85",
+      "event_type": "session_started",
+      "virtual_tick": 345740,
+      "user_id": "U005",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_NRM_4_4"
+      }
+    },
+    {
+      "event_id": "NRM_86",
+      "event_type": "currency_changed",
+      "virtual_tick": 345940,
+      "user_id": "U005",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SUP_4_4",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1180,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "NRM_87",
+      "event_type": "currency_changed",
+      "virtual_tick": 346540,
+      "user_id": "U005",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SNK_4_4",
+        "currency": "gold",
+        "delta": -80,
+        "balance_after": 1100,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "NRM_88",
+      "event_type": "session_started",
+      "virtual_tick": 345750,
+      "user_id": "U006",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_NRM_4_5"
+      }
+    },
+    {
+      "event_id": "NRM_89",
+      "event_type": "currency_changed",
+      "virtual_tick": 345950,
+      "user_id": "U006",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SUP_4_5",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1180,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "NRM_90",
+      "event_type": "currency_changed",
+      "virtual_tick": 346550,
+      "user_id": "U006",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SNK_4_5",
+        "currency": "gold",
+        "delta": -80,
+        "balance_after": 1100,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "NRM_91",
+      "event_type": "session_started",
+      "virtual_tick": 432100,
+      "user_id": "U001",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_NRM_5_0"
+      }
+    },
+    {
+      "event_id": "NRM_92",
+      "event_type": "currency_changed",
+      "virtual_tick": 432300,
+      "user_id": "U001",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SUP_5_0",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1200,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "NRM_93",
+      "event_type": "currency_changed",
+      "virtual_tick": 432900,
+      "user_id": "U001",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SNK_5_0",
+        "currency": "gold",
+        "delta": -80,
+        "balance_after": 1120,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "NRM_94",
+      "event_type": "session_started",
+      "virtual_tick": 432110,
+      "user_id": "U002",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_NRM_5_1"
+      }
+    },
+    {
+      "event_id": "NRM_95",
+      "event_type": "currency_changed",
+      "virtual_tick": 432310,
+      "user_id": "U002",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SUP_5_1",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1200,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "NRM_96",
+      "event_type": "currency_changed",
+      "virtual_tick": 432910,
+      "user_id": "U002",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SNK_5_1",
+        "currency": "gold",
+        "delta": -80,
+        "balance_after": 1120,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "NRM_97",
+      "event_type": "session_started",
+      "virtual_tick": 432120,
+      "user_id": "U003",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_NRM_5_2"
+      }
+    },
+    {
+      "event_id": "NRM_98",
+      "event_type": "currency_changed",
+      "virtual_tick": 432320,
+      "user_id": "U003",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SUP_5_2",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1200,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "NRM_99",
+      "event_type": "currency_changed",
+      "virtual_tick": 432920,
+      "user_id": "U003",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SNK_5_2",
+        "currency": "gold",
+        "delta": -80,
+        "balance_after": 1120,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "NRM_100",
+      "event_type": "session_started",
+      "virtual_tick": 432130,
+      "user_id": "U004",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_NRM_5_3"
+      }
+    },
+    {
+      "event_id": "NRM_101",
+      "event_type": "currency_changed",
+      "virtual_tick": 432330,
+      "user_id": "U004",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SUP_5_3",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1200,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "NRM_102",
+      "event_type": "currency_changed",
+      "virtual_tick": 432930,
+      "user_id": "U004",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SNK_5_3",
+        "currency": "gold",
+        "delta": -80,
+        "balance_after": 1120,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "NRM_103",
+      "event_type": "session_started",
+      "virtual_tick": 432140,
+      "user_id": "U005",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_NRM_5_4"
+      }
+    },
+    {
+      "event_id": "NRM_104",
+      "event_type": "currency_changed",
+      "virtual_tick": 432340,
+      "user_id": "U005",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SUP_5_4",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1200,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "NRM_105",
+      "event_type": "currency_changed",
+      "virtual_tick": 432940,
+      "user_id": "U005",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SNK_5_4",
+        "currency": "gold",
+        "delta": -80,
+        "balance_after": 1120,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "NRM_106",
+      "event_type": "session_started",
+      "virtual_tick": 432150,
+      "user_id": "U006",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_NRM_5_5"
+      }
+    },
+    {
+      "event_id": "NRM_107",
+      "event_type": "currency_changed",
+      "virtual_tick": 432350,
+      "user_id": "U006",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SUP_5_5",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1200,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "NRM_108",
+      "event_type": "currency_changed",
+      "virtual_tick": 432950,
+      "user_id": "U006",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SNK_5_5",
+        "currency": "gold",
+        "delta": -80,
+        "balance_after": 1120,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "NRM_109",
+      "event_type": "session_started",
+      "virtual_tick": 518500,
+      "user_id": "U001",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_NRM_6_0"
+      }
+    },
+    {
+      "event_id": "NRM_110",
+      "event_type": "currency_changed",
+      "virtual_tick": 518700,
+      "user_id": "U001",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SUP_6_0",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1220,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "NRM_111",
+      "event_type": "currency_changed",
+      "virtual_tick": 519300,
+      "user_id": "U001",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SNK_6_0",
+        "currency": "gold",
+        "delta": -80,
+        "balance_after": 1140,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "NRM_112",
+      "event_type": "session_started",
+      "virtual_tick": 518510,
+      "user_id": "U002",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_NRM_6_1"
+      }
+    },
+    {
+      "event_id": "NRM_113",
+      "event_type": "currency_changed",
+      "virtual_tick": 518710,
+      "user_id": "U002",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SUP_6_1",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1220,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "NRM_114",
+      "event_type": "currency_changed",
+      "virtual_tick": 519310,
+      "user_id": "U002",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SNK_6_1",
+        "currency": "gold",
+        "delta": -80,
+        "balance_after": 1140,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "NRM_115",
+      "event_type": "session_started",
+      "virtual_tick": 518520,
+      "user_id": "U003",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_NRM_6_2"
+      }
+    },
+    {
+      "event_id": "NRM_116",
+      "event_type": "currency_changed",
+      "virtual_tick": 518720,
+      "user_id": "U003",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SUP_6_2",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1220,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "NRM_117",
+      "event_type": "currency_changed",
+      "virtual_tick": 519320,
+      "user_id": "U003",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SNK_6_2",
+        "currency": "gold",
+        "delta": -80,
+        "balance_after": 1140,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "NRM_118",
+      "event_type": "session_started",
+      "virtual_tick": 518530,
+      "user_id": "U004",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_NRM_6_3"
+      }
+    },
+    {
+      "event_id": "NRM_119",
+      "event_type": "currency_changed",
+      "virtual_tick": 518730,
+      "user_id": "U004",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SUP_6_3",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1220,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "NRM_120",
+      "event_type": "currency_changed",
+      "virtual_tick": 519330,
+      "user_id": "U004",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SNK_6_3",
+        "currency": "gold",
+        "delta": -80,
+        "balance_after": 1140,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "NRM_121",
+      "event_type": "session_started",
+      "virtual_tick": 518540,
+      "user_id": "U005",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_NRM_6_4"
+      }
+    },
+    {
+      "event_id": "NRM_122",
+      "event_type": "currency_changed",
+      "virtual_tick": 518740,
+      "user_id": "U005",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SUP_6_4",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1220,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "NRM_123",
+      "event_type": "currency_changed",
+      "virtual_tick": 519340,
+      "user_id": "U005",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SNK_6_4",
+        "currency": "gold",
+        "delta": -80,
+        "balance_after": 1140,
+        "source": "shop_purchase"
+      }
+    },
+    {
+      "event_id": "NRM_124",
+      "event_type": "session_started",
+      "virtual_tick": 518550,
+      "user_id": "U006",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_NRM_6_5"
+      }
+    },
+    {
+      "event_id": "NRM_125",
+      "event_type": "currency_changed",
+      "virtual_tick": 518750,
+      "user_id": "U006",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SUP_6_5",
+        "currency": "gold",
+        "delta": 100,
+        "balance_after": 1220,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "NRM_126",
+      "event_type": "currency_changed",
+      "virtual_tick": 519350,
+      "user_id": "U006",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_NRM_SNK_6_5",
+        "currency": "gold",
+        "delta": -80,
+        "balance_after": 1140,
+        "source": "shop_purchase"
+      }
+    }
+  ]
+}

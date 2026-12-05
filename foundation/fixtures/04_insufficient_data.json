@@ -1,0 +1,68 @@
+{
+  "schema_version": "portfolio-observations-1",
+  "source": "synthetic",
+  "dataset_label": "04 Insufficient Observation Window (1 Completed Day + Partial Day)",
+  "epoch_start_utc": "2026-12-01T00:00:00Z",
+  "until_tick": 129600,
+  "users": [
+    {
+      "user_id": "U001",
+      "segment": "new"
+    },
+    {
+      "user_id": "U002",
+      "segment": "new"
+    }
+  ],
+  "annotations": [],
+  "events": [
+    {
+      "event_id": "INS_1",
+      "event_type": "session_started",
+      "virtual_tick": 120,
+      "user_id": "U001",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_INS_0_0"
+      }
+    },
+    {
+      "event_id": "INS_2",
+      "event_type": "currency_changed",
+      "virtual_tick": 300,
+      "user_id": "U001",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_INS_0_0",
+        "currency": "gold",
+        "delta": 50,
+        "balance_after": 1050,
+        "source": "quest"
+      }
+    },
+    {
+      "event_id": "INS_3",
+      "event_type": "session_started",
+      "virtual_tick": 86600,
+      "user_id": "U002",
+      "game_version": "1.0.0",
+      "payload": {
+        "session_id": "S_INS_1_1"
+      }
+    },
+    {
+      "event_id": "INS_4",
+      "event_type": "currency_changed",
+      "virtual_tick": 86800,
+      "user_id": "U002",
+      "game_version": "1.0.0",
+      "payload": {
+        "transaction_id": "TX_INS_1_1",
+        "currency": "gold",
+        "delta": 50,
+        "balance_after": 1050,
+        "source": "quest"
+      }
+    }
+  ]
+}

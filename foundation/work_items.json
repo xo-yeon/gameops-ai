@@ -3,60 +3,60 @@
     "id": "G01",
     "project": "GameOps AI",
     "title": "합성 관측 입력·정상/이상 비교",
-    "status": "로컬 완료",
+    "status": "로컬 구현·검증 완료",
     "acceptance": "활동 감소·재화 공급 변화와 정상 입력을 화면에서 비교",
     "depends": "C01",
-    "evidence": "portfolio_validation_v14/gameops.png",
+    "evidence": "apps/api (pytest 46/46), apps/web (/data, /compare, /reports/[id]/metrics), foundation/fixtures/01~05",
     "common_prototype_status": "로컬 완료",
-    "independent_project_status": "개발 대기",
-    "note": "공통 시연에서 확인된 기능은 참고 근거일 뿐 독립 저장소의 완료로 계산하지 않음."
+    "independent_project_status": "로컬 구현·검증 완료",
+    "note": "공통 시연과 별개로 독립 저장소에서 결정적 UTC 분석, 4종 시각화 차트, 리포트 Diff 비교, 4종 보상 중복 검토(/rewards)를 구현·검증함."
   },
   {
     "id": "G02",
     "project": "GameOps AI",
     "title": "근거 보고·JSON 내보내기",
-    "status": "로컬 완료",
+    "status": "로컬 구현·검증 완료",
     "acceptance": "event ID, 지표 정의, 불확실성, 동일 report ID 내보내기",
     "depends": "G01",
-    "evidence": "portfolio_validation_v14/gameops_result.json",
+    "evidence": "apps/api (observation_input/review_report JSON Schema 검증, cited_events DB 저장), apps/web (/reports/[id], /anomalies, JSON 내보내기)",
     "common_prototype_status": "로컬 완료",
-    "independent_project_status": "개발 대기",
-    "note": "공통 시연에서 확인된 기능은 참고 근거일 뿐 독립 저장소의 완료로 계산하지 않음."
+    "independent_project_status": "로컬 구현·검증 완료",
+    "note": "동일 입력 재현성(report_id·input_sha256), 원시 event_id DB 저장 및 인스펙터, JSON 내보내기 검증 완료."
   },
   {
     "id": "G03",
     "project": "GameOps AI",
     "title": "실제 분석 Agent와 읽기 커넥터",
-    "status": "계정·모델 결정 필요",
+    "status": "로컬 구현 완료 (실호출·외부서버 미검증)",
     "acceptance": "실제 읽기 전용 데이터에서 근거 보고·비용 상한·오답 평가",
     "depends": "C04·대상 게임 접근",
-    "evidence": "미수행 / 현재 결정적 규칙",
+    "evidence": "apps/api (Claude Sonnet 5.5 브리핑·동향 요약·이벤트 제안 + 공유 월 5,000원 DB 직렬화 원장·캐시 + 인용/수치/예측금지 검증기 + 5종 고정 평가 사례; game-data-lab 읽기 커넥터 로컬 HTTP·모의 전송 검증)",
     "common_prototype_status": "계정·모델 결정 필요",
-    "independent_project_status": "개발 대기",
-    "note": "공통 시연에서 확인된 기능은 참고 근거일 뿐 독립 저장소의 완료로 계산하지 않음."
+    "independent_project_status": "로컬 구현 완료 (실제 Claude 호출 0건 미검증 · 외부 game-data-lab 서버 미검증)",
+    "note": "가짜 Provider 기반 pytest 46건과 5종 고정 평가 사례 검증 완료. 실제 Claude API 1회 호출(사례당 1회 평가 포함) 및 외부 game-data-lab 서버 연동은 사용자 활성화 후 수행(미검증)."
   },
   {
     "id": "G04",
     "project": "GameOps AI",
     "title": "사용자 피드백·이력 제품 화면",
-    "status": "추가 구현",
+    "status": "로컬 구현·검증 완료",
     "acceptance": "보고 간 비교·피드백·누가 언제 검토했는지 보관·재조회",
     "depends": "C05·제품 흐름 합의",
-    "evidence": "현재 화면 결과 JSON 저장만 지원",
+    "evidence": "apps/web (사이드바 기반 12개 목적별 페이지: /, /data, /reports, /reports/[id]·/metrics·/anomalies·/briefing, /rewards, /trends, /proposals, /compare, /ai-usage), Alembic 0001~0006",
     "common_prototype_status": "추가 구현",
-    "independent_project_status": "개발 대기",
-    "note": "공통 시연에서 확인된 기능은 참고 근거일 뿐 독립 저장소의 완료로 계산하지 않음."
+    "independent_project_status": "로컬 구현·검증 완료 (클라우드 배포·운영 DB 미착수)",
+    "note": "리포트 검토 기록(triage_feedback), 보상 중복 4종 판정(기존 판정 호환 매핑), 이벤트 제안 채택/보류/기각 이력(proposal_decisions), AI 호출 원장(/ai-usage) DB 저장 및 브라우저 확인 완료."
   },
   {
     "id": "G05",
     "project": "GameOps AI",
     "title": "운영자 파일럿",
-    "status": "사용자·고객 참여 필요",
+    "status": "미착수 (사용자·고객 참여 필요)",
     "acceptance": "업무 시간·수정량·유용성·오탐을 비교하고 파일럿 결정",
     "depends": "대상 사용자",
-    "evidence": "인터뷰/파일럿 계획만 준비",
+    "evidence": "미검증 / 인터뷰·파일럿 계획만 준비",
     "common_prototype_status": "사용자·고객 참여 필요",
-    "independent_project_status": "개발 대기",
-    "note": "공통 시연에서 확인된 기능은 참고 근거일 뿐 독립 저장소의 완료로 계산하지 않음."
+    "independent_project_status": "미착수 (미검증)",
+    "note": "실제 게임 운영자 대상 파일럿과 효용성·시간 절감 검증은 미수행."
   }
 ]
