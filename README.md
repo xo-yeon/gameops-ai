@@ -1,53 +1,78 @@
 # GameOps AI
 
-현재 단계: **API·데이터 기반 정리 완료 / 독립 앱 개발 미착수**.
+게임 운영자가 활동·재화 변화를 **근거 이벤트와 함께** 확인하고 다음 조치를 검토하도록 돕는 도구입니다.
 
-게임 운영자가 활동·재화 변화의 근거를 보고 다음 조치를 검토하도록 돕기.
+수치와 이상 후보는 코드가 결정적으로 계산하고, AI(Claude)는 선택적으로 설명·가설·제안만 작성합니다. 게임 데이터나 지갑·원장은 변경하지 않습니다.
 
-사용자의 작업 방식: 네 제품을 동시에 개발하지 않습니다. 한 프로젝트를 선택하고 **입력 → 처리 → 결과** 흐름을 함께 이해한 뒤 작은 기능부터 진행합니다.
+> 상태: 로컬에서 동작하는 포트폴리오 프로젝트입니다. 배포·운영 DB·실사용자 검증은 하지 않았습니다. 모든 데이터는 합성 데이터입니다.
 
-## 먼저 볼 문서
+## 화면
 
-1. [흐름과 개발 시작 조건](docs/01-flow.md)
-2. [API·데이터 출처](docs/02-sources.md)
-3. [데이터 규칙](foundation/data_contract.json)
-4. [작업 순서](docs/03-roadmap.md)
+| 경로 | 내용 |
+|---|---|
+| `/` | 최신 리포트 대시보드(지표 카드·차트·먼저 확인할 것) |
+| `/data` | 합성 예시·JSON 업로드·game-data-lab에서 분석 |
+| `/reports`, `/reports/[id]` | 리포트 이력, 지표·이상 후보·AI 브리핑 |
+| `/compare` | 리포트 두 건 비교 |
+| `/rewards` | 보상 중복 좌우 비교와 4종 판정 |
+| `/trends` | 일일 동향 집계와 AI 요약 |
+| `/proposals` | 이벤트 제안과 채택·보류·기각 기록 |
+| `/ai-usage` | AI 호출 원장과 월 한도 |
 
-## 현재 포함한 것
+## 구성
 
-- API/공개 데이터/도구의 인증·제한·권리·목적·검증 상태
-- 입력/출력과 도메인 경계, 자료 링크, 소규모 자체 창작 예시 또는 공개 스냅샷 메타데이터
-- 공통 시연과 향후 독립 제품 구현의 구분
+- `apps/api`: Python 3.11+, FastAPI, Pydantic, SQLAlchemy, Alembic, SQLite
+- `apps/web`: Next.js, TypeScript, Tailwind CSS, Recharts
+- `foundation/`: 입력·리포트 스키마, 합성 예시, 출처·예산 정책
 
-## 아직 시작하지 않은 것
+## 실행
 
-- 독립 앱·실제 AI Agent·운영 배포·고객/전문가 검증
-- 유료 자원·외부 복구·고객 연락·GitHub Actions
+API (터미널 1):
 
-공통 저장소의 기존 시연 코드는 보존되어 있습니다. 이 저장소로 앱 코드를 복사하거나 독립 제품 구현을 시작하지 않았습니다.
+```bash
+cd apps/api
+python3 -m venv .venv
+.venv/bin/pip install -e ".[dev]"
+.venv/bin/alembic upgrade head    # API를 처음 띄우기 전에 실행
+.venv/bin/uvicorn app.main:app --port 8000
+```
 
-## 공통 기반과 기록
+웹 (터미널 2):
 
-- [공통 API·가상 게임·Agent 설정·기존 시연](https://github.com/xo-yeon/ai-portfolio-hub)
-- [진척·작업·결정 기록](https://docs.google.com/spreadsheets/d/1ONILx3x8c6h4-mTPpPU_mttqqZCymz0aPJ_LCXoms3Y/edit)
-- 데이터 파일은 기존 Google Drive의 원본/합성/정제/평가/운영/피드백 폴더를 사용합니다.
+```bash
+cd apps/web
+npm install
+npm run dev                       # http://localhost:3000
+```
 
-활동 감소는 리텐션·이탈 원인의 증명이 아닙니다. 재화 공급 증가는 가격 인플레이션의 증명이 아닙니다.
+검사:
 
-## 기획·에이전트·환경 문서
+```bash
+(cd apps/api && .venv/bin/pytest)
+(cd apps/web && npm run typecheck)
+```
 
-[전체 문서 순서](DOCS.md) · [기획](PROJECT.md) · [구조](ARCHITECTURE.md) · [환경](ENVIRONMENT.md) · [에이전트 지침](AGENTS.md) · [스킬](SKILLS.md) · [플러그인](INTEGRATIONS.md) · [현재 상태](STATUS.md)
+## 설정 (선택)
 
-전용 스킬: [gameops-foundation](.agents/skills/gameops-foundation/SKILL.md). 현재는 문서/스킬 설정 단계이며 독립 앱 구현은 대기입니다.
+저장소 루트의 `.env`에 둡니다. 이 파일은 커밋하지 않습니다. 설정이 없어도 합성 예시 분석은 동작합니다.
 
-## 새 창·Claude·다른 에이전트
+| 변수 | 용도 |
+|---|---|
+| `GAMEOPS_AI_ENABLED` | 기본 `false`. `true`일 때만 AI 호출 |
+| `ANTHROPIC_API_KEY` | Claude API 키 |
+| `GAMEOPS_DATALAB_BASE_URL` | game-data-lab API 주소 |
+| `GAMEOPS_DATALAB_READ_KEY` | game-data-lab **읽기 전용** 키 |
+| `GAMEOPS_DATABASE_URL` | 기본값은 `.local/gameops.sqlite` |
 
-[START_HERE.md](START_HERE.md)부터 읽으세요. [HANDOFF.md](HANDOFF.md)에 이전 대화 없이 필요한 현재 맥락을 정리했습니다.
+합성 데이터 공급 서비스 game-data-lab은 별도 저장소(비공개)입니다.
 
-Codex: [AGENTS.md](AGENTS.md)와 [.agents 스킬](.agents/skills/gameops-foundation/SKILL.md). Claude Code: [CLAUDE.md](CLAUDE.md)와 [.claude 스킬](.claude/skills/gameops-foundation/SKILL.md).
+## 알아둘 한계
 
-[프로젝트 작업 기록](WORKLOG.md)을 갱신하고 이 저장소의 첫 기능부터 진행합니다. 프로젝트를 선택하고 흐름을 확인한 구현 요청은 진행할 수 있으며, '개발 대기'는 현재 구현 상태를 설명하는 말입니다.
+- 이상 탐지는 처음·마지막 최대 3일 평균 비교라서 **중간의 하루 급락은 놓칩니다.**
+- AI 응답 검증은 인용 ID와 구조화된 수치 위주이며, **자유 문장 속 수치는 걸러지지 않을 수 있습니다.**
+- 활동 감소는 리텐션·이탈 원인의 증명이 아니고, 재화 공급 증가는 가격 인플레이션의 증명이 아닙니다.
+- 인증이 없으므로 로컬에서만 사용하세요.
 
-## AI API·공유 예산
+## 문서
 
-[AI_STACK.md](AI_STACK.md)에 무료 주력/유료 품질 검토 선택과 **네 프로젝트 합산 월3만원** 예산을 기록했습니다. 실제 계정 한도·과금 연결과 한도 집행 코드는 아직 준비하지 않았습니다. 모델 선택이 필요한 작업은 이 문서부터 확인하세요.
+[기획](PROJECT.md) · [구조](ARCHITECTURE.md) · [환경](ENVIRONMENT.md) · [AI·예산](AI_STACK.md) · [데이터 출처](docs/02-sources.md) · [상태](STATUS.md) · [인수인계](HANDOFF.md) · [작업 기록](WORKLOG.md)

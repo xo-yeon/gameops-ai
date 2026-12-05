@@ -210,3 +210,9 @@
   - `/trends`·`/proposals` 프론트엔드에 `requestIdRef` 스테일 응답 가드 추가.
 - **검증**: `pytest -v` **48/48 통과**, `apps/web` `npm run typecheck` 및 `npm run build`(12개 라우트) 통과, `git diff --check` 통과.
 - **미수행 (후속)**: 외부 서버 `game-data-lab` 실연동, 운영 PostgreSQL·Vercel/백엔드 배포, 운영자 파일럿(G05), 잔여 개선(분석기 단일 일자 급락 규칙·장기 월드 5,000건 초과 페이징).
+
+## 2026-12-05 · 문서 정리 (Claude)
+
+- 삭제: START_HERE·DOCS·SKILLS·INTEGRATIONS, docs/01-flow·03-roadmap·TASK-02·TASK-03, foundation/handoff_check.json·agent_setup.json. 필요한 내용은 README·ENVIRONMENT·HANDOFF로 옮겼고 원문은 Git 이력에 있다.
+- 갱신: README, STATUS, HANDOFF, PROJECT, ARCHITECTURE, ENVIRONMENT, AI_STACK, AGENTS, CLAUDE, 전용 스킬 2개.
+- 확인: pytest 48/48, `tsc --noEmit`, 로컬 원장 실호출 7건(213.40원). 재현 스크립트에서 미래 이벤트·미존재 제안·날짜 범위·예상 수치(summary/risks)는 수정 확인, 본문 지어낸 수치·다른 표현의 예상 수치·하루 급락 미탐지는 남아 있다.
