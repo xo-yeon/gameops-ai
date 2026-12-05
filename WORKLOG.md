@@ -234,3 +234,8 @@
 - 사용자와 기능 방향 논의 후 `docs/04-next-instructions.md` 작성, HANDOFF 다음 작업 갱신.
 - 미수행: 지시서의 기능 구현, STATUS 갱신(구현 상태 변화 없음).
 - 커밋 전 확인: pytest 49/49, `tsc --noEmit` 통과. 임시 빌드 폴더(`.next-3102`)가 바꾼 `next-env.d.ts`·`tsconfig.json`은 커밋에서 제외.
+
+## 2026-12-05 · 포트폴리오 기획안 초안 (Claude)
+
+- 초기 기획과 비교해 `docs/05-portfolio-plan.md` 작성. 사용자 확인 전, 코드 변경·commit 없음.
+- 기획안에 전체 기능을 합치고 수정 이력 추가, 지시서에 착수 보류 표시. 문서 변경은 단위별 커밋·푸시하기로 함(AGENTS.md).

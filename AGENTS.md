@@ -20,6 +20,7 @@
 - Codex는 .agents/skills/gameops-foundation/SKILL.md, Claude Code는 .claude/skills/gameops-foundation/SKILL.md를 사용한다. 두 파일은 같은 도메인 규칙을 유지한다. 한쪽을 수정하면 다른 쪽과 비교·동기화한다.
 - Claude Code 진입점은 CLAUDE.md이며 @AGENTS.md로 공통 지침을 가져온다. 다른 에이전트는 AGENTS.md를 직접 읽는다.
 - 프로젝트 범위는 https://github.com/xo-yeon/gameops-ai이다. 형제 프로젝트의 파일을 수정하거나 함께 개발하지 않는다. 공통 저장소는 문서/참고 구현 링크이며, 초기 독립 개발을 위해 형제 폴더를 읽거나 공통 코드를 자동 복사할 필요는 없다.
+- 기획이 추가·수정되면 해당 md를 갱신하고 문서의 수정 이력(또는 WORKLOG.md)에 남긴 뒤 단위별로 커밋·푸시한다(사용자 결정 2026-12-05).
 - 작업 후 STATUS.md, HANDOFF.md, WORKLOG.md에 실제 수행·검증·미수행·다음 작업을 남긴다. 사용 가능한 중앙 기록 연결이 없더라도 이 저장소 안의 기록으로 인수인계 가능해야 한다.
 - 다른 창에서 같은 프로젝트를 동시에 수정한다면 같은 checkout을 공유하지 말고 별도 작업 폴더/브랜치로 분리한다.
 
