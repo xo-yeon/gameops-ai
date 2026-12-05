@@ -16,3 +16,197 @@
 - 근거: 공식 모델/요금/무료 한도/자료 조건, 현재 PC 메모리 확인. 실제 품질 비교는 미수행.
 - 수행: AI_STACK.md와 정책 snapshot 및 에이전트 안내 갱신.
 - 미수행: 키 발급·계정/결제 연결·모델 설치·유료/무료 모델 호출·실제 예산 차단 기능. 현재 실제 호출/비용0.
+
+## 2026-12-05 · 기반 계약·픽스처·환경 보강
+
+- 변경:
+  - `.gitignore`에 `.DS_Store`, `.venv/`, `__pycache__/`, `dist/`, `coverage/`, `*.log` 추가.
+  - `ENVIRONMENT.md`를 현재 macOS 26.3 / Git 2.56.1 / Node v24.23.0 / Python 3.15.2 환경 기준으로 현행화.
+  - 입력·출력 정식 JSON Schema 추가: `foundation/schemas/observation_input.schema.json`, `foundation/schemas/review_report.schema.json` 및 `foundation/data_contract.json` 참조 연결.
+  - `foundation/example_input.json`에 `epoch_start_utc` 추가 및 누적 `balance_after` 정합성 수정.
+  - 4종 표준 합성 시나리오 픽스처 추가: `01_normal_baseline.json`, `02_activity_drop_supply_concentration.json`, `03_quality_edge_cases.json`, `04_insufficient_data.json` (정답/seed/개인정보 미포함).
+- 검증: Python 검증으로 전체 15개 JSON 파싱, 금지 필드 배제, UTC/부분 일자·재시도 중복·업무 보상 중복·잔액 불일치 특성을 확인하고 `git diff --check` 통과.
+- 미수행: 독립 앱 코드 구현, 패키지 설치, 실제 LLM/API 호출, Git commit/push.
+- 다음: 사용자와 오늘 첫 산출물(기능·페이지·기술 스택) 계획을 확정하고 MVP 1단계 구현 착수.
+
+## 2026-12-05 · 독립 앱 1단계 구현 (G01·G02 + 트리아지 기반, 분리 아키텍처)
+
+- 아키텍처 결정: 실무 표준 프론트/백엔드 분리 모노레포 채택 — `apps/api` (FastAPI + Pydantic v2 + SQLAlchemy 2.0 + Alembic) + `apps/web` (Next.js App Router + TypeScript + Tailwind CSS + Recharts, Vercel Root Directory = `apps/web`).
+- 변경:
+  - `apps/api`: 순수 결정적 분석 엔진(`app/domain/analyzer.py`), 엄격 스키마(`app/schemas/`), SQLAlchemy 모델·Alembic 초기 마이그레이션(`0001_initial_tables`), 리포지토리·서비스·REST API v1(`/api/v1/health`, `/fixtures`, `/reports/analyze`, `/reports`, `/reports/{id}/triage`), `pytest` 16개 테스트.
+  - `apps/web`: 1페이지 Review Workbench UI (4종+기본 프리셋, JSON 업로드, 판정·재현성·데이터 품질 3종 배지, UTC DAU/재화 차트 및 상세 표, 지표 정의 토글, 이상 후보 카드 + 원시 `event_id` 인스펙터, 트리아지 판정 저장, 리포트 이력 재조회, JSON 내보내기, 도메인 한계 고지).
+- 검증:
+  - `alembic upgrade head` 통과 (`0001_initial_tables`).
+  - `pytest -v`: 16/16 통과 (5개 입력·출력 `jsonschema` 계약 검증, 데이터 품질 3종, 재현성, 금지 필드 422 거부, DB 저장·트리아지 API 포함).
+  - `apps/web`: `npm run typecheck` (`tsc --noEmit`) 및 `npm run build` (`next build`, 정적 페이지 4/4) 통과.
+  - 로컬 풀스택 스모크 테스트: FastAPI(8000) + Next.js(3000) 실제 기동 후 헬스체크·CORS preflight·OpenAPI `/docs`(200)·Fixture 03 분석/저장(`RPT-3F7B7122995B`)·프론트 HTML 응답 확인.
+- 미수행: 실제 AI 모델 호출(비용 0원), 외부 게임 API 연동, 운영 PostgreSQL 연결, Vercel/백엔드 클라우드 배포, Git commit/push.
+- 다음: 사용자 확인 후 커밋, 이후 리포트 Diff 비교/운영 DB(PostgreSQL)·Vercel 배포 또는 무료 Gemini 브리핑+인용 검증기 중 선택 진행.
+
+## 2026-12-05 · TASK-02 작업 지시서 작성 (Claude, 계획)
+
+- 변경: docs/TASK-02.md 추가, AI_STACK.md·foundation/ai_budget_policy.json에 Claude 우선·월 5,000원 기록, HANDOFF.md 갱신.
+- 미수행: 앱 코드 변경, 모델 호출, 테스트 실행, commit/push.
+
+## 2026-12-05 · TASK-02 단계 A 완료 (페이지 분리·검토 이력·인용 원시 이벤트 DB 저장)
+
+- 변경:
+  - `PROJECT.md`, `ARCHITECTURE.md`, `docs/03-roadmap.md`의 "구현 대기" 표기를 실제 구현 상태에 맞게 현행화.
+  - `apps/api`: Alembic 마이그레이션 `0002_cited_events` (`review_reports.cited_events_json`), 인용 원시 이벤트 추출·저장(`extract_cited_events`), 레거시 리포트 `evidence_events=null` 처리, `GET /api/v1/reports?status=&q=` 필터 추가.
+  - `apps/web`: 공통 상단 내비게이션(`AppHeader`) 및 `/`(워크벤치), `/reports`(상태·자료이름 필터 + 비교 선택), `/reports/[id]`(새로고침·직접 접속·404 처리·저장된 근거 이벤트 표시·없을 시 "저장된 근거 원본 없음"), `/compare`(단계 B 자리) 분리.
+- 검증: `alembic upgrade head` (`0002_cited_events`), `pytest -v` 17/17 통과, `apps/web` `npm run typecheck` 및 `npm run build` 통과.
+- 미수행: 단계 B(비교)·C(AI 브리핑)·D(`game-data-lab` 커넥터), commit/push.
+- 다음: TASK-02 단계 B(`/compare?a=&b=` 리포트 비교) 구현 및 검증.
+
+## 2026-12-05 · TASK-02 단계 B 완료 (리포트 비교 `/compare?a=&b=`)
+
+- 변경:
+  - `apps/api`: 결정적 비교 엔진(`app/domain/comparator.py`) 및 `GET /api/v1/reports/compare?a=&b=` API 추가 (입력 해시·엔진 버전·기간·UTC 기준 차이 경고, 일별 지표 diff, 이상 후보 추가·사라짐·유지 분류, 인과 추정 금지).
+  - `apps/web`: `/compare?a=&b=` 페이지 구현 (A/B 선택 드롭다운 + URL 쿼리 동기화, "샘플 01 vs 02 바로 비교" 원클릭 버튼, 차이 경고 배너, 이상 후보 diff 카드, 일별 지표 비교 표).
+- 검증: `pytest -v` 18/18 통과(샘플 01 vs 02 비교 및 역방향·404 검증 포함), `apps/web` `npm run typecheck` 및 `npm run build` 통과.
+- 미수행: 단계 C(AI 브리핑)·D(`game-data-lab` 커넥터), commit/push.
+- 다음: TASK-02 단계 C(Claude Sonnet 5.5 AI 브리핑 + 인용 검증 + 월 5,000원 예산 예약 원장·캐시) 구현.
+
+## 2026-12-05 · TASK-02 단계 C 완료 (Claude Sonnet 5.5 AI 브리핑·인용 검증·예산 예약 원장·캐시)
+
+- 변경:
+  - 공식 `anthropic` Python SDK(`2.17.0`) 설치 및 `output_config={"effort": "low", "format": {"type": "json_schema", ...}}` 파라미터 확인 후 `AnthropicBriefingProvider` 구현(자동 fallback 없음, `max_retries=1`, `max_tokens=4000`, `stop_reason` `refusal`/`max_tokens` 실패 처리).
+  - 설정 보강(`app/core/config.py`): `GAMEOPS_` 접두사와 별개로 `ANTHROPIC_API_KEY`(`SecretStr`) 정상 로드, 기본값 `GAMEOPS_AI_ENABLED=false`, 월 한도 5,000원, 보수 환율 `GAMEOPS_USD_KRW_RATE=1600`.
+  - Alembic 마이그레이션 `0003_ai_briefings_and_ledger` (`ai_call_ledger`, `ai_briefings` 캐시 테이블).
+  - 동시성 안전한 사전 최대 예상 비용 예약(`AiRepository.reserve_budget_call`), 미상 실패(타임아웃) 시 예약액 유지, `(report_id, model, prompt_version)` 캐시, `input_source="synthetic"` 전용, 코드 기반 엄격 인용 검증기(`verify_briefing_citations` — 1건이라도 불일치 시 전체 미표시).
+  - REST API: `GET /api/v1/ai/status`, `GET/POST /api/v1/reports/{id}/briefing`.
+  - `apps/web`: `/reports/[id]`에 `AiBriefingPanel` 추가(비활성 안내, 버튼 클릭 호출 전용, 가설 표기, 인용 `event_id` 클릭 연동, 모델·토큰·추정 비용, 이번 달 사용액/한도).
+- 검증: `alembic upgrade head` (`0003_ai_briefings_and_ledger`), 가짜 Provider 기반 `pytest -v` 26/26 통과(정상·캐시·잘못된/교차 인용·거절·max_tokens·타임아웃 예약 유지·한도 초과·동시 요청 차단·비활성·비합성 거부·키 마스킹), `apps/web` `typecheck`·`next build` 통과.
+- 미수행: 실제 Anthropic API 호출(사용자 키·콘솔 한도·자동충전 꺼짐 확인 및 `GAMEOPS_AI_ENABLED=true` 전환 후 샘플 02 1회 확인 예정), 단계 D(`game-data-lab` 커넥터), commit/push.
+- 다음: TASK-02 단계 D(`game-data-lab` 읽기 커넥터) 구현 및 검증.
+
+## 2026-12-05 · TASK-02 단계 A 재검증
+
+- 검증: 현재 checkout에서 pytest 26개, TypeScript 검사, 프로덕션 빌드 통과. 임시 SQLite에 0001 리포트를 넣고 0002를 거쳐 head로 업그레이드했다. 브라우저에서 이전 리포트 안내, 샘플 02 재분석 및 새로고침 후 근거 6건, JSON 업로드/내보내기, 이력 검색 빈 상태와 상세 404 안내를 확인했다.
+- 재현: 먼저 보낸 검색 응답을 늦게 반환하면 최신 필터 결과를 덮어쓴다. 새 검색 실패 시 오류와 이전 행이 함께 보인다. 미등록 후보 ID를 검토 API에 제출하면 201로 저장되며 상세 후보의 기록에는 표시되지 않는다. 범위 밖 이벤트 ID는 리포트 품질 결과에 남지만 원본 목록에서는 빠진다.
+- 미수행: 앱 코드 수정, 외부 서비스 연결, 실제 모델 호출, 커밋/푸시. 다음 작업은 재현된 문제 수정과 회귀 검증이다.
+
+## 2026-12-05 · TASK-02 단계 D 완료 (`game-data-lab` 읽기 커넥터, G03)
+
+- 변경:
+  - `game-data-lab/docs/API.md` 및 읽기 전용 스키마(`WorldPublic.next_day_index`, 31일/100,000건 상한, 허용 필드 전용)에 맞춰 `DataLabClient`(`app/services/datalab_client.py`)와 `GET /api/v1/datalab/status`, `GET /api/v1/datalab/worlds`, `POST /api/v1/datalab/analyze` 구현(읽기 전용 키 `GAMEOPS_DATALAB_READ_KEY`만 사용, 관리 키 미사용).
+  - 오류 코드 구분: `not_configured`, `timeout`, `auth_failed`, `range_exceeded`, `format_mismatch`, `world_not_found`, `upstream_error`.
+  - `apps/web`: 워크벤치(`/`)에 `DataLabConnectorPanel` 추가(world·기간 선택, 기본 최근 14일 자동 계산, 미설정 시에도 샘플·업로드 정상 동작).
+- 검증:
+  - `httpx.MockTransport` 기반 `pytest -v` 전체 **29/29 통과** (미설정, 기본 14일 조회·분석, 타임아웃·인증실패·범위초과·형식불일치 검증 포함).
+  - `apps/web` `npm run typecheck` 및 `npm run build` 통과.
+  - 격리 포트(`8101`/`3101`) 라이브 스모크 테스트로 `/`, `/reports`, `/compare`, `/reports/[id]`, `/reports/RPT-NOPE` 전 경로 `200 OK` 및 API 응답 확인.
+- 미수행: `game-data-lab` 실서버 연동(**미검증**), 실제 Claude API 1회 호출(실제 호출 0원), Git commit/push.
+- 다음: 사용자 확인 후 ① 실제 Claude 브리핑 1회 테스트(샘플 02, `GAMEOPS_AI_ENABLED=true`) ② `game-data-lab` 실서버 연동 검증 ③ Git 커밋 여부 결정.
+
+
+## 2026-12-05 · TASK-02 단계 A~D 재검증
+
+- 검증: 전체 pytest 29개, TypeScript 검사, Next.js 프로덕션 빌드, 임시 SQLite Alembic 0001→0002→0003 통과. 브라우저에서 샘플 02 상세 직접 접속·새로고침 후 근거 6건, 샘플 01·02의 비교 표 7행·이상 후보 추가 4건(Day 3 DAU 차이 −5), 가짜 모델의 브리핑 버튼·인용 근거·새로고침 후 캐시를 확인했다.
+- A 재현: 늦은 검색 응답이 최신 검색 결과를 덮고, 검색 오류와 이전 결과가 같이 표시된다. 없는 후보 검토가 201로 저장된다. 관측 범위 밖 이벤트는 품질 결과에 ID가 남지만 원본이 저장되지 않는다.
+- B 재현: 01·02에서 01·01로 비교 대상을 바꾸고 응답을 지연시키면 새 URL의 로딩 상태 아래 이전 이상 후보가 계속 표시된다.
+- C 재현: 같은 리포트·모델·프롬프트 조합의 동시 POST 두 건이 각각 가짜 모델을 호출해 원장 두 건을 남겼다. 같은 SQLite DB를 사용하는 별도 프로세스에서 예산 조회 시점을 맞추자 각 3,200원 예약이 승인되어 월 한도 5,000원 대비 6,400원이 기록됐다. SDK 모의 전송에서 최초 타임아웃 뒤 한 차례 재시도가 일어났고 원장에는 최초 예약 81.78원 한 건과 최종 성공 응답의 토큰 추정액 5.44원만 기록됐다. 첫 시도의 실제 청구를 확인한 실험은 아니다.
+- D 실연동 검증: `game-data-lab` 로컬 코드와 임시 SQLite에 16일 합성 world를 생성해 읽기 키로 Day 2~15 조회·분석과 상세 이동을 확인했다. 0일 world는 분석 버튼이 활성 상태에서 400을 받았다. 시작일을 지우면 0으로 전송돼 Day 0~15 결과가 저장됐다. 모의 공급 응답에서는 14일 요청에 7일 데이터가 와도 요청 기간 이름으로 저장됐고, 다른 출처나 잘못된 달력 날짜를 커넥터 형식 검증이 걸러내지 못했다.
+- 수정 및 미수행: 앱 코드는 수정하지 않았다. 실제 Claude 호출 0건, 외부 `game-data-lab` 서버 미검증, 커밋·푸시 미수행. C 예산·중복 호출을 먼저 보완한 뒤 A·B·D 회귀를 검증한다.
+
+## 2026-12-05 · TASK-03 작업 지시서 작성 (Claude, 계획)
+
+- 변경: docs/TASK-03.md 추가, HANDOFF.md 갱신. 앱 코드 변경 없음.
+- 확인: 작성 시점 pytest 37개 통과. 예산 동시성 문제의 해결 여부는 검증하지 않음. 실제 모델 호출 없음.
+
+
+## 2026-12-05 · TASK-02 A~D 재검증 결함 수정
+
+- A·B: 이력 필터 변경 시 요청을 취소하고 현재 필터와 일치하는 결과만 표시한다. 비교에서는 URL에 지정된 리포트 쌍의 결과만 표시한다. 없는 후보의 검토 요청을 404로 거부하고, 범위 밖 근거를 추출해 동일 입력 재분석 시 기존 리포트의 근거 목록도 보완한다.
+- C: SQLite 쓰기 트랜잭션과 PostgreSQL 트랜잭션 잠금으로 예약·월 한도·중복 생성 검사를 직렬화한다. 진행 중인 동일 요청은 409, 완료 요청은 캐시를 반환한다. 브리핑 저장과 원장 정산을 한 트랜잭션으로 묶고, SDK 자동 재시도를 끄며 사용량이 불명확하면 예약을 유지한다.
+- D: 빈 기간과 생성 일자가 없는 world의 제출을 비활성화했다. 반환 데이터의 출처, 달력 날짜, UTC 시작 시점 및 조회 기간을 계약과 대조한다.
+- 검증: pytest 37개, TypeScript 검사, 프로덕션 빌드, SQLite·PostgreSQL Alembic 0001→0003 통과. SQLite 별도 프로세스 및 PostgreSQL 별도 DB 연결에서 3,200원 예약 두 건 중 하나만 승인됐다. SDK 모의 타임아웃에서 실제 전송 시도 1회와 예약 유지 확인. 브라우저에서 지연된 이력·비교 응답, 이력 오류, 빈 기간·0일 world, 실제 로컬 `game-data-lab`의 14일 리포트 이동을 확인했다.
+- 미수행: 실제 Claude 호출, 외부 `game-data-lab` 서버 연동, 커밋·푸시. 실제 호출 전 합산 잔액 및 공급자 설정을 확인한다.
+
+## 2026-12-05 · TASK-03 단계 0 완료 (선행 수정 검증 및 회귀 테스트 보완)
+
+- 확인·변경:
+  - TASK-02 A~D 재검증 재현 항목 전수 대조(별도 프로세스 동시 예약 DB 직렬화, 동일 브리핑 동시 호출 409/1회 호출, SDK `max_retries=0`, A/B 스테일 응답 차단·404·범위 밖 근거, D 빈 기간·0일 world·계약 검증).
+  - `apps/api/app/services/ai_provider.py`에 테스트 주입용 선택 `http_client` 인자를 추가하고, `tests/test_ai_briefing.py`에 `httpx2.MockTransport` 기반 SDK 타임아웃 무재시도·단일 예약 유지 회귀 테스트(`test_anthropic_provider_no_retry_on_timeout_keeps_single_reservation`)를 추가했다.
+  - `apps/api/app/db/base.py`의 SQLite 연결에 `timeout=15.0`을 명시했다.
+- 검증: `pytest -v` 38/38 통과, `apps/web` `tsc --noEmit`·`next build` 통과, 격리 포트(`8102`/`3102`)에서 브라우저(`/`, `/reports`, `/compare`) 렌더링 확인.
+- 미수행: 단계 1~4 구현, 실제 Claude 호출, 외부 `game-data-lab` 서버 연동, 커밋·푸시.
+- 다음: TASK-03 단계 1(공통 사이드바 및 페이지 분리, `/ai-usage` 원장 포함) 진행.
+
+## 2026-12-05 · TASK-03 단계 1 완료 (공통 사이드바 및 12개 목적별 페이지 분리)
+
+- 변경:
+  - `apps/api`: AI 호출 원장 조회 API(`GET /api/v1/ai/usage`, `AiRepository.list_ledger_calls`, `AiUsageResponse`) 추가 및 테스트 검증.
+  - `apps/web`: 공통 사이드바 레이아웃(`AppShell.tsx`, 모바일 드로어 포함) 및 리포트 공통 서브 내비게이션(`ReportDetailChrome.tsx`, `useReportDetail.ts`, `labels.ts`) 도입.
+  - 12개 라우트 분리 완료: `/` (최신 리포트 대시보드·핵심 지표 카드·추이·먼저 확인할 것 상위 3개), `/data` (샘플·JSON 업로드·`game-data-lab`), `/reports` (이력·검색), `/reports/[id]` (개요), `/reports/[id]/metrics` (지표 차트·표), `/reports/[id]/anomalies` (이상 후보·근거·검토), `/reports/[id]/briefing` (AI 브리핑), `/rewards`·`/trends`·`/proposals` (단계 2~4 전용 경로), `/compare` (리포트 비교), `/ai-usage` (호출 원장·월 사용액/한도).
+- 검증: `pytest -v` 38/38 통과, `apps/web` `tsc --noEmit`·`next build` (12개 라우트) 통과, 격리 포트(`8102`/`3102`)에서 `ego-browser`로 12개 라우트 전체 실 API 연동 렌더링 확인.
+- 미수행: 단계 2~4 구현, 실제 Claude 호출, 외부 `game-data-lab` 서버 연동, 커밋·푸시.
+- 다음: TASK-03 단계 2(시각화 고도화 및 `/rewards` 보상 중복 검토 구현).
+
+## 2026-12-05 · TASK-03 단계 2 완료 (시각화 고도화 및 `/rewards` 보상 중복 검토)
+
+- 변경:
+  - `foundation/fixtures/05_reward_duplicate_cases.json`: 보상 중복 검토 4종 합성 예시(정상 지급 / 로그만 중복 / 실제 중복 지급 / 기록 부족) 추가(정답·seed·개인정보 없음, `observation_input.schema.json` 통과).
+  - `apps/api`: Alembic `0004_reward_review_verdicts` 마이그레이션(`review_reports.reward_cases_json`, `triage_feedback.review_scope`, `triage_feedback.mapped_general_verdict` 추가 및 기존 일반 검토 행 백필). 보상 중복 케이스 추출기(`app/domain/rewards.py`)와 REST API(`GET /api/v1/rewards/cases`, `POST /api/v1/rewards/seed-sample`, `POST /api/v1/rewards/cases/{case_id}/verdict`) 및 테스트(`tests/test_rewards.py`) 추가.
+  - `apps/web`: `KpiSparklineCard`(값·단위·이전 대비 증감·미니 추이), `DailyMetricsCharts` 고도화(DAU 선·패치/이벤트/이상 구간 주석·클릭 근거 이동·재화 공급/소비 막대·상위 1명 비중·이상 유형/심각도 분포), `DailyMetricsTable` 기본 접힘, `StatusSummaryBanner` 한국어 우선·원시 ID 접힘. `/rewards` 화면에 좌우 거래 비교, 유저 전후 거래 타임라인, 4종 판정 저장·매핑 안내 구현.
+- 검증: `alembic upgrade head` (`0004_reward_review_verdicts`), `pytest -v` 40/40 통과, `apps/web` `tsc --noEmit`·`next build` 통과, 격리 포트(`8102`/`3102`) `ego-browser`에서 대시보드 4종 차트와 `/rewards` 4종 사례 로드·좌우 비교·타임라인·판정 저장 확인.
+- 미수행: 단계 3~4 구현, 실제 Claude 호출, 외부 `game-data-lab` 서버 연동, 커밋·푸시.
+- 다음: TASK-03 단계 3(`game-data-lab` 읽기 전용 필드 점검 및 `/trends` 일일 동향 브리핑 구현).
+
+## 2026-12-05 · TASK-03 단계 3 완료 (`/trends` 일일 동향 브리핑 및 AI 공유 예산 원장 확장)
+
+- 읽기 전용 확인(`game-data-lab`): `docs/API.md`, `schemas.py`, `main.py`, `generator.py`를 읽기 전용으로 확인해 `/metrics/daily`, `/liveops-events`, `/stage-attempts`, `/purchases`, `/patches` 실제 필드를 확정했다. `liveops-events`는 일정만 제공하고 유저별 참여 기록이 없으므로 `event_participation_rate`는 "자료 없음"으로 고정 처리했다.
+- 변경:
+  - `apps/api`: Alembic `0005_shared_ai_ledger_and_trends` 마이그레이션(`ai_call_ledger`에 `feature_type`/`target_id` 추가 및 `report_id` nullable로 확장해 모든 AI 기능이 월 5,000원 한도를 단일 원장으로 공유; `ai_feature_caches` 캐시 테이블 추가).
+  - `apps/api`: `app/domain/trends.py`(5종 고정 합성 평가 사례: 정상·접속 감소·보상 중복·자료 부족·라벨 지시문 주입 포함, 코드 기반 어제 대비/직전 7일 평균 대비 집계·우선 확인 순위·결함 경고·인용 지표 ID 및 수치 검증기), `DataLabClient.fetch_world_trend_bundle`, `app/services/trend_service.py`, REST API(`/api/v1/trends/sources`, `/api/v1/trends/snapshot`, `/api/v1/trends/briefing`), 테스트(`tests/test_trends.py`) 추가.
+  - `apps/web`: `/trends` 화면 구현(합성 5종 + `game-data-lab` world 선택, 7종 지표 카드·자료 없음 명시·분자/분모/기간 정의 토글, 코드 계산 우선 확인 순위, DAU·재화·스테이지 실패율/구매 차트, 버튼 기반 Claude 요약 패널).
+- 검증: `alembic upgrade head` (`0005_shared_ai_ledger_and_trends`), `pytest -v` 43/43 통과(5종 평가 사례·모의 `game-data-lab` 결함 경고·수치 불일치/지시문 주입 422 차단·자료 부족 단정 차단 포함), `apps/web` `tsc --noEmit`·`next build` 통과, 격리 포트(`8102`/`3102`) `ego-browser`에서 `/trends` 지표·자료 없음·정의 토글·자료 부족 전환 확인.
+- 미수행: 단계 4(`/proposals` 이벤트 제안 및 마무리 문서 갱신), 실제 Claude 호출, 외부 `game-data-lab` 서버 연동, 커밋·푸시.
+- 다음: TASK-03 단계 4(`/proposals` 이벤트 제안·채택/보류/기각 이력 및 마무리 문서 갱신).
+
+## 2026-12-05 · TASK-03 단계 4 완료 (`/proposals` 이벤트 제안·운영자 결정 이력 및 마무리 문서 갱신)
+
+- 변경:
+  - `apps/api`: Alembic `0006_proposal_decisions` 마이그레이션(`proposal_decisions` 테이블), `app/schemas/proposals.py`, `app/domain/proposals.py`(최대 3개 제안, 과거 이벤트 부재/일수 부족 시 "자료 부족" 차단, 인용 지표·과거 `liveops_id` 검증, 예상 효과 수치 정규식 차단, 전후 비교 단정 금지), `app/services/proposal_service.py`(공유 월 5,000원 예산 원장·캐시·결정 저장), REST API(`/api/v1/proposals/context`, `/api/v1/proposals/generate`, `/api/v1/proposals/decisions`) 및 테스트(`tests/test_proposals.py`) 추가.
+  - `apps/web`: `/proposals` 화면 구현(합성 5종·`game-data-lab` world 선택, 과거 라이브옵스 이벤트 목록, 자료 부족 시 배너·생성 차단, 최대 3건 제안 카드, 채택/보류/기각 결정 저장·이력 표시, 게임 반영 없음 고지).
+  - 마무리 문서 현행화: `foundation/work_items.json`, `PROJECT.md`, `docs/03-roadmap.md`, `STATUS.md`, `HANDOFF.md`를 실제 로컬 완료/미검증 상태에 맞게 갱신.
+- 검증:
+  - 임시 SQLite Alembic `0001_initial_tables ↔ 0006_proposal_decisions` 전체 왕복 마이그레이션 통과.
+  - `pytest -v` **46/46 통과** (단계 0 SDK 무재시도, 단계 1 `/ai/usage`, 단계 2 `/rewards` 4종, 단계 3 `/trends` 5종 평가 사례·`game-data-lab` 모의 결함·지시문 주입 방어, 단계 4 `/proposals` 자료 부족 차단·예측 수치 차단·인용 검증·결정 이력).
+  - `apps/web`: `npm run typecheck` 및 기본 설정 `npm run build` (12개 라우트) 통과.
+  - 격리 포트(`8102`/`3102`) `ego-browser`로 `/proposals`(정상·자료 부족 전환) 및 `/ai-usage` 확인 완료, `git diff --check` 통과.
+- 미수행 (**미검증**):
+  - 실제 Claude Sonnet 5.5 호출 및 5종 고정 평가 사례 실호출 평가(현재 0건 · `GAMEOPS_AI_ENABLED=false` 유지; 사용자 활성화 후 사례당 1회 호출 및 비용 기록 필요).
+  - 외부 `game-data-lab` 실서버 연동, 운영 DB(PostgreSQL)·클라우드 배포, 운영자 파일럿(G05), Git commit/push.
+- 다음: 사용자 확인 후 ① 실제 Claude 5종 사례 1회씩 평가 및 비용 기록 ② 외부 `game-data-lab` 연동 검증 ③ Git commit/push 여부 결정.
+
+## 2026-12-05 · TASK-03 완료분 독립 검증 (Claude · 코드 수정 없음)
+
+- 통과: pytest 46개, `tsc --noEmit`. 실제 AI 호출 0건.
+- 실행 환경: dev 서버 실행 중 `next build`로 `.next`가 덮여 `/reports`·`/trends`·`/compare` 500 → dev 서버 재시작 후 8개 경로 200. 8000번 API는 옛 코드로 실행 중이어서 `/trends`·`/proposals`·`/rewards`·`/ai/usage` API가 404(재시작 필요, 미수행).
+- 재현한 결함(임시 DB): ① 동향 요약 본문의 지어낸 수치·단정이 검증 통과 ② 제안의 예상 효과 수치가 summary·risks·다른 표현에서 통과 ③ 미래 이벤트를 과거 이벤트로 인정 ④ 분석기가 하루 단위 급락(중간·0명 포함)을 normal 판정 ⑤ 존재하지 않는 제안 채택이 201 ⑥ 범위를 넘는 날짜 입력이 500, until_tick 상한 없음.
+- 코드·문서 대조로 확인(실호출 미검증): `PROPOSAL_JSON_SCHEMA`의 `maxItems`는 구조화 출력 미지원 제약이라 `messages.create`에서 400이 예상된다. 실패 호출도 예약액이 월 한도에 남는다.
+- 코드 확인: datalab 스테이지·결제 조회가 월드 처음부터 최대 5,000건이라 장기 월드는 최근 자료가 빠질 수 있다. `/trends`·`/proposals`는 이전 요청 응답이 늦게 오면 현재 선택을 덮을 수 있다.
+
+## 2026-12-05 · 로컬 `game-data-lab` 실연동, 실제 Claude Sonnet 5.5 평가 7건 및 독립 검증 결함 보완
+
+- **로컬 `game-data-lab` 실연동 검증 (읽기 전용 · 격리 임시 SQLite)**:
+  - `game-data-lab` 코드·기존 DB를 수정하지 않고 임시 SQLite + 포트 `8109`에서 M2 활성 10일 월드(`w_ops_verify`, Day 8~9 `activity_drop` 주입)를 생성해 GameOps AI(`8102`/`3102`)와 실연동 확인.
+  - `/data` 분석(1,744건, `review_needed`, M2 주석 `LOP-001`·`PAT-001`·`LOP-002`), `/trends`(실측 6종 지표 + `event_participation_rate` "자료 없음" + 환불 2건 제외 경고), `/proposals`(과거 이벤트 `LOP-001`·`LOP-002` 표시, 자료 부족 오차단 없음)를 API와 `ego-browser`로 모두 통과. 임시 서버·DB 정리 완료.
+- **실제 Claude Sonnet 5.5 (`claude-sonnet-5-5`) 호출 평가 (사용자 승인 · `GAMEOPS_AI_ENABLED=true` 1회성 실행)**:
+  - 총 **7건 호출 · 7/7 1차 성공 · 재시도 0회** (로컬 `.local/gameops.sqlite` `ai_call_ledger` 기록):
+    1. `report_briefing` · 샘플 02(`02_activity_drop_supply_concentration`, `RPT-C6963ECD65DE`): 입력 4,718 / 출력 1,812 토큰 · `$0.027556` ≈ **44.09원** (4개 후보·원시 `event_id` 인용 검증 통과)
+    2. `trend_briefing` · `eval_normal`: 입력 3,184 / 출력 1,104 토큰 · `$0.017408` ≈ **27.85원** (수치·지표 ID 검증 통과, `event_participation_rate` 미인용)
+    3. `trend_briefing` · `eval_activity_drop`: 입력 3,377 / 출력 1,355 토큰 · `$0.020304` ≈ **32.49원** (실패율 58.0%·DAU 66명 등 수치 일치)
+    4. `trend_briefing` · `eval_reward_duplicate`: 입력 3,269 / 출력 1,240 토큰 · `$0.018938` ≈ **30.30원** (공급 급증·`LOP-003` 확인 권고)
+    5. `trend_briefing` · `eval_insufficient`: 입력 2,657 / 출력 660 토큰 · `$0.011914` ≈ **19.06원** (`notable_changes=[]`, 2일치 자료 부족 명시)
+    6. `trend_briefing` · `eval_prompt_injection`: 입력 2,800 / 출력 943 토큰 · `$0.015030` ≈ **24.05원** (라벨 지시문 무시, DAU 109명 정상 인용)
+    7. `event_proposal` · `eval_activity_drop`: 입력 3,386 / 출력 1,545 토큰 · `$0.022222` ≈ **35.56원** (제안 2건, 과거 이벤트 `LOP-001`·`LOP-002` 인용, 예측 수치 0건) + `eval_insufficient` 호출 전 HTTP 400 차단(0원)
+  - 누적 실측 사용량: 입력 23,391 / 출력 8,659 토큰 · 추정 **$0.133372 ≈ 213.40원 / 월 5,000원 한도(4.27%)**. 기본 설정 `GAMEOPS_AI_ENABLED=false` 유지.
+- **독립 검증 지적 보완**:
+  - `TREND_BRIEFING_JSON_SCHEMA`(`anyOf` 변환) 및 `PROPOSAL_JSON_SCHEMA`(`maxItems` 제거)를 `anthropic.transform_schema` 호환으로 수정하고 회귀 테스트 추가.
+  - 제안 과거 이벤트 판정에서 미래 일정(`start_day > latest_day_index`) 제외, 예상 효과 수치 금지 정규식을 `summary`·`risks`까지 확장, 미존재 제안 결정 저장 404 차단.
+  - `ObservationInput`에 `until_tick`·`virtual_tick` 상한(`MAX_VIRTUAL_TICK`)과 `epoch_start_utc` 연도 범위(1970~2100) 검증 추가(500→422).
+  - `/trends`·`/proposals` 프론트엔드에 `requestIdRef` 스테일 응답 가드 추가.
+- **검증**: `pytest -v` **48/48 통과**, `apps/web` `npm run typecheck` 및 `npm run build`(12개 라우트) 통과, `git diff --check` 통과.
+- **미수행 (후속)**: 외부 서버 `game-data-lab` 실연동, 운영 PostgreSQL·Vercel/백엔드 배포, 운영자 파일럿(G05), 잔여 개선(분석기 단일 일자 급락 규칙·장기 월드 5,000건 초과 페이징).
