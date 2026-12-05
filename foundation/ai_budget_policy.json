@@ -17,7 +17,8 @@
     "project": "gameops-ai",
     "first_provider": "Anthropic Claude API",
     "model": "claude-sonnet-5-5",
-    "monthly_cap_krw": 5000,
+    "monthly_cap_krw": 10000,
+    "auto_disable_on_cap_reached": true,
     "paid_enabled_by_default": false
   },
   "models": {

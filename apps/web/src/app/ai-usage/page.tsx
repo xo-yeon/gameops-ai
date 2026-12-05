@@ -97,7 +97,7 @@ export default function AiUsagePage() {
               </h1>
             </div>
             <p className="mt-0.5 text-xs text-slate-500">
-              월 한도(5,000원) 대비 추정 누적 사용액과 모든 모델 호출 예약·정산 기록을 확인합니다.
+              월 한도({(budget?.monthly_cap_krw ?? 10000).toLocaleString()}원) 대비 추정 누적 사용액과 모든 모델 호출 예약·정산 기록을 확인합니다. 한도 도달 시 AI 호출이 자동 비활성화됩니다.
             </p>
           </div>
           <button

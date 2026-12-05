@@ -216,3 +216,21 @@
 - 삭제: START_HERE·DOCS·SKILLS·INTEGRATIONS, docs/01-flow·03-roadmap·TASK-02·TASK-03, foundation/handoff_check.json·agent_setup.json. 필요한 내용은 README·ENVIRONMENT·HANDOFF로 옮겼고 원문은 Git 이력에 있다.
 - 갱신: README, STATUS, HANDOFF, PROJECT, ARCHITECTURE, ENVIRONMENT, AI_STACK, AGENTS, CLAUDE, 전용 스킬 2개.
 - 확인: pytest 48/48, `tsc --noEmit`, 로컬 원장 실호출 7건(213.40원). 재현 스크립트에서 미래 이벤트·미존재 제안·날짜 범위·예상 수치(summary/risks)는 수정 확인, 본문 지어낸 수치·다른 표현의 예상 수치·하루 급락 미탐지는 남아 있다.
+
+## 2026-12-05 · AI 활성화(`true`), 월 한도 10,000원 상향 및 한도 도달 시 자동 비활성화
+
+- 변경(사용자 요청):
+  - `apps/api/app/core/config.py`: 기본 `ai_monthly_cap_krw`를 `10000.0`(월 10,000원)으로 상향. 로컬 `.env`(git 미추적)에 `GAMEOPS_AI_ENABLED=true`, `GAMEOPS_AI_MONTHLY_CAP_KRW=10000` 반영.
+  - `apps/api/app/services/ai_service.py`: `get_status()`에서 당월 누적 사용액이 월 한도에 도달(`month_remaining_krw <= 0`)하면 `enabled=False`, `ready=False`로 자동 전환하고 안내 사유를 반환하도록 보강(호출 시에도 DB 직렬화 예약에서 429 `budget_exceeded`로 차단).
+  - `apps/web/src/app/ai-usage/page.tsx`: 월 한도 안내 문구를 동적 한도값(`10,000원`)과 자동 비활성화 안내로 갱신.
+  - `AI_STACK.md`, `foundation/ai_budget_policy.json` 동기화.
+- 검증: `pytest -v` **49/49 통과**(`test_ai_status_auto_disables_when_monthly_cap_reached` 추가), `apps/web` `tsc --noEmit` 통과, 로컬 API(`8102`) `GET /api/v1/ai/status`에서 `enabled=true, ready=true, monthly_cap_krw=10000.0, month_spent_krw=213.4, month_remaining_krw=9786.6` 확인.
+- 미수행: Git commit/push (사용자 요청 시 진행).
+
+## 2026-12-05 · 시연 녹화와 다음 기능 방향 정리 (Claude)
+
+- 시연 녹화 중 실제 Claude 호출 3건(사용자 승인): 브리핑 43.08원, 동향 34.71원, 제안 34.04원. 원장에 반영, 당월 325.23원/10,000원.
+- 산출물(저장소 밖): 사용 가이드 PDF, 시연 영상.
+- 사용자와 기능 방향 논의 후 `docs/04-next-instructions.md` 작성, HANDOFF 다음 작업 갱신.
+- 미수행: 지시서의 기능 구현, STATUS 갱신(구현 상태 변화 없음).
+- 커밋 전 확인: pytest 49/49, `tsc --noEmit` 통과. 임시 빌드 폴더(`.next-3102`)가 바꾼 `next-env.d.ts`·`tsconfig.json`은 커밋에서 제외.

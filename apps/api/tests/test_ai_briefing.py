@@ -478,3 +478,61 @@ def test_all_ai_json_schemas_match_anthropic_structured_output_rules() -> None:
 
     for schema in (BRIEFING_JSON_SCHEMA, TREND_BRIEFING_JSON_SCHEMA, PROPOSAL_JSON_SCHEMA):
         assert anthropic.transform_schema(schema) == schema
+
+
+def test_ai_status_auto_disables_when_monthly_cap_reached() -> None:
+    """Once monthly spend reaches the 10,000 KRW cap, status automatically flips to enabled=False, ready=False."""
+    from datetime import datetime, timezone
+
+    assert Settings(_env_file=None).ai_monthly_cap_krw == 10000.0  # type: ignore[call-arg]
+
+    provider = FakeBriefingProvider(
+        lambda *_: (_ for _ in ()).throw(AssertionError("Must not call provider once cap is reached"))
+    )
+    client, SessionLocal = _setup_client(ai_enabled=True, monthly_cap_krw=10000.0, provider=provider)
+    report = _seed_sample_02(client)
+
+    # Before hitting cap: enabled=True, ready=True
+    before = client.get("/api/v1/ai/status").json()
+    assert before["enabled"] is True
+    assert before["ready"] is True
+    assert before["budget"]["monthly_cap_krw"] == 10000.0
+
+    # Insert ledger spend totaling 10,000 KRW for current UTC month
+    now = datetime.now(timezone.utc)
+    with SessionLocal() as db:
+        db.add(
+            AiCallLedgerRow(
+                called_at_utc=now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                utc_month=now.strftime("%Y-%m"),
+                feature_type="report_briefing",
+                target_id=report["report_id"],
+                report_id=report["report_id"],
+                provider="anthropic",
+                model="claude-sonnet-5-5",
+                prompt_version="briefing-v1",
+                input_tokens=10000,
+                output_tokens=5000,
+                reserved_usd=6.25,
+                reserved_krw=10000.0,
+                actual_usd=6.25,
+                actual_krw=10000.0,
+                usd_krw_rate=1600.0,
+                status="succeeded",
+                error_code=None,
+            )
+        )
+        db.commit()
+
+    # After hitting cap: enabled automatically flips to False, ready=False
+    after = client.get("/api/v1/ai/status").json()
+    assert after["enabled"] is False
+    assert after["ready"] is False
+    assert after["budget"]["month_remaining_krw"] == 0.0
+    assert after["reason"] is not None and "자동으로 비활성화" in after["reason"]
+
+    # Calling endpoint is blocked with 429 and 0 provider calls
+    blocked = client.post(f"/api/v1/reports/{report['report_id']}/briefing")
+    assert blocked.status_code == 429
+    assert blocked.json()["detail"]["code"] == "budget_exceeded"
+    assert len(provider.calls) == 0

@@ -28,7 +28,7 @@ class Settings(BaseSettings):
     ai_provider: str = "anthropic"
     ai_model: str = "claude-sonnet-5-5"
     ai_prompt_version: str = "briefing-v1"
-    ai_monthly_cap_krw: float = 5000.0
+    ai_monthly_cap_krw: float = 10000.0
     usd_krw_rate: float = 1600.0
     ai_input_usd_per_mtok: float = 2.0
     ai_output_usd_per_mtok: float = 10.0

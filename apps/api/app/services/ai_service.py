@@ -84,13 +84,21 @@ class AiBriefingService:
 
     def get_status(self) -> AiStatusResponse:
         key_ok = self._has_api_key()
-        enabled = bool(self.cfg.ai_enabled)
+        budget = self.get_budget_summary()
+        configured_enabled = bool(self.cfg.ai_enabled)
+        budget_exhausted = budget.month_remaining_krw <= 0.0
+        enabled = configured_enabled and not budget_exhausted
         ready = enabled and key_ok
         reason: str | None = None
-        if not enabled:
-            reason = "GAMEOPS_AI_ENABLED=false로 설정되어 AI 브리핑 호출이 비활성화되어 있습니다."
+        if not configured_enabled:
+            reason = "GAMEOPS_AI_ENABLED=false로 설정되어 AI 호출이 비활성화되어 있습니다."
+        elif budget_exhausted:
+            reason = (
+                f"이번 달 AI 사용액({budget.month_spent_krw:,.2f}원)이 월 한도({budget.monthly_cap_krw:,.0f}원)에 도달해 "
+                "AI 호출이 자동으로 비활성화(enabled=false)되었습니다."
+            )
         elif not key_ok:
-            reason = "ANTHROPIC_API_KEY가 설정되어 있지 않아 AI 브리핑을 생성할 수 없습니다."
+            reason = "ANTHROPIC_API_KEY가 설정되어 있지 않아 AI 호출을 생성할 수 없습니다."
 
         return AiStatusResponse(
             enabled=enabled,
@@ -99,7 +107,7 @@ class AiBriefingService:
             provider=self.cfg.ai_provider,
             model=self.cfg.ai_model,
             prompt_version=self.cfg.ai_prompt_version,
-            budget=self.get_budget_summary(),
+            budget=budget,
             reason=reason,
         )
 
