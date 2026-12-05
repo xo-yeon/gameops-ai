@@ -6,6 +6,7 @@
 secrets.json
 node_modules/
 .next/
+.next-*/
 .venv/
 .pytest_cache/
 __pycache__/
