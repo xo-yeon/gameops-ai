@@ -291,3 +291,12 @@
   - `apps/api/tests/test_ops_graph.py` 추가 및 `docs/04-next-instructions.md` 체크리스트 1-2 완료 표시.
 - 검증: `pytest -q` **71 passed** (정상 흐름·서버 재시작 체크포인트 복원·차단 후 1회 재작성·재작성 실패 후 사람 수정·AI 비활성/예산 초과 0회 호출·유저 공지 내부 지표 자리표시자 차단·승인 전 반영/내보내기 409 포함). 실제 AI 호출 0건.
 - 미수행: 1-3~1-7 구현, 푸시(1단계 완료 후 Claude 검증 대기).
+
+## 2026-12-07 · 1-3 완료 (모의 운영 API: 멱등 키·승인 검증·재시도 시험)
+
+- 변경:
+  - `apps/api/app/api/v1/mock_ops.py`: `POST /api/v1/mock-ops/events`(`Idempotency-Key` 필수, 미승인 409 거절, 멱등 중복 응답) 및 `GET /api/v1/mock-ops/events`(반영 목록) 추가, `router.py` 등록.
+  - `apps/api/tests/test_mock_ops.py`: 멱등 키 누락 400, 미승인 409·DB 변화 없음, 중복 반영 1건 유지, `GAMEOPS_MOCKOPS_FAIL_FIRST_N=1`(2회차 성공) 및 `=3`(`apply_failed`) 검증 추가.
+  - `docs/04-next-instructions.md` 체크리스트 1-3 완료 표시.
+- 검증: `pytest -q` **74 passed** (`test_mock_ops.py` 3개 포함). 실제 AI 호출 0건.
+- 미수행: 1-4~1-7 구현, 푸시(1단계 완료 후 Claude 검증 대기).
