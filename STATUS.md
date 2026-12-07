@@ -10,7 +10,7 @@
 | game-data-lab 연동 | 로컬 서버로 확인. 현재 루트 `.env`에는 연결 설정이 없음 |
 | 운영 DB·배포 | 미착수 |
 | 운영자·고객 검증 | 미수행 |
-| 다음 단계 | **2단계 상세 작성(Claude) → 구현(Antigravity)** ([지시서](docs/04-next-instructions.md)) |
+| 다음 단계 | **2단계(감지 강화·성적표) 착수 가능** — 상세는 [지시서](docs/04-next-instructions.md). 실제 world 성적표는 game-data-lab 시나리오 월드 준비(사용자) 후 |
 
 남은 문제와 다음 작업은 [HANDOFF.md](HANDOFF.md), 수행 이력은 [WORKLOG.md](WORKLOG.md)에 있습니다.
 

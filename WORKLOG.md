@@ -415,3 +415,16 @@
 - 미수행: Claude 직접 브라우저 확인(Antigravity 1-7 기록으로 갈음).
 - 푸시: 1단계 커밋 12건과 검증 기록을 원격에 푸시.
 - 다음: Claude가 2단계 상세 작성.
+
+## 2026-12-07 · 2단계 상세 작성 (Claude)
+
+- 변경: `docs/04-next-instructions.md`
+  - 2단계 개요를 상세(2-0~2-8, 2-G)로 교체하고 진행 체크리스트에 추가.
+  - 감지기 5종(하루 급변·세그먼트, farming, refund_spike, gacha_rate, reward_duplicate)을 정의.
+  - 증분 수집(Alembic 0008), 감지 실행 API, 앱 밖 채점 스크립트와 정답 분리 원칙, `/quality` 화면, 테스트 13종 정의.
+  - R단계 마이그레이션 번호를 0009로 변경. 시작 방법에 "(사용자, …) 작업은 멈춰서 보고" 규칙 추가.
+- 근거: game-data-lab `docs/API.md`·`docs/DESIGN.md`·생성기의 사건 구현을 읽기만 함.
+  - 사건 종류: activity_drop(세그먼트·플랫폼), reward_duplicate, farming(새 재화 출처 `stage_farm`), refund_spike, gacha_rate_mismatch(전설 확률 축소).
+  - 영역 API는 날짜 필터 없이 커서만 지원.
+- 미수행: 코드 변경 없음. game-data-lab 시나리오 월드(2-G)는 사용자 결정·별도 저장소 작업.
+- 다음: Antigravity 2-0부터.

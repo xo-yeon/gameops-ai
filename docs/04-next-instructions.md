@@ -1,6 +1,6 @@
 # 다음 작업 지시서
 
-작성 2026-12-05 · 개정 2026-12-07 · 구현 Antigravity, 계획·검증 Claude · **1단계 착수 가능, 미구현**
+작성 2026-12-05 · 개정 2026-12-07 · 구현 Antigravity, 계획·검증 Claude · **1단계 검증 통과 · 2단계 착수 가능**
 
 기획 근거: [포트폴리오 기획안](05-portfolio-plan.md)(2026-12-07 확정). 이 문서는 그 기획안을 구현 순서로 옮긴 것이다. 기획이 바뀌면 05를 먼저 고치고 이 문서를 맞춘다.
 
@@ -22,7 +22,7 @@
 3. 체크리스트를 `[x]`로 바꾸고 WORKLOG.md에 기록한 뒤, 같은 커밋에 넣는다. **푸시하지 않는다**(푸시는 Claude가 검증 후에 한다).
 4. 같은 단계의 다음 하위 작업으로 계속한다.
 5. 단계의 마지막 하위 작업이 끝나면 **멈추고** STATUS·HANDOFF를 갱신한 뒤 "Claude 검증 대기"로 보고한다. 검증 통과 표시(`검증: 통과`)가 붙기 전에는 다음 단계로 넘어가지 않는다.
-6. 다음 단계의 상세가 "개요"뿐이면 구현하지 말고 Claude에게 상세 작성을 요청한다.
+6. 다음 단계의 상세가 "개요"뿐이면 구현하지 말고 Claude에게 상세 작성을 요청한다. "(사용자, …)"로 표시된 하위 작업은 구현하지 말고 멈춰서 보고한다.
 7. 막히면(테스트가 이유 없이 실패, 문서와 코드가 충돌, 유료 자원·외부 계정 필요) 멈추고 WORKLOG에 상황을 적는다.
 
 ## 진행 체크리스트
@@ -41,7 +41,17 @@
 - [x] 1-8 Claude 검증 지적 수정 (아래 "1-8" 절)
 - [x] 1-9 Claude 2차 검증 지적 수정 (아래 "1-9" 절)
 
-**2단계 · 감지 강화와 성적표** — 상세 작성 전 (Claude)
+**2단계 · 감지 강화와 성적표** — 검증: 대기
+- [ ] 2-0 결정 기록과 감지 정책 파일
+- [ ] 2-1 일별 시계열과 하루 급변 감지 (남은 문제 1)
+- [ ] 2-2 영역 감지기 4종
+- [ ] 2-3 증분 수집 (Alembic 0008, 남은 문제 4)
+- [ ] 2-4 감지 실행 API와 저장
+- [ ] 2-5 성적표 채점 스크립트
+- [ ] 2-6 화면 `/quality`
+- [ ] 2-7 테스트와 완료 기준 확인
+- [ ] 2-G (사용자, game-data-lab 저장소) 시나리오 월드 준비 — 2-8 선행
+- [ ] 2-8 실제 월드 성적표 생성
 
 **3단계 · 감지부터 해결까지** — 상세 작성 전 (Claude)
 
@@ -82,8 +92,8 @@
 
 | 단계 | 내용 | 상태 |
 |---|---|---|
-| 1 | 운영 요청 → 기획서·보상표·공지 → 정책 검증·재작성 → 승인 → 모의 반영 | **다음** |
-| 2 | 감지 강화와 정확도 성적표 | 대기 |
+| 1 | 운영 요청 → 기획서·보상표·공지 → 정책 검증·재작성 → 승인 → 모의 반영 | 검증 통과 |
+| 2 | 감지 강화와 정확도 성적표 | **다음** |
 | 3 | 오늘 화면, 타임라인, 이슈 상태, 메뉴 6개 재구성, 이슈→1단계 연결 | 대기 |
 | R | 과거 자료 검색(키워드·벡터·혼합 비교), 기획 초안에 근거로 연결 | 대기 (상세 작성됨) |
 | D | 공개 시연 배포 | 대기 (착수 전 계정·비용 확인) |
@@ -304,7 +314,7 @@ flowchart TB
 
 1. **모의 반영 우회 차단(필수).** `services/mock_ops_service.py` `apply_event`:
    - 본문 `config`가 해당 실행의 최신 초안 `config`와 다르면 409 `config_mismatch`. 비교는 `model_dump()` 동등 비교.
-   - 실행당 반영 1건. 같은 `run_id`로 반영된 행이 이미 있으면 키가 달라도 새 행을 만들지 않고 409 `already_applied`. 같은 키 재요청은 지금처럼 처음 결과를 반환한다. 마이그레이션은 추가하지 않는다(R단계가 0008을 쓴다). 서비스에서 검사한다.
+   - 실행당 반영 1건. 같은 `run_id`로 반영된 행이 이미 있으면 키가 달라도 새 행을 만들지 않고 409 `already_applied`. 같은 키 재요청은 지금처럼 처음 결과를 반환한다. 마이그레이션은 추가하지 않는다. 서비스에서 검사한다.
 2. **문서 단계 대체(필수).** `agents/event_plan_graph.py` `render_docs_node`:
    - AI 문서가 형식 오류이거나 `verify_document_templates` 위반이면 추가 AI 호출 없이 `build_code_only_doc_templates`로 대체하고 `awaiting_approval`로 진행한다. 문서 `author`는 `code_template`이다.
    - 단계 기록은 `status="fallback"`, `error_code`에 첫 위반 코드, `ai_ledger_id`는 그대로 남긴다. 초안 위반 목록(`update_latest_draft_violations`)은 덮어쓰지 않는다.
@@ -375,15 +385,199 @@ flowchart TB
 
 ---
 
-## 2단계 · 감지 강화와 정확도 성적표 (개요)
+## 2단계 · 감지 강화와 정확도 성적표 (상세)
 
-1단계 종료 후 설계를 확정한다.
+작성 2026-12-07 (Claude). 이 단계는 AI를 부르지 않는다. 감지는 전부 코드이고, 비용은 0원이다.
 
-- 하루짜리 급락·급등 감지. 현재 `domain/analyzer.py`는 처음·마지막 평균만 비교한다(HANDOFF 남은 문제 1).
-- 결제 급변, 환불 급증, 보상 중복, 재화 어뷰징, 가챠 확률 이상 감지.
-- `services/datalab_client.py`의 5,000건 상한 해결: 필요한 기간만 조회(남은 문제 4).
-- 성적표: 사고를 심은 월드와 대조 월드에서 감지·미감지·오탐을 센다. 채점은 앱 밖 스크립트가 game-data-lab 정답과 대조하고, 결과 파일만 앱이 읽는다.
-- 선행(별도 저장소): game-data-lab에 사고 월드와 대조 월드 준비.
+### 입력 → 처리 → 결과
+
+- **입력:** 합성 예시(`foundation/fixtures`) 또는 game-data-lab world(읽기 키)의 관측 묶음, 결제, 가챠 기록.
+- **처리:** 일별 시계열을 만든다 → 감지기 5종이 규칙으로 이상을 찾는다 → 근거(날짜, 관측값, 기준값, 임계값, 대상 유저·이벤트 ID)와 함께 저장한다.
+- **결과:** 감지 결과 목록과 정확도 성적표. 성적표는 사건 유형별로 감지·미감지·오탐·재현율·정밀도·감지 지연을 보여준다.
+
+### 정답 분리 원칙 (면접 설명의 핵심)
+
+- 사건 정답(어느 world에 무슨 사건을 언제 넣었나)은 game-data-lab 관리 영역에만 있다. gameops-ai 앱은 읽기 키만 쓰고 정답을 읽지 않는다.
+- 채점은 앱 밖의 스크립트(`apps/api/eval/`)가 한다. 이 스크립트는 정답 파일과 앱이 저장한 감지 결과를 대조해 결과 파일만 만든다. 앱은 그 결과 파일만 읽는다.
+- `apps/api/app/` 아래 코드는 `eval` 모듈과 정답 파일을 import하거나 열지 않는다. 테스트로 강제한다(2-7).
+- gameops-ai 저장소에 game-data-lab 관리 키를 두지 않는다. 정답 파일은 사용자가 game-data-lab 쪽에서 내보내 이 저장소로 옮긴다(2-G).
+
+### 2-0 · 결정 기록과 감지 정책 파일
+
+1. `docs/adr/005-detection-and-scorecard.md`(1쪽 이내):
+   - 왜 규칙 기반 감지인가: 설명 가능, 임계값 조정 가능, 비용 0원.
+   - 왜 정답을 앱에서 분리하는가.
+   - 성적표 지표의 정의.
+2. `foundation/detection_policy.json`과 `foundation/schemas/detection_policy.schema.json`. 감지기별 임계값을 코드 밖에 둔다. 최소 항목(값은 시작값이고, 성적표를 보고 조정한다):
+
+```json
+{
+  "schema_version": "gameops-detection-policy-1",
+  "daily_spike": {"baseline_days": 7, "min_baseline_days": 5, "robust_z": 3.5, "drop_ratio": 0.3, "spike_ratio": 0.8,
+                  "metrics": ["dau", "currency_supply", "currency_sink", "purchase_amount_usd"], "per_segment": true},
+  "farming": {"new_source_max_baseline_days": 0, "min_users": 2, "user_outlier_multiplier": 3.0, "user_floor_amount": 300},
+  "refund_spike": {"baseline_days": 14, "default_base_rate": 0.02, "min_purchases": 10, "rate_multiplier": 3.0, "min_rate_gap": 0.15, "z": 3.0},
+  "gacha_rate": {"min_expected_count": 5, "z": 3.0, "window_days": 7},
+  "reward_duplicate": {"use_analyzer_rule": true},
+  "variants": {"strict": {"robust_z": 4.5, "z": 4.0}, "loose": {"robust_z": 2.5, "z": 2.0}}
+}
+```
+
+`variants`는 성적표의 임계값 비교(2-5)에만 쓴다.
+
+### 2-1 · 일별 시계열과 하루 급변 감지 (남은 문제 1)
+
+위치: `apps/api/app/domain/detectors/series.py`, `detectors/daily_spike.py`(새 폴더, 순수 함수).
+
+- **시계열:** 관측 묶음에서 UTC 일별 값을 만든다. `dau`(세션 유저 수), `currency_supply`(양수 변동 합), `currency_sink`(음수 변동 절대값 합), 결제가 있으면 `purchase_amount_usd`. `per_segment`가 켜져 있으면 `dau`를 유저 세그먼트별로도 만든다. game-data-lab의 activity_drop은 세그먼트나 플랫폼 단위로 들어가기 때문이다.
+- **하루 급변 규칙:** 대상일 d의 값 x를 직전 `baseline_days`일의 중앙값 m, MAD와 비교한다.
+  - 직전 자료가 `min_baseline_days`보다 적으면 판정하지 않고 "기준 기간 부족"을 남긴다.
+  - 급락: `x ≤ m × (1 − drop_ratio)`이면서 로버스트 z `0.6745 × (x − m) / MAD`가 `−robust_z` 이하. MAD가 0이면 비율 조건만 본다.
+  - 급등: `x ≥ m × (1 + spike_ratio)`이면서 z가 `robust_z` 이상.
+  - `x = 0`이고 `m > 0`이면 무조건 급락이고 심각도는 high다.
+  - 기준값 계산에는 이미 급변으로 판정된 날을 넣지 않는다. 연속 급락이 기준을 끌어내려 둘째 날부터 놓치는 것을 막기 위해서다.
+- **분석기 연결:** `domain/analyzer.py`의 기존 처음·마지막 평균 비교는 유지하고, `dau`·`currency_supply` 하루 급변 결과를 리포트 근거에 추가한다. 하루 급변이 하나라도 있으면 상태는 `review_needed`다.
+- **회귀 자료:** `foundation/fixtures/06_single_day_crash.json`. 10일 중 6일째 DAU가 0명이고 처음·마지막 평균은 비슷하다. 지금 분석기는 `normal`로 판정하고, 고친 뒤에는 `review_needed`여야 한다.
+
+### 2-2 · 영역 감지기 4종
+
+위치: `apps/api/app/domain/detectors/`. 모두 순수 함수다. 입력은 시계열·기록, 출력은 아래 형식의 감지 결과 목록이다.
+
+**감지 결과 형식(`Finding`):**
+- `finding_id`: 감지기·대상·날짜로 만든 결정적 해시.
+- `detector`: `daily_spike` | `farming` | `refund_spike` | `gacha_rate` | `reward_duplicate`
+- `incident_type`: `activity_drop` | `reward_duplicate` | `farming` | `refund_spike` | `gacha_rate_mismatch` | `purchase_shift` | `other`. 성적표 대조용이다. `daily_spike`의 `dau` 급락은 `activity_drop`, `purchase_amount_usd` 급변은 `purchase_shift`, 나머지는 `other`로 둔다.
+- `metric`, `segment`(없으면 null), `start_day`, `end_day`, `severity`(`low` | `medium` | `high`), `observed`, `baseline`, `threshold`.
+- `evidence`: 유저 ID나 이벤트 ID 최대 20개, 전체 건수.
+- `summary`: 코드가 만든 한국어 한 문장. AI가 아니다.
+
+**감지기:**
+
+1. **farming:** game-data-lab의 farming은 일부 유저에게 평소에 없던 출처(`source`)의 재화 지급을 반복해서 넣는다.
+   - 새 출처: 기준 기간에 `new_source_max_baseline_days`일 이하로만 보이던 출처가 오늘 `min_users`명 이상에게 지급되면 감지한다.
+   - 유저 이상치: 유저의 하루 재화 획득이 `max(user_floor_amount, 기준 기간 전체 유저 하루 획득 p95 × user_outlier_multiplier)`를 넘으면 감지한다.
+   - 근거에는 유저 목록과 출처를 넣는다.
+2. **refund_spike:** 결제일 기준 환불 비율 = 그날 결제 중 나중에 환불된 건수 ÷ 그날 결제 건수. 3일 이동 합으로 계산한다.
+   - 결제가 `min_purchases`건 미만이면 판정하지 않고 "표본 부족"을 남긴다.
+   - 기준 비율 b는 직전 `baseline_days`일이다. 자료가 없으면 `default_base_rate`를 쓴다.
+   - `rate ≥ max(b × rate_multiplier, b + min_rate_gap)`이면서 이항 z가 `z` 이상이면 감지한다.
+3. **gacha_rate:** 가챠 ID와 등급별로 `window_days` 이동 구간의 관측 횟수와 기대 횟수(n × 표 확률)를 비교한다.
+   - 기대 횟수가 `min_expected_count` 미만이면 판정하지 않고 "표본 부족"을 남긴다. 작은 world에서는 전설 등급이 대부분 여기에 해당한다. 성적표에서 그대로 드러낸다.
+   - 양측 이항 z의 절대값이 `z` 이상이면 감지한다. game-data-lab은 전설 확률을 낮추는 방향으로 사건을 넣으므로 낮은 쪽이 주 대상이지만, 높은 쪽도 잡는다.
+4. **reward_duplicate:** 기존 분석기의 `business_reward_duplicate`를 감지 결과 형식으로 옮긴다. 새 규칙을 만들지 않는다.
+
+자료가 없는 감지기(예: 합성 예시에는 결제·가챠가 없음)는 결과 0건과 "자료 없음"을 남긴다. 오류가 아니다.
+
+### 2-3 · 증분 수집 (Alembic `0008_datalab_sync`, 남은 문제 4)
+
+지금은 `stage-attempts`·`purchases`를 매번 처음부터 최대 5,000건 읽는다. 그래서 오래된 world는 최근 자료가 빠진다. game-data-lab의 영역 API는 날짜 필터가 없고 커서(`after`, `limit`)만 있다(game-data-lab `docs/API.md`). 그래서 받은 기록을 로컬에 쌓고, 커서 위치를 저장해 다음에는 새 기록만 받는다.
+
+- **테이블:**
+  - `datalab_sync_state`: `world_id`, `endpoint`, `cursor`, `row_count`, `last_synced_at_utc`. 기본키는 (`world_id`, `endpoint`).
+  - `datalab_records`: `world_id`, `endpoint`, `record_id`, `day_index`, `payload_json`. (`world_id`, `endpoint`, `record_id`)는 유니크, (`world_id`, `endpoint`, `day_index`)에 인덱스.
+- **대상:**
+  - `purchases`: 기록 ID는 `purchase_id`.
+  - `stage-attempts`: ID 필드는 game-data-lab `docs/DESIGN.md`에서 확인한다.
+  - `/events`: 커서는 `after_seq`이고, `gacha_pulled`만 저장한다.
+  - `/gacha-tables`: 작아서 매번 전체를 읽는다.
+  - 필드명은 game-data-lab 문서를 읽어 확인한다. game-data-lab 파일은 읽기만 하고 수정하지 않는다.
+- **동작:**
+  - `sync(world_id, endpoint)`는 저장된 커서부터 `has_more`가 거짓이 될 때까지 받는다.
+  - 페이지마다 기록 upsert와 커서 저장을 한 트랜잭션으로 묶는다. 중간에 끊겨도 다음 호출이 이어서 받는다.
+  - 한 호출의 상한은 `GAMEOPS_DATALAB_SYNC_MAX_PAGES`(기본 50)다. 상한에 걸리면 부분 수집 표시와 경고를 남기고, 다음 호출이 이어서 받는다.
+  - 동향 묶음(`fetch_world_trend_bundle`)과 감지기는 로컬 테이블에서 필요한 날짜만 조회한다. 기존 5,000건 경고 경로는 지운다.
+- `/observations`는 날짜 범위(최대 31일)를 받으므로 그대로 쓴다. 31일이 넘는 구간은 31일 단위로 나눠 받는다.
+
+### 2-4 · 감지 실행 API와 저장
+
+같은 Alembic `0008`에 다음 두 테이블을 만든다.
+
+| 테이블 | 주요 열 |
+|---|---|
+| `detection_runs` | `run_id`, `source_type`, `source_id`, `from_day`, `to_day`, `policy_sha256`, `status`, `warnings_json`, `created_at_utc` |
+| `detection_findings` | `run_id`, `finding_id`, `detector`, `incident_type`, `metric`, `segment`, `start_day`, `end_day`, `severity`, `observed`, `baseline`, `threshold`, `evidence_json`, `summary` |
+
+| 경로 | 내용 |
+|---|---|
+| `POST /api/v1/detections/run` | `{source_type, source_id, from_day?, to_day?}`. world면 증분 수집 후 감지. 결과 저장 후 반환 |
+| `GET /api/v1/detections/runs`, `GET /api/v1/detections/runs/{run_id}` | 목록, 상세(감지 결과, 경고, "표본 부족"·"자료 없음" 목록) |
+| `GET /api/v1/quality/scorecard` | `foundation/scorecard/latest.json`을 그대로 반환. 없으면 404 `scorecard_missing` |
+
+3단계에서 감지 결과를 이슈로 묶는다. 이 단계에서는 이슈 상태를 만들지 않는다.
+
+### 2-5 · 성적표 채점 스크립트
+
+위치: `apps/api/eval/`(앱 패키지 밖). 실행: `cd apps/api && .venv/bin/python -m eval.score --answers eval/answers/<파일>.json --variant default`.
+
+- **정답 파일 형식:** `{"worlds":[{"world_id":..., "role":"incident"|"control", "days":[from,to], "incidents":[{"type":..., "start_day":..., "end_day":..., "params":{...}}]}]}`
+- **채점 절차:** 각 world에 앱 API(`POST /detections/run`)나 같은 서비스 함수를 호출해 감지 결과를 얻는다. 감지기는 정답을 모른다. 그 뒤 정답과 대조한다.
+  - **감지(TP):** 같은 `incident_type`이고, 감지 구간이 사건 구간과 겹치거나 종료일 뒤 2일 안. 한 사건에 여러 감지가 붙으면 1건이다.
+  - **미감지(FN):** 맞는 감지가 없는 사건.
+  - **오탐(FP):** 어떤 사건과도 맞지 않는 감지. `other` 유형도 오탐으로 센다. 대조 world의 오탐은 "대조 world 30일당 오탐 수"로 따로 낸다.
+  - **감지 지연:** 첫 감지일 − 사건 시작일.
+- **출력:**
+  - `foundation/scorecard/latest.json`: 앱이 읽는 결과. 유형별 TP·FN·FP, 재현율, 정밀도, 평균 지연, 대조 world 오탐률, world별 목록, 정책 해시, 실행 시각, 정답 파일 이름.
+  - `docs/detection-scorecard.md`: 사람이 읽는 표. `strict`·`default`·`loose` 세 설정의 비교 표도 넣는다. 임계값을 낮추면 재현율은 오르고 오탐도 는다는 교환 관계를 보여주는 것이 목적이다.
+  - 놓친 사건은 이유를 한 줄씩 남긴다(예: "전설 기대 횟수 1.8회로 표본 부족"). 100%가 아니어도 된다. 숫자를 지어내거나 임계값을 정답에 맞춰 world별로 바꾸지 않는다.
+- **개발용 정답:** `apps/api/eval/answers/dev_fixture.json`과 테스트 전용 소형 묶음으로 채점 흐름을 먼저 완성한다. 이 결과는 성적표로 발표하지 않는다. 문서에 "개발용"으로 표시한다.
+
+### 2-6 · 화면 `/quality`
+
+- 사이드바에 "품질"을 추가한다(3단계 메뉴 6개 중 하나).
+- **성적표:**
+  - 유형별 표(사건 수, 감지, 미감지, 오탐, 재현율, 정밀도, 평균 지연)와 대조 world 오탐률.
+  - 임계값 세 설정 비교 표.
+  - world별 펼침.
+  - "채점은 앱 밖 스크립트가 하고, 앱은 결과 파일만 읽는다" 안내, 정답 파일 이름, 생성 시각.
+  - 개발용 결과면 눈에 띄게 표시한다.
+- **감지 실행:** 출처(합성 예시 / world)와 기간을 고르고 실행하면 감지 결과 목록이 나온다. 각 항목은 감지기, 유형, 기간, 관측값과 기준값, 근거 ID, 요약이다. "표본 부족"·"자료 없음" 목록도 보여준다.
+- 늦게 도착한 이전 응답이 현재 화면을 덮지 않게 한다(`requestIdRef` 방식).
+
+### 2-7 · 테스트
+
+1. 하루 급락: `06_single_day_crash`의 0명인 날을 high로 감지하고, 분석기 상태가 `review_needed`다(남은 문제 1 회귀).
+2. 완만한 변동: 15% 하락은 감지하지 않는다.
+3. 급등 감지. 연속 2일 급락은 둘째 날도 감지한다(기준값 오염 방지).
+4. 기준 기간 부족: 감지 없음, "기준 기간 부족" 기록.
+5. 세그먼트 급락: 전체 DAU는 기준 안이지만 한 세그먼트만 급락하면 해당 `segment`로 감지한다.
+6. farming: 새 출처와 유저 이상치를 감지하고 유저 목록이 맞는다.
+7. refund_spike: 감지와 표본 부족을 구분한다.
+8. gacha_rate: 전설 0.1배이고 표본이 충분하면 감지, 표본이 부족하면 판정하지 않는다.
+9. reward_duplicate: 기존 분석기 결과가 감지 결과로 옮겨진다.
+10. 증분 수집: 가짜 클라이언트에 12,000건이 있을 때 모두 저장된다(남은 문제 4 회귀). 중간에 끊긴 뒤 이어 받기, 같은 기록 재수신 시 중복이 없다.
+11. 채점: 손으로 만든 정답·감지 결과로 TP·FN·FP·지연·대조 오탐률이 맞는다.
+12. 정답 분리: `apps/api/app/` 아래 파이썬 파일에 `eval` import, `eval/answers` 경로 문자열이 없다.
+13. API: 감지 실행·조회, 성적표 파일이 없을 때 404 `scorecard_missing`.
+
+### 2-G · 시나리오 월드 준비 (사용자, game-data-lab 저장소)
+
+gameops-ai에서 하지 않는다. 사용자가 game-data-lab 저장소에서 진행하도록 요청한다(다른 프로젝트 작업이므로 사용자 승인 필요). Antigravity는 2-7까지 끝나면 여기서 멈추고 보고한다.
+
+- **world 구성(제안):** 유저 1,000명, 45일, 사건 시작은 20~30일 사이, 기간 3~7일.
+  - 대조 world 2개(사건 없음).
+  - 사건 world 5개(유형별 1개, 중간 강도).
+  - 약한 강도 world 3개(farming, refund_spike, gacha_rate_mismatch).
+- 생성 후 관리 API `GET /worlds/{id}/incidents` 결과를 위 정답 파일 형식으로 내보내 `apps/api/eval/answers/datalab_stage2.json`에 둔다. 합성 사건 정보만 들어 있어야 하고, 키는 없어야 한다.
+- gameops-ai의 루트 `.env`에는 game-data-lab 주소와 **읽기 키**만 넣는다.
+
+### 2-8 · 실제 월드 성적표 생성
+
+- 2-G가 끝나면 `eval.score`를 `datalab_stage2.json`으로 세 설정 모두 실행해 `latest.json`과 `docs/detection-scorecard.md`를 만든다.
+- 결과가 나쁘면 정책 파일의 기본값을 한 번 조정할 수 있다. 조정 전후 표를 모두 남기고, 조정 이유를 ADR 005에 적는다. world별로 임계값을 바꾸지 않는다.
+
+### 2단계 완료 기준
+
+- pytest 전체 통과, `tsc --noEmit`, `next build` 통과.
+- 남은 문제 1·4가 테스트로 재현되지 않는다. HANDOFF 표를 갱신한다.
+- 2-8까지 마쳤다면 `/quality`에 실제 world 성적표가 보인다. 2-G가 준비되지 않았으면 2-7까지로 1차 검증을 받고, 2-8은 따로 검증한다.
+
+### Claude 검증 항목 (2단계 종료 후)
+
+- 테스트를 재실행한다. `06_single_day_crash`와 12,000건 수집을 직접 확인한다.
+- `apps/api/app/` 전체에서 정답 파일·`eval` 참조가 없는지 확인한다.
+- 채점 스크립트를 직접 다시 실행해 `latest.json` 수치를 재현한다. 미감지·오탐 몇 건은 근거를 직접 따라가 본다.
+- 실제 AI 호출은 없다(0원).
+- 통과하면 `검증: 통과` 표시, 기록 갱신, 커밋·푸시. 이어서 3단계 상세를 작성한다.
 
 ## 3단계 · 감지부터 해결까지 (개요)
 
@@ -430,7 +624,7 @@ flowchart TB
 
 - 위치: `apps/api/app/domain/knowledge.py`(자르기·점수), `apps/api/app/services/knowledge_service.py`(색인·검색).
 - 자르기: 마크다운 제목 단위, 조각당 300~800자. 조각 ID는 `doc_id#순번`.
-- Alembic `0008_knowledge`: `knowledge_docs`(`doc_id`, 메타데이터, `content_sha256`), `knowledge_chunks`(`chunk_id`, `doc_id`, `text`, `embedding` BLOB(float32), `embedding_model`).
+- Alembic `0009_knowledge`(2단계가 0008을 쓴다): `knowledge_docs`(`doc_id`, 메타데이터, `content_sha256`), `knowledge_chunks`(`chunk_id`, `doc_id`, `text`, `embedding` BLOB(float32), `embedding_model`).
 - 재색인은 내용 해시가 같으면 건너뛴다. 임베딩 모델이 바뀌면 전부 다시 만든다.
 - 임베딩 인터페이스 `Embedder`를 두고, 테스트용 가짜 구현(고정 벡터)을 만든다. 저장소 인터페이스 `VectorStore`를 두어 D단계에서 PostgreSQL pgvector로 바꿀 수 있게 한다.
 
@@ -535,3 +729,4 @@ flowchart TB
 | 2026-12-07 | 1단계 1차 검증 불합격: 검증 결과와 1-8(승인 우회 차단, 문서 단계 대체, 고아 실행, 조사) 추가. AI 끈 서버 규칙 추가 |
 | 2026-12-07 | 1단계 2차 검증 불합격: 1-8 통과 확인, 실제 실행에서 공지 내부 자리표시자 노출·조사 오류 발견. 1-9 추가 |
 | 2026-12-07 | 1단계 3차 검증 통과 |
+| 2026-12-07 | 2단계 상세(2-0~2-8, 2-G) 작성. R단계 마이그레이션을 0009로 변경 |
