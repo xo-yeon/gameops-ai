@@ -269,3 +269,14 @@
   - `docs/04-next-instructions.md` 체크리스트 1-0 완료 표시.
 - 검증: `pytest -q` **64 passed** (`test_ops_policy.py` 15개 포함, 스키마 검증 및 11종 위반 코드별 통과·실패 확인). 실제 AI 호출 0건.
 - 미수행: 1-1~1-7 구현, 푸시(1단계 완료 후 Claude 검증 대기).
+
+## 2026-12-07 · 1-1 완료 (저장 구조 및 Alembic `0007_ops_runs`)
+
+- 변경:
+  - `apps/api/app/db/models.py`: `OpsRunRow`, `OpsRunStepRow`(`ai_call_ledger.id` FK), `OpsDraftRow`(`run_id, version` 유일), `OpsAuditLogRow`, `MockOpsAppliedRow`(`idempotency_key` 유일) ORM 모델 추가.
+  - `apps/api/alembic/versions/0007_ops_runs.py`: 5개 테이블 생성 및 다운그레이드 마이그레이션 추가.
+  - `apps/api/app/core/config.py`: LangGraph 별도 체크포인트 경로(`graph_checkpoint_path`, 기본 `.local/gameops-graph.sqlite`) 및 모의 운영 재시도 시험 설정(`mockops_fail_first_n`, 기본 0) 추가.
+  - `apps/api/tests/test_migrations.py`: SQLite `0001 → 0007 → base → 0007` 왕복 마이그레이션 테스트 추가.
+  - `docs/04-next-instructions.md` 체크리스트 1-1 완료 표시.
+- 검증: `.local/gameops.sqlite` `alembic upgrade head`(`0007_ops_runs`) 통과, `pytest -q` **65 passed** (`test_alembic_0001_to_0007_roundtrip_on_sqlite` 포함). 실제 AI 호출 0건.
+- 미수행: 1-2~1-7 구현, 푸시(1단계 완료 후 Claude 검증 대기).

@@ -5,6 +5,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 API_DIR = Path(__file__).resolve().parents[2]
 REPO_ROOT = Path(__file__).resolve().parents[4]
 DEFAULT_SQLITE_PATH = REPO_ROOT / ".local" / "gameops.sqlite"
+DEFAULT_GRAPH_SQLITE_PATH = REPO_ROOT / ".local" / "gameops-graph.sqlite"
 
 
 class Settings(BaseSettings):
@@ -43,6 +44,10 @@ class Settings(BaseSettings):
     datalab_base_url: str | None = None
     datalab_read_key: SecretStr | None = None
     datalab_timeout_seconds: float = 15.0
+
+    # Stage 1: LangGraph ops run workflow & Mock Ops API
+    graph_checkpoint_path: str = str(DEFAULT_GRAPH_SQLITE_PATH)
+    mockops_fail_first_n: int = 0
 
 
 settings = Settings()
