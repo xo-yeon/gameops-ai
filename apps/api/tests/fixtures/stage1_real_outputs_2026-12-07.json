@@ -1,0 +1,139 @@
+{
+ "note": "Claude 2차 검증(2026-12-07) 실제 claude-sonnet-5-5 출력. 합성 월드 eval_activity_drop, 요청 login_bonus/returning_14d/Day 20~26. 1-9 렌더링 회귀 테스트 입력.",
+ "prompt_version": "event-plan-v2",
+ "outputs": {
+  "event_plan_draft": {
+   "plan": {
+    "background": "최근 패치 이후 접속 지표가 하락했습니다. 최근 접속자는 {dau_latest}, 최근 평균은 {dau_avg_7d}로 차이가 큽니다. 복귀 유저의 재접속을 유도하기 위해 {period} 동안 접속 보상 이벤트를 운영합니다.",
+    "target_metric_id": "dau_latest",
+    "target_description": "{segment_label}의 재접속을 늘려 {dau_latest}를 최근 평균인 {dau_avg_7d} 수준으로 회복시키는 것이 목표입니다. 예상 대상 규모는 {estimated_target_users}입니다.",
+    "participation_condition": "{segment_label}에 해당하는 유저가 {period} 동안 접속하면 {reward_table}에 따른 보상을 유저별로 단회 수령합니다. 보상 가치는 유저별 {per_user_value}이며 이벤트 전체 가치는 {event_total_value}입니다.",
+    "risks": [
+     "보상 수령만 하고 이탈하는 유저가 많아 이벤트 종료 후 재접속 유지 효과가 낮을 수 있습니다.",
+     "실패율이 높은 상태라 복귀 유저가 콘텐츠 난이도 때문에 다시 이탈할 수 있습니다.",
+     "기존 이벤트와 일정이 겹치지 않는지 확인하지 않으면 동시 운영 한도를 넘을 수 있습니다.",
+     "대상 유저 규모 추정이 어긋나면 {event_total_value}가 예상과 달라질 수 있습니다."
+    ],
+    "success_check_plan": "{period} 동안 {segment_label}의 접속자 추이를 {dau_latest} 및 {dau_avg_7d}와 비교합니다. 종료 후에도 재접속이 유지되는지, 실제 지급 총량이 {event_total_value} 이내인지 점검합니다.",
+    "prelaunch_checklist": [
+     "보상 아이템 ID와 {reward_table}이 정책과 일치하는지 확인",
+     "유저별 보상 가치 {per_user_value}가 한도 이내인지 확인",
+     "이벤트 전체 가치 {event_total_value}가 총액 한도 이내인지 확인",
+     "{period}가 기존 이벤트와 겹치지 않고 동시 운영 한도를 지키는지 확인",
+     "{segment_label}의 최소 레벨 조건과 보상 사용 가능 레벨이 맞는지 확인",
+     "동일 유형 이벤트와의 중복 여부 확인"
+    ]
+   },
+   "config": {
+    "event_kind": "login_bonus",
+    "segment": "returning_14d",
+    "start_day": 20,
+    "end_day": 26,
+    "rewards": [
+     {
+      "item_id": "ITM-GEM",
+      "qty_per_user": 100
+     },
+     {
+      "item_id": "ITM-STAMINA-50",
+      "qty_per_user": 5
+     },
+     {
+      "item_id": "ITM-GOLD-POUCH",
+      "qty_per_user": 5
+     }
+    ],
+    "reward_multiplier": 1.0
+   }
+  },
+  "event_plan_docs": {
+   "internal_plan_summary": "{segment_label} 대상 {event_kind_label}을 {period} 동안 운영하여 패치 후 하락한 접속 지표({dau_latest}, 최근 평균 {dau_avg_7d})를 회복하는 계획입니다.",
+   "internal_plan_body": "배경: 패치 이후 접속 지표가 하락했습니다. 최근 접속자는 {dau_latest}, 최근 평균은 {dau_avg_7d}이며 차이가 큽니다. 또한 실패율 {stage_failure_rate}가 높아 복귀 유저의 이탈 위험이 있습니다. 복귀 유저의 재접속을 유도하기 위해 {period} 동안 {event_kind_label}을 운영합니다.\n\n목표: {segment_label}의 재접속을 늘려 {dau_latest}를 최근 평균인 {dau_avg_7d} 수준으로 회복합니다. 예상 대상 규모는 {estimated_target_users}입니다.\n\n참여 조건: {segment_label}에 해당하는 유저가 {period} 동안 접속하면 {reward_table}에 따라 보상을 유저별로 단회 수령합니다. 보상 목록은 {reward_list}입니다. 유저별 보상 가치는 {per_user_value}, 이벤트 전체 가치는 {event_total_value}입니다.\n\n리스크:\n- 보상만 수령하고 이탈하는 유저가 많아 종료 후 재접속 유지 효과가 낮을 수 있습니다.\n- 실패율 {stage_failure_rate}가 높은 상태라 복귀 유저가 콘텐츠 난이도 때문에 다시 이탈할 수 있습니다.\n- 기존 이벤트와 일정이 겹치면 동시 운영 한도를 넘을 수 있습니다.\n- 대상 규모 추정이 어긋나면 {event_total_value}가 예상과 달라질 수 있습니다.\n\n성과 점검 계획: {period} 동안 {segment_label}의 접속자 추이를 {dau_latest} 및 {dau_avg_7d}와 비교합니다. 종료 후 재접속 유지 여부와 실제 지급 총량이 {event_total_value} 이내인지 점검합니다.\n\n사전 점검 체크리스트:\n- 보상 아이템 ID와 {reward_table}이 정책과 일치하는지 확인\n- 유저별 보상 가치 {per_user_value}가 한도 이내인지 확인\n- 이벤트 전체 가치 {event_total_value}가 총액 한도 이내인지 확인\n- {period}가 기존 이벤트와 겹치지 않고 동시 운영 한도를 지키는지 확인\n- {segment_label}의 최소 레벨 조건과 보상 사용 가능 레벨 일치 확인\n- 동일 유형 이벤트와의 중복 여부 확인\n- 구매 관련 기준 금액 {purchase_amount_usd} 적용 대상 여부 확인",
+   "user_notice_title": "{segment_label} 대상 {event_kind_label} 안내",
+   "user_notice_body": "{period} 동안 {segment_label}을 대상으로 {event_kind_label}이 진행됩니다. 대상 유저가 기간 중 접속하면 {reward_table}에 따라 보상을 유저별로 단회 수령할 수 있습니다. 지급 보상은 {reward_list}입니다. 많은 참여 바랍니다.",
+   "user_notice_cautions": [
+    "이벤트 기간은 {period}이며 기간 이후에는 보상을 받을 수 없습니다.",
+    "보상은 {segment_label}에 해당하는 유저에게만 유저별로 단회 지급됩니다.",
+    "지급 보상의 상세 내용은 {reward_table}을 확인해 주세요.",
+    "운영 상황에 따라 일정 및 내용이 변경될 수 있습니다."
+   ]
+  }
+ },
+ "context": {
+  "snapshot_id": "TRD-2BE611369F54",
+  "world_name": "합성 월드 · 패치 후 접속 감소·실패율 급등",
+  "latest_utc_date": "2026-11-28",
+  "latest_day_index": 13,
+  "window_days": 14,
+  "baseline_dau": 115.71,
+  "latest_dau": 66.0,
+  "dau_avg_7d": 115.71,
+  "stage_failure_rate": 58.0,
+  "currency_supply": 30000.0,
+  "currency_sink": 21000.0,
+  "purchase_amount_usd": 49.95,
+  "existing_events": [
+   {
+    "event_id": "LOP-001",
+    "event_kind": "double_reward",
+    "title": "주말 골드 2배 보너스",
+    "start_day": 2,
+    "end_day": 4
+   },
+   {
+    "event_id": "LOP-002",
+    "event_kind": "stage_challenge",
+    "title": "챕터 3 클리어 응원 주간",
+    "start_day": 7,
+    "end_day": 9
+   }
+  ]
+ },
+ "reward_table": {
+  "currency_unit": "gem_equivalent",
+  "segment": "returning_14d",
+  "segment_label": "복귀 유저 (14일 미접속 후 복귀)",
+  "estimated_target_users": 18,
+  "estimated_dau_basis": 115.71,
+  "segment_ratio": 0.15,
+  "per_user_total_value": 175.0,
+  "event_total_value": 3150.0,
+  "rows": [
+   {
+    "item_id": "ITM-GEM",
+    "item_name": "보석",
+    "qty_per_user": 100,
+    "unit_value": 1.0,
+    "per_user_value": 100.0,
+    "estimated_target_users": 18,
+    "total_value": 1800.0,
+    "source": "코드 계산 · 합성 정책",
+    "needs_confirmation": true
+   },
+   {
+    "item_id": "ITM-STAMINA-50",
+    "item_name": "행동력 50",
+    "qty_per_user": 5,
+    "unit_value": 10.0,
+    "per_user_value": 50.0,
+    "estimated_target_users": 18,
+    "total_value": 900.0,
+    "source": "코드 계산 · 합성 정책",
+    "needs_confirmation": true
+   },
+   {
+    "item_id": "ITM-GOLD-POUCH",
+    "item_name": "골드 주머니",
+    "qty_per_user": 5,
+    "unit_value": 5.0,
+    "per_user_value": 25.0,
+    "estimated_target_users": 18,
+    "total_value": 450.0,
+    "source": "코드 계산 · 합성 정책",
+    "needs_confirmation": true
+   }
+  ],
+  "needs_confirmation": true,
+  "source_note": "합성 정책 비율 및 코드 계산 기준 (확정 필요)"
+ }
+}

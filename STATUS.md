@@ -6,11 +6,11 @@
 |---|---|
 | 앱(`apps/api`, `apps/web`) | 1단계 로컬 구현 완료. 13개 화면(`/plan` 포함), Alembic `0001~0007`, LangGraph `1.2.25` |
 | 자동 검사 | pytest 79/79, `tsc --noEmit`, `next build` 통과 (`ego-browser` `/plan` 시연 흐름 E2E 통과) |
-| 실제 AI 호출 | `claude-sonnet-5-5`. `.local` 원장 2026-12 합계 392.76원(12건). 별도로 2026-12-07 Claude 1단계 검증 중 승인 없는 호출 4건 95.84원(임시 DB, `.local` 원장 미반영). 합계 약 488.6원 / 월 10,000원 (1-8 수정 중 추가 실호출 0건) |
+| 실제 AI 호출 | `claude-sonnet-5-5`. `.local` 원장 2026-12 합계 392.76원(12건). Claude 1단계 검증용 임시 DB 별도: 1차 승인 없는 호출 4건 95.84원, 2차 승인 호출 2건 55.29원(`.local` 원장 미반영). 합계 약 543.9원 / 월 10,000원 |
 | game-data-lab 연동 | 로컬 서버로 확인. 현재 루트 `.env`에는 연결 설정이 없음 |
 | 운영 DB·배포 | 미착수 |
 | 운영자·고객 검증 | 미수행 |
-| 다음 단계 | **1단계 1-8 수정 완료 · Claude 재검증 대기** ([지시서](docs/04-next-instructions.md)) |
+| 다음 단계 | **1단계 2차 검증 불합격 → 1-9 수정 대기** ([지시서](docs/04-next-instructions.md)) |
 
 남은 문제와 다음 작업은 [HANDOFF.md](HANDOFF.md), 수행 이력은 [WORKLOG.md](WORKLOG.md)에 있습니다.
 
