@@ -280,3 +280,14 @@
   - `docs/04-next-instructions.md` 체크리스트 1-1 완료 표시.
 - 검증: `.local/gameops.sqlite` `alembic upgrade head`(`0007_ops_runs`) 통과, `pytest -q` **65 passed** (`test_alembic_0001_to_0007_roundtrip_on_sqlite` 포함). 실제 AI 호출 0건.
 - 미수행: 1-2~1-7 구현, 푸시(1단계 완료 후 Claude 검증 대기).
+
+## 2026-12-07 · 1-2 완료 (LangGraph 운영 요청 흐름 및 서비스)
+
+- 변경:
+  - `apps/api/app/schemas/ops_runs.py`: 운영 요청·초안·문서·시뮬레이션·승인·반영·모의 운영 스키마 추가.
+  - `apps/api/app/domain/ops_docs.py`: 단일 상태 전이 검증(`assert_valid_transition`, 위반 시 409), AI 초안/문서 JSON 스키마(`anthropic.transform_schema` 호환) 및 지시문 주입 방어 프롬프트, 자유 문장 숫자·자리표시자·유저 공지 내부 지표 차단 검증기, 내부 기획서·유저 공지 2종 마크다운 렌더러 구현.
+  - `apps/api/app/agents/event_plan_graph.py`: LangGraph 8개 노드(`collect_context`, `draft`, `validate`, `rewrite`, `compute_rewards`, `render_docs`, `await_approval`, `apply`)와 `SqliteSaver` 체크포인트 기반 `interrupt()`/`Command(resume=...)` 흐름 구현.
+  - `apps/api/app/services/ops_run_service.py`, `apps/api/app/services/mock_ops_service.py`: 기존 `AiRepository.reserve_feature_call` 공유 원장(`event_plan_draft`·`event_plan_rewrite`·`event_plan_docs`) 연동, 예산 초과·AI 비활성 시 0회 호출로 `needs_human_edit` 전환, 단계별 소요 시간·토큰·비용 기록, 감사 로그 및 멱등 모의 반영 구현.
+  - `apps/api/tests/test_ops_graph.py` 추가 및 `docs/04-next-instructions.md` 체크리스트 1-2 완료 표시.
+- 검증: `pytest -q` **71 passed** (정상 흐름·서버 재시작 체크포인트 복원·차단 후 1회 재작성·재작성 실패 후 사람 수정·AI 비활성/예산 초과 0회 호출·유저 공지 내부 지표 자리표시자 차단·승인 전 반영/내보내기 409 포함). 실제 AI 호출 0건.
+- 미수행: 1-3~1-7 구현, 푸시(1단계 완료 후 Claude 검증 대기).
