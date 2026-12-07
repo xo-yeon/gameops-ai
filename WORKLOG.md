@@ -258,3 +258,14 @@
 - 변경(사용자 결정): Antigravity는 하위 작업마다 로컬 커밋만 하고 푸시하지 않는다. Claude가 단계 검증 후 `검증: 통과`·기록을 갱신해 커밋하고 푸시한다. 불합격이면 실패 항목을 기록해 커밋만 하고 푸시하지 않는다. docs/04-next-instructions.md(시작 방법·작업 방식·검증 항목·수정 이력), HANDOFF.md 반영.
 - 검증: 문서 변경만. 테스트 실행 없음.
 - 다음: Antigravity가 1-0부터 진행 → 1단계 종료 후 Claude 검증·푸시.
+
+## 2026-12-07 · 1-0 완료 (결정 기록 3건, LangGraph 의존성, 합성 정책 파일 및 검증기)
+
+- 변경:
+  - `docs/adr/001-python-fastapi.md`, `002-langgraph.md`, `003-code-validates-ai.md` 작성 (ADR 002에 `langgraph==1.2.25`, `langgraph-checkpoint-sqlite==3.1.3` 및 `SqliteSaver` `interrupt`/`Command(resume=...)` 동작 검증 기록).
+  - `apps/api/pyproject.toml`에 `langgraph>=1.2.25`, `langgraph-checkpoint-sqlite>=3.1.3` 추가(LangChain 모델 래퍼 미사용).
+  - `foundation/ops_policy.json`(출처: `합성 정책`) 및 `foundation/schemas/ops_policy.schema.json` 추가.
+  - `apps/api/app/domain/ops_policy.py` 구현(정책 로더, 11종 위반 코드 검증기, 자유 문장 숫자·자리표시자 검사, 코드 보상 계산기) 및 `apps/api/tests/test_ops_policy.py` 추가.
+  - `docs/04-next-instructions.md` 체크리스트 1-0 완료 표시.
+- 검증: `pytest -q` **64 passed** (`test_ops_policy.py` 15개 포함, 스키마 검증 및 11종 위반 코드별 통과·실패 확인). 실제 AI 호출 0건.
+- 미수행: 1-1~1-7 구현, 푸시(1단계 완료 후 Claude 검증 대기).

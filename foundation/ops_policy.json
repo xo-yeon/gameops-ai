@@ -1,0 +1,94 @@
+{
+  "schema_version": "gameops-ops-policy-1",
+  "source": "합성 정책",
+  "currency_unit": "gem_equivalent",
+  "items": [
+    {
+      "item_id": "ITM-GEM",
+      "name": "보석",
+      "value": 1,
+      "max_per_user_per_event": 300,
+      "usable_min_level": 1
+    },
+    {
+      "item_id": "ITM-STAMINA-50",
+      "name": "행동력 50",
+      "value": 10,
+      "max_per_user_per_event": 10,
+      "usable_min_level": 1
+    },
+    {
+      "item_id": "ITM-SSR-TICKET",
+      "name": "SSR 확정권",
+      "value": 300,
+      "max_per_user_per_event": 1,
+      "usable_min_level": 30
+    },
+    {
+      "item_id": "ITM-GOLD-POUCH",
+      "name": "골드 주머니",
+      "value": 5,
+      "max_per_user_per_event": 20,
+      "usable_min_level": 1
+    }
+  ],
+  "per_user_value_cap": 600,
+  "event_total_value_cap": 3000000,
+  "max_duration_days": 30,
+  "max_concurrent_events": 2,
+  "no_overlap_same_kind": true,
+  "segments": [
+    "all",
+    "new_7d",
+    "returning_14d",
+    "payers",
+    "level_30_plus"
+  ],
+  "segment_rules": {
+    "all": {
+      "label": "전체 유저",
+      "guaranteed_min_level": 1,
+      "estimated_dau_ratio": 1.0
+    },
+    "new_7d": {
+      "label": "신규 유저 (가입 7일 이내)",
+      "guaranteed_min_level": 1,
+      "estimated_dau_ratio": 0.25
+    },
+    "returning_14d": {
+      "label": "복귀 유저 (14일 미접속 후 복귀)",
+      "guaranteed_min_level": 5,
+      "estimated_dau_ratio": 0.15
+    },
+    "payers": {
+      "label": "과금 유저",
+      "guaranteed_min_level": 10,
+      "estimated_dau_ratio": 0.2
+    },
+    "level_30_plus": {
+      "label": "고레벨 유저 (레벨 30 이상)",
+      "guaranteed_min_level": 30,
+      "estimated_dau_ratio": 0.35
+    }
+  },
+  "event_kinds": [
+    "login_bonus",
+    "double_reward",
+    "comeback",
+    "compensation",
+    "stage_challenge"
+  ],
+  "numeric_proper_nouns": [
+    "SSR",
+    "Stage-1",
+    "Stage-2",
+    "Stage-3",
+    "Chapter-1",
+    "Chapter-2",
+    "Chapter-3",
+    "v1.0.0",
+    "v1.1.0",
+    "v1.2.0",
+    "v1.3.0"
+  ]
+}
