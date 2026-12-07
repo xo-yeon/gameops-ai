@@ -25,7 +25,7 @@
 
 [포트폴리오 기획안](docs/05-portfolio-plan.md)이 2026-12-07 확정됐다(기술 B·LangGraph, 메뉴 6개, 요청 흐름 우선, 공개 링크).
 
-**Antigravity:** [다음 작업 지시서](docs/04-next-instructions.md)의 1단계를 1-0부터 하위 작업 순서대로 구현한다. 하위 작업마다 테스트·WORKLOG·커밋, 푸시는 Claude 검증 뒤.
+**Antigravity:** [다음 작업 지시서](docs/04-next-instructions.md)의 "Antigravity 시작 방법"을 따른다. 사용자가 "해줘"라고만 해도 진행 체크리스트의 첫 미완료 하위 작업부터 이어서 한다. 지금은 1-0부터. 단계가 끝나면 멈추고 Claude 검증을 기다린다. 진행 순서 1 → 2 → 3 → R(과거 자료 검색) → D(배포).
 
 **Claude:** 1단계 종료 후 지시서의 검증 항목을 수행하고, 실제 AI 호출은 사용자 승인 후 3회 이내.
 
