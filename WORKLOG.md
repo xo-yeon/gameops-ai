@@ -404,3 +404,14 @@
   - `docs/04-next-instructions.md` 1-9 완료 표시, `STATUS.md`·`HANDOFF.md` 갱신.
 - 검증: `pytest -v` **83/83 통과**, `apps/web` `npm run typecheck` 및 `npm run build`(13개 라우트) 통과, `git diff --check` 통과. 실제 AI 호출 0건.
 - 미수행: 원격 푸시(Claude 재검증 통과 후 Claude가 수행), 2단계 착수(재검증 통과 및 상세 작성 대기).
+
+## 2026-12-07 · 1단계 3차 검증 통과 (Claude)
+
+- 판정: **통과**. 지시서 1단계에 `검증: 통과` 표시.
+- 수행:
+  - pytest 83/83, `tsc --noEmit`, `next build` 재실행 통과.
+  - 저장된 실제 AI 출력을 새 렌더러에 다시 넣어 확인(0원): 초안 규칙 위반 3건 검출, 공지·기획서에 중괄호 0건, 조사 오류 0건.
+  - AI를 끈 임시 서버에서 1차 지적 회귀 확인(AI 호출 0건).
+- 미수행: Claude 직접 브라우저 확인(Antigravity 1-7 기록으로 갈음).
+- 푸시: 1단계 커밋 12건과 검증 기록을 원격에 푸시.
+- 다음: Claude가 2단계 상세 작성.
