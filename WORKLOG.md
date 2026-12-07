@@ -239,3 +239,9 @@
 
 - 초기 기획과 비교해 `docs/05-portfolio-plan.md` 작성. 사용자 확인 전, 코드 변경·commit 없음.
 - 기획안에 전체 기능을 합치고 수정 이력 추가, 지시서에 착수 보류 표시. 문서 변경은 단위별 커밋·푸시하기로 함(AGENTS.md).
+
+## 2026-12-07 · 기획안 확정과 지시서 개정 (Claude)
+
+- 사용자 결정: 기획안의 확인 항목 4개를 모두 진행(기술 B·LangGraph, 메뉴 6개, 요청 흐름 우선, 공개 링크). 취업용 포트폴리오 기준으로 정리 요청.
+- 변경: `docs/05-portfolio-plan.md` 확정 표시·결정 표·D 단계·취업용 산출물, `docs/04-next-instructions.md` 전면 개정(1단계 하위 작업 1-0~1-7, 상태·테이블·API·화면·테스트·완료 기준·Claude 검증 항목), PROJECT·HANDOFF·STATUS 갱신.
+- 미수행: 코드 변경, 테스트 실행, AI 호출. LangGraph 버전은 착수 시 Antigravity가 확인한다.
