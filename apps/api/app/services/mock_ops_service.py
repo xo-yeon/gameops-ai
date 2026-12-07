@@ -11,9 +11,13 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.core.config import Settings, settings as default_settings
-from app.db.models import MockOpsAppliedRow, OpsRunRow
+from app.db.models import MockOpsAppliedRow, OpsDraftRow, OpsRunRow
 from app.domain.ops_policy import OpsEventConfig, ScheduledEventRef
-from app.schemas.ops_runs import MockOpsEventListResponse, MockOpsEventRecord
+from app.schemas.ops_runs import (
+    MockOpsEventListResponse,
+    MockOpsEventRecord,
+    OpsDraftContent,
+)
 
 
 class MockOpsError(RuntimeError):
@@ -93,7 +97,28 @@ class MockOpsService:
         if run is None:
             raise MockOpsError(404, "run_not_found", f"실행 '{run_id}'을(를) 찾을 수 없습니다.")
 
-        # Idempotent replay check: if already applied under this key, return original record cleanly.
+        # 2. Verify payload config strictly matches the latest draft config of this run
+        latest_draft_row = self.db.scalars(
+            select(OpsDraftRow)
+            .where(OpsDraftRow.run_id == run_id)
+            .order_by(desc(OpsDraftRow.version))
+            .limit(1)
+        ).first()
+        if latest_draft_row is None:
+            raise MockOpsError(
+                409,
+                "config_mismatch",
+                f"실행 '{run_id}'에 승인 가능한 초안 설정이 없어 모의 반영할 수 없습니다.",
+            )
+        latest_draft = OpsDraftContent.model_validate(json.loads(latest_draft_row.content_json))
+        if latest_draft.config.model_dump() != config.model_dump():
+            raise MockOpsError(
+                409,
+                "config_mismatch",
+                "요청 본문의 운영 설정(config)이 해당 실행의 최신 승인 초안 설정과 일치하지 않습니다.",
+            )
+
+        # 3. Idempotent replay check for the same Idempotency-Key
         existing = self.db.scalars(
             select(MockOpsAppliedRow).where(MockOpsAppliedRow.idempotency_key == key)
         ).first()
@@ -105,6 +130,17 @@ class MockOpsService:
                     f"Idempotency-Key '{key}'가 다른 실행('{existing.run_id}')에 이미 사용되었습니다.",
                 )
             return self._to_record(existing, reused=True)
+
+        # 4. At most one applied record per run_id (reject different key for already-applied run)
+        existing_for_run = self.db.scalars(
+            select(MockOpsAppliedRow).where(MockOpsAppliedRow.run_id == run_id).limit(1)
+        ).first()
+        if existing_for_run is not None:
+            raise MockOpsError(
+                409,
+                "already_applied",
+                f"실행 '{run_id}'은(는) 이미 반영 완료되어(키: {existing_for_run.idempotency_key}) 다른 키로 중복 반영할 수 없습니다.",
+            )
 
         if run.status not in ("approved", "applying"):
             raise MockOpsError(

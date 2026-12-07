@@ -361,3 +361,16 @@
   - 재발 방지: 지시서·HANDOFF에 "AI 끈 서버" 규칙 추가.
 - 미수행: 브라우저 시연 흐름 확인(재검증 때 실제 호출 승인과 함께 수행).
 - 다음: Antigravity 1-8 → Claude 재검증.
+
+## 2026-12-07 · 1-8 완료 (Claude 1차 검증 지적 4건 수정 · Claude 재검증 대기)
+
+- 변경:
+  - `apps/api/app/services/mock_ops_service.py`: `apply_event`에서 요청 `config`가 해당 실행의 최신 초안 `config`와 다르면 `409 config_mismatch` 거절(`model_dump()` 동등 비교), 같은 `run_id`에 다른 멱등 키로 재요청 시 `409 already_applied` 거절(실행당 1건 보장, 같은 키 재요청은 기존 결과 멱등 반환, 마이그레이션 추가 없음).
+  - `apps/api/app/agents/event_plan_graph.py`: `render_docs_node`에서 AI 문서가 형식 오류·검증 위반(`numeric_in_free_text`, `internal_placeholder_in_notice` 등)이면 추가 AI 호출 없이 `build_code_only_doc_templates`(`author="code_template"`)로 대체하고 `awaiting_approval`로 진행, 단계 기록에 `status="fallback"`·`error_code`·`ai_ledger_id` 유지, 초안 위반 목록(`update_latest_draft_violations`)은 덮어쓰지 않음.
+  - `apps/api/app/domain/ops_docs.py`: `EVENT_PLAN_PROMPT_VERSION`을 `event-plan-v2`로 상향, 초안·문서 프롬프트에 숫자 없는 한국어 대체 표현("1인당"→"유저별", "7일 평균"→"최근 평균", 기간·날짜→`{period}`) 안내 추가, 코드 양식 공지 조사 오류("이벤트을 진행합니다" → "안내입니다.") 수정.
+  - `apps/api/app/services/ops_run_service.py`: `create_run`에서 그래프 실행 중 예외 발생 시 `ops_run_steps`·`ops_drafts`·`ops_audit_log`·`ops_runs` 고아 행을 정리하고 원래 예외(404 등)를 그대로 반환.
+  - `apps/web/src/app/plan/page.tsx`: 단계 목록에 `status="fallback"` 시 **"코드 양식으로 대체"** 배지 표시.
+  - `apps/api/tests/test_mock_ops.py`, `test_ops_graph.py`, `test_ops_runs_api.py`: 1-8 필수 테스트 4종(`config_mismatch` 409, 다른 키 `already_applied` 409, 문서 AI 숫자/내부지표 위반 시 `code_template` `fallback`·추가 호출 0회·초안 위반 비어 있음, 없는 `source_id` 404 및 고아 행 0건) 추가·갱신.
+  - `docs/04-next-instructions.md` 1-8 완료 표시, `STATUS.md`·`HANDOFF.md` 갱신.
+- 검증: `pytest -v` **79/79 통과**, `apps/web` `npm run typecheck` 및 `npm run build`(13개 라우트) 통과, `git diff --check` 통과. 실제 AI 호출 0건.
+- 미수행: 원격 푸시(Claude 재검증 통과 후 Claude가 수행), 2단계 착수(재검증 통과 및 상세 작성 대기).

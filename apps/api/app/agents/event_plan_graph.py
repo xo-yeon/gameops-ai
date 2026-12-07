@@ -456,6 +456,8 @@ def build_event_plan_graph(runtime: EventPlanRuntime, checkpointer: Any):
         templates: OpsDocumentsTemplates
         doc_author = "code_template"
         ledger_id: int | None = None
+        step_status = "succeeded"
+        step_error_code: str | None = None
 
         if not state["ai_unavailable"]:
             user_prompt = build_docs_user_prompt(
@@ -471,44 +473,38 @@ def build_event_plan_graph(runtime: EventPlanRuntime, checkpointer: Any):
             )
             ledger_id = ai_res["ledger_id"]
             if ai_res["ok"] and ai_res["raw_text"]:
+                parsed_templates: OpsDocumentsTemplates | None = None
                 try:
-                    templates = OpsDocumentsTemplates.model_validate(
+                    parsed_templates = OpsDocumentsTemplates.model_validate(
                         json.loads(ai_res["raw_text"])
                     )
                 except Exception:
-                    runtime.record_step(
-                        run_id=run_id,
-                        step="render_docs",
-                        status="failed",
-                        started_at_utc=started,
-                        ended_at_utc=_utc_now(),
-                        duration_ms=int((time.perf_counter() - t0) * 1000),
-                        ai_ledger_id=ledger_id,
-                        error_code="invalid_docs_schema",
-                    )
-                    new_status = runtime.set_status(run_id, "needs_human_edit")
-                    return {"status": new_status, "has_violations": True}
+                    step_status = "fallback"
+                    step_error_code = "invalid_docs_schema"
 
-                doc_violations = verify_document_templates(templates, runtime.policy)
-                if doc_violations:
-                    runtime.update_latest_draft_violations(run_id, doc_violations)
-                    runtime.record_step(
-                        run_id=run_id,
-                        step="render_docs",
-                        status="failed",
-                        started_at_utc=started,
-                        ended_at_utc=_utc_now(),
-                        duration_ms=int((time.perf_counter() - t0) * 1000),
-                        ai_ledger_id=ledger_id,
-                        error_code=doc_violations[0].code,
+                if parsed_templates is not None:
+                    doc_violations = verify_document_templates(
+                        parsed_templates, runtime.policy
                     )
-                    new_status = runtime.set_status(run_id, "needs_human_edit")
-                    return {"status": new_status, "has_violations": True}
-
-                doc_author = "ai"
+                    if doc_violations:
+                        # Do NOT overwrite draft violations or loop back to needs_human_edit.
+                        # Substitute deterministic code template with zero extra AI calls.
+                        templates = build_code_only_doc_templates(draft_obj)
+                        doc_author = "code_template"
+                        step_status = "fallback"
+                        step_error_code = doc_violations[0].code
+                    else:
+                        templates = parsed_templates
+                        doc_author = "ai"
+                else:
+                    templates = build_code_only_doc_templates(draft_obj)
+                    doc_author = "code_template"
             else:
-                # AI unavailable / budget cap reached during doc rendering -> fallback to code template
+                # AI unavailable / budget cap / provider error -> fallback to code template
                 templates = build_code_only_doc_templates(draft_obj)
+                doc_author = "code_template"
+                step_status = "fallback"
+                step_error_code = ai_res["error_code"]
         else:
             templates = build_code_only_doc_templates(draft_obj)
 
@@ -524,11 +520,12 @@ def build_event_plan_graph(runtime: EventPlanRuntime, checkpointer: Any):
         runtime.record_step(
             run_id=run_id,
             step="render_docs",
-            status="succeeded",
+            status=step_status,
             started_at_utc=started,
             ended_at_utc=_utc_now(),
             duration_ms=int((time.perf_counter() - t0) * 1000),
             ai_ledger_id=ledger_id,
+            error_code=step_error_code,
         )
         return {"status": new_status, "has_violations": False}
 

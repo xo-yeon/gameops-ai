@@ -210,3 +210,24 @@ def test_ops_runs_reject_and_prompt_injection_memo(tmp_path: Path) -> None:
 def assert_untrusted_wrapped(user_prompt: str) -> None:
     assert "<untrusted_input>" in user_prompt
     assert "</untrusted_input>" in user_prompt
+
+
+def test_ops_runs_unknown_source_id_returns_404_and_leaves_no_orphan(tmp_path: Path) -> None:
+    provider = SequenceFakeProvider([])
+    client, _SessionLocal, _cfg = _setup_api_client(tmp_path, provider=provider)
+
+    res = client.post(
+        "/api/v1/ops-runs",
+        json={
+            "event_kind": "login_bonus",
+            "goal_memo": "존재하지 않는 소스 테스트",
+            "segment": "all",
+            "start_day": 20,
+            "duration_days": 7,
+            "source_type": "synthetic",
+            "source_id": "nonexistent_source_999",
+            "window_days": 14,
+        },
+    )
+    assert res.status_code == 404
+    assert client.get("/api/v1/ops-runs").json()["runs"] == []

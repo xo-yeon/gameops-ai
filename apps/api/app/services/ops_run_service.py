@@ -12,7 +12,7 @@ from typing import Any, Iterator, Literal
 
 from langgraph.checkpoint.sqlite import SqliteSaver
 from langgraph.types import Command
-from sqlalchemy import desc, select
+from sqlalchemy import delete, desc, select
 from sqlalchemy.orm import Session
 
 from app.agents.event_plan_graph import AiNodeCallResult, build_event_plan_graph
@@ -599,8 +599,19 @@ class OpsRunService:
             "latest_author": "none",
             "route_after_approval": "wait",
         }
-        with self._open_graph() as graph:
-            graph.invoke(initial_state, config=config)
+        try:
+            with self._open_graph() as graph:
+                graph.invoke(initial_state, config=config)
+        except Exception:
+            # Clean up orphan run records so failed creation (e.g. 404 unknown source_id)
+            # does not remain stuck in 'collecting' in ops_runs.
+            self.db.rollback()
+            self.db.execute(delete(OpsRunStepRow).where(OpsRunStepRow.run_id == run_id))
+            self.db.execute(delete(OpsDraftRow).where(OpsDraftRow.run_id == run_id))
+            self.db.execute(delete(OpsAuditLogRow).where(OpsAuditLogRow.run_id == run_id))
+            self.db.execute(delete(OpsRunRow).where(OpsRunRow.run_id == run_id))
+            self.db.commit()
+            raise
 
         return self.get_run_detail(run_id)
 

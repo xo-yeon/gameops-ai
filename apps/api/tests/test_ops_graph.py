@@ -303,6 +303,13 @@ def test_ai_disabled_and_budget_exceeded_route_to_needs_human_edit_zero_calls(tm
         assert len(provider.calls) == 0
         assert any(s.step == "draft" and s.error_code == "ai_disabled" for s in detail.steps)
 
+        # Invalid status transition: approving while in needs_human_edit must raise 409
+        with pytest.raises(AiServiceError) as exc_trans:
+            svc.submit_decision(
+                detail.run_id, OpsDecisionRequest(action="approve", actor_label="ops")
+            )
+        assert exc_trans.value.status_code == 409
+
     # 2. Budget exceeded (cap=5 KRW < reservation)
     SessionLocal2, cfg2 = _make_env(tmp_path / "budget", ai_enabled=True, monthly_cap_krw=5.0)
     provider2 = SequenceFakeProvider([])
@@ -314,8 +321,11 @@ def test_ai_disabled_and_budget_exceeded_route_to_needs_human_edit_zero_calls(tm
         assert any(s.step == "draft" and s.error_code == "budget_exceeded" for s in detail.steps)
 
 
-def test_notice_internal_placeholder_and_free_text_digits_rejected(tmp_path: Path) -> None:
-    SessionLocal, cfg = _make_env(tmp_path)
+def test_notice_internal_placeholder_and_free_text_digits_fallback_to_code_template(
+    tmp_path: Path,
+) -> None:
+    # 1. Internal placeholder in AI user notice -> fallback to code_template, awaiting_approval, draft violations untouched
+    SessionLocal, cfg = _make_env(tmp_path / "internal_ph")
     bad_notice_docs = _valid_docs_json(
         notice_body="최근 {dau_latest} 감소로 {period} 이벤트를 진행합니다."
     )
@@ -329,20 +339,24 @@ def test_notice_internal_placeholder_and_free_text_digits_rejected(tmp_path: Pat
     with SessionLocal() as db:
         svc = OpsRunService(db, cfg=cfg, provider=provider)
         detail = svc.create_run(_base_request())
-        assert detail.status == "needs_human_edit"
-        assert any(v.code == "internal_placeholder_in_notice" for v in detail.latest_violations)
+        assert detail.status == "awaiting_approval"
+        assert detail.documents is not None
+        assert detail.documents.author == "code_template"
+        assert "{dau_latest}" not in detail.documents.user_notice_md
+        assert "이벤트을" not in detail.documents.user_notice_md
+        assert "안내입니다." in detail.documents.user_notice_md
+        assert detail.latest_violations == []
+        assert len(provider.calls) == 2
+        doc_steps = [s for s in detail.steps if s.step == "render_docs"]
+        assert len(doc_steps) == 1
+        assert doc_steps[0].status == "fallback"
+        assert doc_steps[0].error_code == "internal_placeholder_in_notice"
+        assert doc_steps[0].ai_ledger_id is not None
 
-        # Invalid status transition: approving while in needs_human_edit must raise 409
-        with pytest.raises(AiServiceError) as exc_trans:
-            svc.submit_decision(
-                detail.run_id, OpsDecisionRequest(action="approve", actor_label="ops")
-            )
-        assert exc_trans.value.status_code == 409
-
-    # Raw digits in user_notice_body must also be rejected (numeric_in_free_text)
+    # 2. Raw digits in AI user notice (e.g. "1인당 보석 300개") -> fallback to code_template, 0 extra calls
     SessionLocal2, cfg2 = _make_env(tmp_path / "digits_in_notice")
     digit_notice_docs = _valid_docs_json(
-        notice_body="이벤트 기간에 보석 300개를 지급합니다."
+        notice_body="이벤트 기간에 1인당 보석 300개를 지급합니다."
     )
     provider2 = SequenceFakeProvider(
         [
@@ -353,5 +367,13 @@ def test_notice_internal_placeholder_and_free_text_digits_rejected(tmp_path: Pat
     with SessionLocal2() as db2:
         svc2 = OpsRunService(db2, cfg=cfg2, provider=provider2)
         detail2 = svc2.create_run(_base_request())
-        assert detail2.status == "needs_human_edit"
-        assert any(v.code == "numeric_in_free_text" for v in detail2.latest_violations)
+        assert detail2.status == "awaiting_approval"
+        assert detail2.documents is not None
+        assert detail2.documents.author == "code_template"
+        assert detail2.latest_violations == []
+        assert len(provider2.calls) == 2
+        doc_steps2 = [s for s in detail2.steps if s.step == "render_docs"]
+        assert len(doc_steps2) == 1
+        assert doc_steps2[0].status == "fallback"
+        assert doc_steps2[0].error_code == "numeric_in_free_text"
+        assert doc_steps2[0].ai_ledger_id is not None

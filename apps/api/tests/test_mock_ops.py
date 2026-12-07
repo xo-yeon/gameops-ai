@@ -12,7 +12,7 @@ from sqlalchemy.orm import sessionmaker
 from app.api.v1.ai import get_ai_settings
 from app.core.config import Settings
 from app.db.base import Base, get_db
-from app.db.models import MockOpsAppliedRow, OpsRunRow
+from app.db.models import MockOpsAppliedRow, OpsDraftRow, OpsRunRow
 from app.main import create_app
 from app.schemas.ops_runs import (
     OpsApplyRequest,
@@ -65,6 +65,18 @@ def _setup_mock_ops_client(tmp_path: Path, *, fail_first_n: int = 0):
 
 def _seed_run(SessionLocal, run_id: str, status: str) -> None:
     req = _base_request()
+    draft_payload = {
+        "plan": {
+            "background": "운영 검토용 기본 초안",
+            "target_metric_id": "dau",
+            "target_description": "{segment_label} 대상",
+            "participation_condition": "접속 참여",
+            "risks": ["확인 필요"],
+            "success_check_plan": "{dau_latest} 추이 확인",
+            "prelaunch_checklist": ["최종 확인"],
+        },
+        "config": _sample_config_payload(),
+    }
     with SessionLocal() as db:
         db.add(
             OpsRunRow(
@@ -78,6 +90,16 @@ def _seed_run(SessionLocal, run_id: str, status: str) -> None:
                 rewrite_count=0,
                 created_at_utc="2026-12-07T00:00:00Z",
                 updated_at_utc="2026-12-07T00:00:00Z",
+            )
+        )
+        db.add(
+            OpsDraftRow(
+                run_id=run_id,
+                version=1,
+                author="ai",
+                content_json=json.dumps(draft_payload, ensure_ascii=False),
+                violations_json="[]",
+                created_at_utc="2026-12-07T00:00:00Z",
             )
         )
         db.commit()
@@ -137,6 +159,52 @@ def test_mock_ops_idempotent_duplicate_post_and_list(tmp_path: Path) -> None:
     listed = client.get("/api/v1/mock-ops/events").json()["events"]
     assert len(listed) == 1
     assert listed[0]["run_id"] == "RUN-APPROVED-1"
+
+
+def test_mock_ops_rejects_config_mismatch_and_different_key_already_applied(tmp_path: Path) -> None:
+    client, SessionLocal, _cfg = _setup_mock_ops_client(tmp_path)
+    _seed_run(SessionLocal, "RUN-APPROVED-GUARD", "approved")
+
+    # 1. Approved run called with tampered config (SSR ticket x99) -> 409 config_mismatch, 0 rows
+    tampered = _sample_config_payload()
+    tampered["rewards"] = [{"item_id": "ITM-SSR-TICKET", "qty_per_user": 99}]
+    r_mismatch = client.post(
+        "/api/v1/mock-ops/events",
+        headers={"Idempotency-Key": "tampered-key"},
+        json={"run_id": "RUN-APPROVED-GUARD", "config": tampered},
+    )
+    assert r_mismatch.status_code == 409
+    assert r_mismatch.json()["detail"]["code"] == "config_mismatch"
+    assert client.get("/api/v1/mock-ops/events").json()["events"] == []
+
+    # 2. First legitimate apply succeeds -> 1 row
+    r_ok = client.post(
+        "/api/v1/mock-ops/events",
+        headers={"Idempotency-Key": "key-first"},
+        json={"run_id": "RUN-APPROVED-GUARD", "config": _sample_config_payload()},
+    )
+    assert r_ok.status_code == 200
+    assert r_ok.json()["reused"] is False
+
+    # 3. Same config with DIFFERENT Idempotency-Key -> 409 already_applied, still 1 row
+    r_dup_key = client.post(
+        "/api/v1/mock-ops/events",
+        headers={"Idempotency-Key": "key-second-different"},
+        json={"run_id": "RUN-APPROVED-GUARD", "config": _sample_config_payload()},
+    )
+    assert r_dup_key.status_code == 409
+    assert r_dup_key.json()["detail"]["code"] == "already_applied"
+    assert len(client.get("/api/v1/mock-ops/events").json()["events"]) == 1
+
+    # 4. Same config with SAME Idempotency-Key -> idempotent 200 reused=True
+    r_same = client.post(
+        "/api/v1/mock-ops/events",
+        headers={"Idempotency-Key": "key-first"},
+        json={"run_id": "RUN-APPROVED-GUARD", "config": _sample_config_payload()},
+    )
+    assert r_same.status_code == 200
+    assert r_same.json()["reused"] is True
+    assert len(client.get("/api/v1/mock-ops/events").json()["events"]) == 1
 
 
 def test_apply_retries_succeed_on_fail_first_1_and_fail_on_fail_first_3(tmp_path: Path) -> None:

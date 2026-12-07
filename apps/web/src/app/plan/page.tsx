@@ -807,33 +807,45 @@ export default function PlanPage() {
                 {activeRun.steps.map((s) => {
                   const sm = STEP_META[s.step] ?? { label: s.step, isAi: false };
                   const ok = s.status === "succeeded";
+                  const isFallback = s.status === "fallback";
                   return (
                     <div
                       key={s.id}
                       className={`rounded-lg border p-2.5 text-xs ${
                         ok
                           ? "border-slate-200 bg-white"
-                          : "border-rose-200 bg-rose-50/50"
+                          : isFallback
+                            ? "border-amber-200 bg-amber-50/50"
+                            : "border-rose-200 bg-rose-50/50"
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2">
                         <div className="flex items-center gap-1.5 font-semibold text-slate-900">
                           {ok ? (
                             <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
+                          ) : isFallback ? (
+                            <AlertTriangle className="h-3.5 w-3.5 text-amber-600" />
                           ) : (
                             <AlertTriangle className="h-3.5 w-3.5 text-rose-600" />
                           )}
                           <span>{sm.label}</span>
                         </div>
-                        <span
-                          className={`rounded px-1.5 py-0.5 text-[10px] font-semibold ${
-                            sm.isAi
-                              ? "bg-indigo-100 text-indigo-800"
-                              : "bg-slate-100 text-slate-700"
-                          }`}
-                        >
-                          {sm.isAi ? "AI 호출" : "코드 계산"}
-                        </span>
+                        <div className="flex items-center gap-1">
+                          {isFallback && (
+                            <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-semibold text-amber-900">
+                              코드 양식으로 대체
+                            </span>
+                          )}
+                          <span
+                            className={`rounded px-1.5 py-0.5 text-[10px] font-semibold ${
+                              sm.isAi
+                                ? "bg-indigo-100 text-indigo-800"
+                                : "bg-slate-100 text-slate-700"
+                            }`}
+                          >
+                            {sm.isAi ? "AI 호출" : "코드 계산"}
+                          </span>
+                        </div>
                       </div>
                       <div className="mt-1 flex flex-wrap items-center justify-between gap-1 text-[11px] text-slate-500">
                         <span className="inline-flex items-center gap-1 font-mono">
@@ -848,7 +860,11 @@ export default function PlanPage() {
                           </span>
                         )}
                         {s.error_code && (
-                          <span className="font-mono text-[10px] font-semibold text-rose-700">
+                          <span
+                            className={`font-mono text-[10px] font-semibold ${
+                              isFallback ? "text-amber-800" : "text-rose-700"
+                            }`}
+                          >
                             {s.error_code}
                           </span>
                         )}
