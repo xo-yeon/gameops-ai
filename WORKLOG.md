@@ -252,3 +252,9 @@
 - 변경: `docs/04-next-instructions.md`에 R단계 상세(R-0~R-7), Antigravity 시작 방법, 진행 체크리스트 추가. `docs/05-portfolio-plan.md` 단계 표·기술 방향·산출물 갱신. HANDOFF 다음 작업 갱신.
 - 원칙: 색인 대상은 합성 자료뿐, 사용자 개인 자료는 넣지 않음. 로컬 임베딩으로 비용 0원.
 - 미수행: 코드 변경, 임베딩 모델 확인(R-0에서 Antigravity가 확인).
+
+## 2026-12-07 · 푸시 담당을 Claude로 변경 (Claude)
+
+- 변경(사용자 결정): Antigravity는 하위 작업마다 로컬 커밋만 하고 푸시하지 않는다. Claude가 단계 검증 후 `검증: 통과`·기록을 갱신해 커밋하고 푸시한다. 불합격이면 실패 항목을 기록해 커밋만 하고 푸시하지 않는다. docs/04-next-instructions.md(시작 방법·작업 방식·검증 항목·수정 이력), HANDOFF.md 반영.
+- 검증: 문서 변경만. 테스트 실행 없음.
+- 다음: Antigravity가 1-0부터 진행 → 1단계 종료 후 Claude 검증·푸시.
