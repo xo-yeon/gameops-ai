@@ -331,3 +331,27 @@ def test_notice_internal_placeholder_and_free_text_digits_rejected(tmp_path: Pat
         detail = svc.create_run(_base_request())
         assert detail.status == "needs_human_edit"
         assert any(v.code == "internal_placeholder_in_notice" for v in detail.latest_violations)
+
+        # Invalid status transition: approving while in needs_human_edit must raise 409
+        with pytest.raises(AiServiceError) as exc_trans:
+            svc.submit_decision(
+                detail.run_id, OpsDecisionRequest(action="approve", actor_label="ops")
+            )
+        assert exc_trans.value.status_code == 409
+
+    # Raw digits in user_notice_body must also be rejected (numeric_in_free_text)
+    SessionLocal2, cfg2 = _make_env(tmp_path / "digits_in_notice")
+    digit_notice_docs = _valid_docs_json(
+        notice_body="이벤트 기간에 보석 300개를 지급합니다."
+    )
+    provider2 = SequenceFakeProvider(
+        [
+            lambda _s, _u: ProviderCallResult("end_turn", _valid_draft_json(), 1000, 300),
+            lambda _s, _u: ProviderCallResult("end_turn", digit_notice_docs, 1000, 300),
+        ]
+    )
+    with SessionLocal2() as db2:
+        svc2 = OpsRunService(db2, cfg=cfg2, provider=provider2)
+        detail2 = svc2.create_run(_base_request())
+        assert detail2.status == "needs_human_edit"
+        assert any(v.code == "numeric_in_free_text" for v in detail2.latest_violations)

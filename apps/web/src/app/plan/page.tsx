@@ -134,6 +134,7 @@ export default function PlanPage() {
   // Stale-response guards
   const runReqIdRef = useRef(0);
   const simReqIdRef = useRef(0);
+  const policyRef = useRef<OpsPolicy | null>(null);
 
   const parseSourceKey = (
     key: string
@@ -186,7 +187,7 @@ export default function PlanPage() {
         const detail = await fetchOpsRunDetail(runId);
         if (reqId !== runReqIdRef.current) return;
         setActiveRun(detail);
-        syncControlsFromRun(detail, polOverride ?? policy);
+        syncControlsFromRun(detail, polOverride ?? policyRef.current);
       } catch (err) {
         if (reqId !== runReqIdRef.current) return;
         setError(
@@ -194,7 +195,7 @@ export default function PlanPage() {
         );
       }
     },
-    [policy, syncControlsFromRun]
+    [syncControlsFromRun]
   );
 
   useEffect(() => {
@@ -203,6 +204,7 @@ export default function PlanPage() {
     Promise.all([fetchOpsPolicy(), fetchTrendSources(), fetchOpsRuns(30)])
       .then(([pol, src, runList]) => {
         if (!active) return;
+        policyRef.current = pol;
         setPolicy(pol);
         setSources(src);
         setRuns(runList.runs);

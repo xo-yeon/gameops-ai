@@ -329,3 +329,15 @@
   - `docs/04-next-instructions.md` 체크리스트 1-6 완료 표시.
 - 검증: `pytest -q` **77 passed** (`test_trends.py`, `test_proposals.py` 1-6 회귀 포함). 실제 AI 호출 0건.
 - 미수행: 1-7 테스트 보강·완료 기준 확인(E2E 브라우저), STATUS/HANDOFF 갱신, 푸시(1단계 완료 후 Claude 검증 대기).
+
+## 2026-12-07 · 1-7 완료 및 1단계 종료 (테스트 12종 보강 · `/plan` E2E 브라우저 검증 · Claude 검증 대기)
+
+- 변경:
+  - `apps/api/tests/test_ops_graph.py`: 유저 공지 본문 직접 숫자 차단(`numeric_in_free_text`) 및 `needs_human_edit` 상태에서 잘못된 `approve` 전이 409 테스트 보강(지시서 1-7 12개 항목 전체 커버).
+  - `apps/web/src/app/plan/page.tsx`: 브라우저 E2E 검증 중 발견한 초기 마운트 `useEffect` 무한 재호출 결함(`loadRunDetail`의 `policy` 의존성 순환)을 `policyRef`로 수정.
+  - `docs/04-next-instructions.md` 체크리스트 1-7 완료 표시, `STATUS.md`·`HANDOFF.md`를 **1단계 완료 · Claude 검증 대기** 상태로 갱신.
+- 검증:
+  - 백엔드 `pytest -v`: **77/77 통과** (1-7 12개 시나리오, 정책 11종 위반, Alembic `0001↔0007` 왕복, Mock Ops 멱등·재시도·409, 1-6 회귀 포함).
+  - 프론트엔드: `npm run typecheck` 및 `npm run build`(13개 라우트, `/plan` 포함) 통과, `git diff --check` 통과.
+  - `ego-browser`(격리 포트 `8108` 가짜 제공자 / `3108` `.next-3108`, 실제 Claude 호출 0건): `/plan` 접속 → "시연 시작" → `per_user_value_exceeded` 차단·1회 재작성(`승인 대기 (interrupt)`) → 단계별 `ms`·토큰·원화 비용 표시 → 유저 공지 탭 → 보석 슬라이더 `150개` 실시간 `/simulate`(미저장) → 승인(내보내기 잠금 해제) → 모의 운영 API 반영(`반영 완료`, 멱등 키 `ops-run-RUN-...`, 시도 1회, 감사 기록, 오류 0건) 10/10 통과. 임시 서버·DB 정리 완료.
+- 미수행: 원격 푸시(Claude 검증 통과 후 Claude가 수행), 실제 Claude 1단계 호출 평가(Claude 검증 항목), 2단계 착수(검증 통과 및 상세 작성 전 대기).
