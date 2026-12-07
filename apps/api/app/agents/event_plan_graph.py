@@ -22,6 +22,7 @@ from app.domain.ops_docs import (
     build_draft_user_prompt,
     extract_draft_free_text_fields,
     render_ops_documents,
+    validate_draft_plan_rules,
     verify_document_templates,
 )
 from app.domain.ops_policy import (
@@ -259,6 +260,12 @@ def build_event_plan_graph(runtime: EventPlanRuntime, checkpointer: Any):
             event_total_value_cap_override=request.event_total_budget_cap,
             free_text_fields=extract_draft_free_text_fields(draft_obj),
         )
+        violations.extend(
+            validate_draft_plan_rules(
+                draft_obj,
+                available_metric_ids=context.available_metric_ids,
+            )
+        )
         runtime.update_latest_draft_violations(run_id, violations)
 
         has_violations = len(violations) > 0
@@ -329,6 +336,12 @@ def build_event_plan_graph(runtime: EventPlanRuntime, checkpointer: Any):
             per_user_value_cap_override=request.per_user_budget_cap,
             event_total_value_cap_override=request.event_total_budget_cap,
             free_text_fields=extract_draft_free_text_fields(prev_draft),
+        )
+        prev_violations.extend(
+            validate_draft_plan_rules(
+                prev_draft,
+                available_metric_ids=context.available_metric_ids,
+            )
         )
         user_prompt = build_draft_user_prompt(
             request,

@@ -179,6 +179,10 @@ class _OpsRunRuntime:
         ]
         existing.extend(self.mock_ops_service.list_scheduled_event_refs())
 
+        available_metric_ids = [
+            m.metric_id for m in snap.metrics if m.available and m.latest_value is not None
+        ]
+
         ctx = OpsRunContextSnapshot(
             snapshot_id=snap.snapshot_id,
             world_name=snap.world_name,
@@ -192,6 +196,7 @@ class _OpsRunRuntime:
             currency_supply=sup_m.latest_value if sup_m else None,
             currency_sink=sink_m.latest_value if sink_m else None,
             purchase_amount_usd=purch_m.latest_value if purch_m else None,
+            available_metric_ids=available_metric_ids,
             existing_events=existing,
         )
         row = self._get_run_row(run_id)

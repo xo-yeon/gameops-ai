@@ -96,6 +96,16 @@ class OpsRunContextSnapshot(StrictModel):
     currency_supply: float | None
     currency_sink: float | None
     purchase_amount_usd: float | None
+    available_metric_ids: list[str] = Field(
+        default_factory=lambda: [
+            "dau",
+            "currency_supply",
+            "currency_sink",
+            "stage_failure_rate",
+            "purchase_count",
+            "purchase_amount_usd",
+        ]
+    )
     existing_events: list[ScheduledEventRef] = Field(default_factory=list)
 
 

@@ -390,3 +390,17 @@
 - 추가: 실제 AI 출력을 회귀 테스트 입력으로 저장했다(`apps/api/tests/fixtures/stage1_real_outputs_2026-12-07.json`, 합성 데이터만 포함, 키·개인정보 없음).
 - 미수행: 브라우저 시연 흐름 확인(재검증 때 수행).
 - 다음: Antigravity 1-9 → Claude 재검증(저장된 출력으로 0원 확인).
+
+## 2026-12-07 · 1-9 완료 (Claude 2차 검증 지적 3건 수정 · 저장된 실제 출력 회귀 통과 · Claude 재검증 대기)
+
+- 변경:
+  - `apps/api/app/domain/ops_docs.py`:
+    - `validate_draft_plan_rules` 추가: 공지에 노출되는 초안 필드(`plan.participation_condition`)의 `NOTICE_SAFE_PLACEHOLDERS` 외 자리표시자를 `internal_placeholder_in_notice_field`로, 스냅샷 유효 지표 목록 밖 `plan.target_metric_id`를 `unknown_metric_id`로 차단.
+    - `EVENT_PLAN_PROMPT_VERSION`을 `event-plan-v3`로 상향하고 초안 프롬프트에 `participation_condition` 공지 안전 자리표시자 제한 및 `available_metric_ids` 안내 추가.
+    - `_substitute_placeholders`에 한국어 조사 5쌍(을/를, 이/가, 은/는, 와/과, 으로/로 — 끝 괄호·공백 제외, 한글 받침·숫자 발음·ㄹ 규칙 적용, 영문/기호 및 `이며`/`입니다` 등 비대상 어미 보존) 자동 보정 구현(내부 기획서·유저 공지 공통).
+    - `_sanitize_notice_markdown` 안전장치 추가: 렌더링 후 `user_notice_md`에 `{`·`}`가 남으면 안전한 코드 기본 문장으로 대체해 중괄호 노출을 원천 차단.
+  - `apps/api/app/agents/event_plan_graph.py`, `apps/api/app/schemas/ops_runs.py`, `apps/api/app/services/ops_run_service.py`: `OpsRunContextSnapshot.available_metric_ids` 저장 및 `validate_node`/`rewrite_node`에 `validate_draft_plan_rules` 연결.
+  - `apps/api/tests/test_ops_docs_1_9.py`: 조사 보정 전 케이스, 참여 조건 `{per_user_value}` 차단→1회 재작성 통과, 공지 중괄호 안전장치, 저장된 실제 Claude 출력(`stage1_real_outputs_2026-12-07.json`) 회귀 테스트(추가 AI 비용 0원) 추가.
+  - `docs/04-next-instructions.md` 1-9 완료 표시, `STATUS.md`·`HANDOFF.md` 갱신.
+- 검증: `pytest -v` **83/83 통과**, `apps/web` `npm run typecheck` 및 `npm run build`(13개 라우트) 통과, `git diff --check` 통과. 실제 AI 호출 0건.
+- 미수행: 원격 푸시(Claude 재검증 통과 후 Claude가 수행), 2단계 착수(재검증 통과 및 상세 작성 대기).
