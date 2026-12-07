@@ -19,6 +19,7 @@ from app.domain.trends import (
     build_trend_user_prompt,
     get_synthetic_trend_bundle,
     list_synthetic_trend_presets,
+    render_trend_briefing_placeholders,
     verify_trend_briefing,
 )
 from app.repositories.ai_repository import (
@@ -358,9 +359,11 @@ class TrendService:
                 f"지표 인용·수치 검증에 실패해 요약을 표시하지 않습니다: {exc}",
             ) from exc
 
+        rendered_briefing = render_trend_briefing_placeholders(snapshot, briefing)
+
         saved = self.ai_repo.complete_feature_call(
             ledger=ledger,
-            content_json=briefing.model_dump_json(),
+            content_json=rendered_briefing.model_dump_json(),
             input_tokens=result.input_tokens,
             output_tokens=result.output_tokens,
             actual_usd=actual_usd,

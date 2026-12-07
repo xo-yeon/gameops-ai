@@ -319,3 +319,13 @@
   - `docs/04-next-instructions.md` 체크리스트 1-5 완료 표시.
 - 검증: `apps/web` `npm run typecheck` 및 격리 빌드(`NEXT_DIST_DIR=.next-stage1-verify next build`, 13개 라우트 `/plan` 포함) 통과. `next-env.d.ts`·`tsconfig.json` 원복. 실제 AI 호출 0건.
 - 미수행: 1-6~1-7 구현, E2E 브라우저 검증, 푸시(1단계 완료 후 Claude 검증 대기).
+
+## 2026-12-07 · 1-6 완료 (기존 결함 2·3 수정: 동향 요약·제안 자유 문장 숫자 금지 및 자리표시자)
+
+- 변경:
+  - `apps/api/app/domain/trends.py`, `apps/api/app/services/trend_service.py`: `TREND_PROMPT_VERSION`을 `trend-briefing-v2`로 상향(기존 캐시 분리). `verify_trend_briefing`에서 자유 문장 숫자 금지(`check_numeric_in_free_text`, 등록 고유명사·실제 `patch_id`/`liveops_id` 허용)와 허용/자료없음 자리표시자 검증을 적용하고, 통과 후 `render_trend_briefing_placeholders`로 코드 계산값을 치환.
+  - `apps/api/app/domain/proposals.py`: `PROPOSAL_PROMPT_VERSION`을 `event-proposal-v2`로 상향(기존 캐시 분리). 정규식 블랙리스트를 제거하고 전 자유 문장 필드의 숫자 금지(`check_numeric_in_free_text`)로 우회 표현("15% 늘 것으로 보입니다" 등)을 차단.
+  - `apps/api/tests/test_trends.py`, `apps/api/tests/test_proposals.py`: v2 자리표시자·무숫자 검증 및 지어낸 숫자·자료없음 자리표시자·우회 예상 효과 표현 422 회귀 테스트 추가.
+  - `docs/04-next-instructions.md` 체크리스트 1-6 완료 표시.
+- 검증: `pytest -q` **77 passed** (`test_trends.py`, `test_proposals.py` 1-6 회귀 포함). 실제 AI 호출 0건.
+- 미수행: 1-7 테스트 보강·완료 기준 확인(E2E 브라우저), STATUS/HANDOFF 갱신, 푸시(1단계 완료 후 Claude 검증 대기).

@@ -194,22 +194,22 @@ def test_trend_ai_briefing_verification_cache_and_prompt_injection_guard() -> No
             stop_reason="end_turn",
             raw_text=json.dumps(
                 {
-                    "summary": "최근 일자 DAU 66명으로 직전 7일 평균 대비 크게 감소했고 스테이지 실패율이 58.0%로 상승했습니다.",
+                    "summary": "최근 일자 DAU는 {dau_latest}({dau_vs_7d})이며 스테이지 실패율은 {stage_failure_rate_latest}로 상승했습니다.",
                     "notable_changes": [
                         {
                             "metric_id": "dau",
                             "latest_value": 66.0,
                             "reference_value": 66.0,
-                            "change_description": "어제와 동일한 66명이며 직전 7일 평균 대비 하락 상태입니다.",
+                            "change_description": "어제와 동일한 {dau_latest}이며 직전 평균 대비 하락 상태입니다.",
                         },
                         {
                             "metric_id": "stage_failure_rate",
                             "latest_value": 58.0,
                             "reference_value": 58.0,
-                            "change_description": "v1.3.0 패치 이후 실패율이 58.0%로 높게 유지 중입니다.",
+                            "change_description": "v1.3.0 패치 이후 실패율이 {stage_failure_rate_latest}로 높게 유지 중입니다.",
                         },
                     ],
-                    "cause_hypotheses": ["가설: v1.3.0 패치의 챕터 3 난이도 변경 또는 로그인 오류"],
+                    "cause_hypotheses": ["가설: v1.3.0 패치의 Chapter-3 난이도 변경 또는 로그인 오류"],
                     "recommended_checks": ["v1.3.0 클라이언트 로그인 오류 로그 확인"],
                     "limitations": ["DAU 감소는 리텐션이나 이탈 원인의 확정이 아닙니다."],
                 },
@@ -222,13 +222,16 @@ def test_trend_ai_briefing_verification_cache_and_prompt_injection_guard() -> No
     provider = FakeTrendProvider(good_handler)
     client, SessionLocal = _setup_client(ai_enabled=True, provider=provider)
 
-    # First POST calls provider and caches
+    # First POST calls provider, renders placeholders from code values, and caches under v2
     r1 = client.post(
         "/api/v1/trends/briefing",
         json={"source_type": "synthetic", "source_id": "eval_activity_drop", "days": 14},
     )
     assert r1.status_code == 200
     assert r1.json()["metadata"]["cached"] is False
+    assert r1.json()["metadata"]["prompt_version"] == "trend-briefing-v2"
+    assert "66명" in r1.json()["briefing"]["summary"]
+    assert "58%" in r1.json()["briefing"]["summary"]
     assert len(provider.calls) == 1
 
     # Second POST hits cache -> 0 new calls
@@ -319,11 +322,11 @@ def test_trend_ai_briefing_verification_cache_and_prompt_injection_guard() -> No
             stop_reason="end_turn",
             raw_text=json.dumps(
                 {
-                    "summary": "집계 일수가 2일뿐이어서 동향 변화를 판단하기에 자료가 부족합니다.",
+                    "summary": "집계 일수가 {window_days}뿐이어서 동향 변화를 판단하기에 자료가 부족합니다.",
                     "notable_changes": [],
                     "cause_hypotheses": [],
-                    "recommended_checks": ["최소 3일 이상의 완료 일자를 확보한 뒤 다시 집계하세요."],
-                    "limitations": ["자료 부족으로 직전 7일 평균 대비 판단 불가"],
+                    "recommended_checks": ["충분한 완료 일자를 확보한 뒤 다시 집계하세요."],
+                    "limitations": ["자료 부족으로 직전 평균 대비 판단 불가"],
                 },
                 ensure_ascii=False,
             ),
@@ -332,10 +335,72 @@ def test_trend_ai_briefing_verification_cache_and_prompt_injection_guard() -> No
         )
     )
     client_insuf_ok, _ = _setup_client(ai_enabled=True, provider=honest_provider)
+    r_ok = client_insuf_ok.post(
+        "/api/v1/trends/briefing",
+        json={"source_type": "synthetic", "source_id": "eval_insufficient", "days": 14},
+    )
+    assert r_ok.status_code == 200
+    assert "2일" in r_ok.json()["briefing"]["summary"]
+
+
+def test_trend_briefing_rejects_fabricated_numbers_in_summary_and_unavailable_placeholder() -> None:
+    # 1. Even with matching notable_changes, fabricated digits in summary must fail 422
+    fab_provider = FakeTrendProvider(
+        lambda _m, _p: ProviderCallResult(
+            stop_reason="end_turn",
+            raw_text=json.dumps(
+                {
+                    "summary": "DAU가 9999명으로 폭등했고 매출이 40% 상승했습니다.",
+                    "notable_changes": [
+                        {
+                            "metric_id": "dau",
+                            "latest_value": 66.0,
+                            "reference_value": 66.0,
+                            "change_description": "하락 유지",
+                        }
+                    ],
+                    "cause_hypotheses": ["가설"],
+                    "recommended_checks": ["확인"],
+                    "limitations": ["한계"],
+                },
+                ensure_ascii=False,
+            ),
+            input_tokens=800,
+            output_tokens=200,
+        )
+    )
+    client_fab, _ = _setup_client(ai_enabled=True, provider=fab_provider)
     assert (
-        client_insuf_ok.post(
+        client_fab.post(
             "/api/v1/trends/briefing",
-            json={"source_type": "synthetic", "source_id": "eval_insufficient", "days": 14},
+            json={"source_type": "synthetic", "source_id": "eval_activity_drop", "days": 14},
         ).status_code
-        == 200
+        == 422
+    )
+
+    # 2. Placeholder referencing unavailable metric (event_participation_rate) must fail 422
+    unavail_provider = FakeTrendProvider(
+        lambda _m, _p: ProviderCallResult(
+            stop_reason="end_turn",
+            raw_text=json.dumps(
+                {
+                    "summary": "이벤트 참여율은 {event_participation_rate_latest}입니다.",
+                    "notable_changes": [],
+                    "cause_hypotheses": ["가설"],
+                    "recommended_checks": ["확인"],
+                    "limitations": ["한계"],
+                },
+                ensure_ascii=False,
+            ),
+            input_tokens=800,
+            output_tokens=200,
+        )
+    )
+    client_unavail, _ = _setup_client(ai_enabled=True, provider=unavail_provider)
+    assert (
+        client_unavail.post(
+            "/api/v1/trends/briefing",
+            json={"source_type": "synthetic", "source_id": "eval_activity_drop", "days": 14},
+        ).status_code
+        == 422
     )

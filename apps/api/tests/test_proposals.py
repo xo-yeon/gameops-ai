@@ -62,27 +62,27 @@ def _setup_client(*, ai_enabled: bool = True, provider=None):
 def _valid_proposals_payload() -> str:
     return json.dumps(
         {
-            "summary": "최근 DAU 하락과 챕터 3 스테이지 실패율 상승 구간을 겨냥한 운영 검토용 이벤트 초안 2건입니다.",
+            "summary": "최근 DAU 하락과 Chapter-3 스테이지 실패율 상승 구간을 겨냥한 운영 검토용 이벤트 초안입니다.",
             "insufficient_data": False,
             "proposals": [
                 {
                     "proposal_id": "PROP-1",
                     "event_type": "stage_support",
-                    "title": "챕터 3 도전 지원 버프 이벤트",
-                    "target_segment": "챕터 3 정체 유저",
+                    "title": "Chapter-3 도전 지원 버프 이벤트",
+                    "target_segment": "Chapter-3 정체 유저",
                     "duration_days": 5,
                     "target_metric_id": "stage_failure_rate",
                     "evidence_metric_ids": ["stage_failure_rate", "dau"],
                     "evidence_event_ids": ["LOP-002"],
-                    "rationale": "v1.3.0 이후 스테이지 실패율 상승이 관측되었으며, 과거 LOP-002(챕터 3 클리어 응원 주간) 운영 형식을 참고했습니다.",
+                    "rationale": "v1.3.0 이후 스테이지 실패율 상승이 관측되었으며, 과거 LOP-002(Chapter-3 클리어 응원 주간) 운영 형식을 참고했습니다.",
                     "risks": ["과도한 버프 적용 시 밸런스 체감 저하 가능"],
-                    "verification_plan": "이벤트 기간과 직전 동일 요일의 챕터 3 실패율과 시도 횟수를 함께 모니터링합니다.",
+                    "verification_plan": "이벤트 기간과 직전 동일 요일의 Chapter-3 실패율과 시도 횟수를 함께 모니터링합니다.",
                 },
                 {
                     "proposal_id": "PROP-2",
                     "event_type": "login_bonus",
                     "title": "주말 복귀 출석 지원",
-                    "target_segment": "최근 3일 미접속 유저",
+                    "target_segment": "최근 단기 미접속 유저",
                     "duration_days": 3,
                     "target_metric_id": "dau",
                     "evidence_metric_ids": ["dau"],
@@ -198,6 +198,10 @@ def test_proposals_reject_forecast_numbers_unknown_event_id_and_unavailable_metr
         lambda p: p.__setitem__("summary", "이 제안으로 DAU가 예상 +15% 상승할 전망입니다."),
         # 5. Forecast number in risks
         lambda p: p["proposals"][0].__setitem__("risks", ["기대 10~20% 상승 미달 가능"]),
+        # 6. Non-regex phrasing ("15% 늘 것으로 보입니다") — fixed in 1-6 via free-text numeric ban
+        lambda p: p["proposals"][0].__setitem__(
+            "rationale", "접속 유저가 15% 늘 것으로 보입니다."
+        ),
     ]
 
     for mutate in bad_cases:
