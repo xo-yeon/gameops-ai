@@ -300,3 +300,12 @@
   - `docs/04-next-instructions.md` 체크리스트 1-3 완료 표시.
 - 검증: `pytest -q` **74 passed** (`test_mock_ops.py` 3개 포함). 실제 AI 호출 0건.
 - 미수행: 1-4~1-7 구현, 푸시(1단계 완료 후 Claude 검증 대기).
+
+## 2026-12-07 · 1-4 완료 (운영 요청 REST API v1)
+
+- 변경:
+  - `apps/api/app/api/v1/ops_runs.py`: `GET /api/v1/ops-runs/policy`, `POST /api/v1/ops-runs`, `GET /api/v1/ops-runs`, `GET /api/v1/ops-runs/{run_id}`, `POST /api/v1/ops-runs/{run_id}/drafts`, `POST /api/v1/ops-runs/{run_id}/simulate`, `POST /api/v1/ops-runs/{run_id}/decision`, `POST /api/v1/ops-runs/{run_id}/apply`, `GET /api/v1/ops-runs/{run_id}/export?doc=notice|plan` 구현 및 `router.py` 등록.
+  - `apps/api/tests/test_ops_runs_api.py`: 전체 라이프사이클, 시뮬레이션 미저장 확인, 승인 전 반영·내보내기 409, 잘못된 상태 전이 409, 반려 종료, `<untrusted_input>` 지시문 주입 방어 검증 추가.
+  - `docs/04-next-instructions.md` 체크리스트 1-4 완료 표시.
+- 검증: `pytest -q` **76 passed** (`test_ops_runs_api.py` 포함). 실제 AI 호출 0건.
+- 미수행: 1-5~1-7 구현, 푸시(1단계 완료 후 Claude 검증 대기).
