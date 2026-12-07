@@ -603,3 +603,247 @@ export interface ProposalContextResponse {
   decisions: ProposalDecisionRecord[];
   ai_status: AiStatusResponse;
 }
+
+// Stage 1: Ops Policy, LangGraph Runs, Mock Ops
+export type OpsRunStatus =
+  | "collecting"
+  | "drafting"
+  | "validating"
+  | "needs_human_edit"
+  | "awaiting_approval"
+  | "approved"
+  | "rejected"
+  | "applying"
+  | "applied"
+  | "apply_failed";
+
+export interface PolicyItem {
+  item_id: string;
+  name: string;
+  value: number;
+  max_per_user_per_event: number;
+  usable_min_level: number;
+}
+
+export interface SegmentRule {
+  label: string;
+  guaranteed_min_level: number;
+  estimated_dau_ratio: number;
+}
+
+export interface OpsPolicy {
+  schema_version: string;
+  source: string;
+  currency_unit: string;
+  items: PolicyItem[];
+  per_user_value_cap: number;
+  event_total_value_cap: number;
+  max_duration_days: number;
+  max_concurrent_events: number;
+  no_overlap_same_kind: boolean;
+  segments: string[];
+  segment_rules: Record<string, SegmentRule>;
+  event_kinds: string[];
+  numeric_proper_nouns: string[];
+}
+
+export interface RewardGrantItem {
+  item_id: string;
+  qty_per_user: number;
+}
+
+export interface OpsEventConfig {
+  event_kind: string;
+  segment: string;
+  start_day: number;
+  end_day: number;
+  rewards: RewardGrantItem[];
+  reward_multiplier: number;
+}
+
+export interface PolicyViolation {
+  code: string;
+  field: string;
+  message: string;
+  limit: number | string | null;
+  actual: number | string | null;
+}
+
+export interface RewardTableRow {
+  item_id: string;
+  item_name: string;
+  qty_per_user: number;
+  unit_value: number;
+  per_user_value: number;
+  estimated_target_users: number;
+  total_value: number;
+  source: string;
+  needs_confirmation: boolean;
+}
+
+export interface RewardComputation {
+  currency_unit: string;
+  segment: string;
+  segment_label: string;
+  estimated_target_users: number;
+  estimated_dau_basis: number;
+  segment_ratio: number;
+  per_user_total_value: number;
+  event_total_value: number;
+  rows: RewardTableRow[];
+  needs_confirmation: boolean;
+  source_note: string;
+}
+
+export interface OpsRunCreateRequest {
+  kind?: "event_plan";
+  event_kind: string;
+  goal_memo: string;
+  segment: string;
+  start_day: number;
+  duration_days: number;
+  per_user_budget_cap: number | null;
+  event_total_budget_cap: number | null;
+  source_type: "synthetic" | "datalab";
+  source_id: string;
+  window_days: number;
+  demo_mode?: boolean;
+}
+
+export interface OpsDraftPlanFields {
+  background: string;
+  target_metric_id: string;
+  target_description: string;
+  participation_condition: string;
+  risks: string[];
+  success_check_plan: string;
+  prelaunch_checklist: string[];
+}
+
+export interface OpsDraftContent {
+  plan: OpsDraftPlanFields;
+  config: OpsEventConfig;
+}
+
+export interface OpsDraftVersionItem {
+  id: number;
+  version: number;
+  author: "ai" | "human";
+  content: OpsDraftContent;
+  violations: PolicyViolation[];
+  created_at_utc: string;
+}
+
+export interface OpsRunStepItem {
+  id: number;
+  step: string;
+  status: string;
+  started_at_utc: string;
+  ended_at_utc: string;
+  duration_ms: number;
+  ai_ledger_id: number | null;
+  error_code: string | null;
+  input_tokens: number | null;
+  output_tokens: number | null;
+  estimated_krw: number | null;
+}
+
+export interface OpsRenderedDocuments {
+  author: "ai" | "code_template";
+  templates: {
+    internal_plan_summary: string;
+    internal_plan_body: string;
+    user_notice_title: string;
+    user_notice_body: string;
+    user_notice_cautions: string[];
+  };
+  internal_plan_md: string;
+  user_notice_md: string;
+  placeholders_resolved: Record<string, string>;
+}
+
+export interface OpsApplyResult {
+  idempotency_key: string;
+  attempts: number;
+  status: "applied" | "apply_failed";
+  mock_event_id: number | null;
+  applied_at_utc: string | null;
+  error_message: string | null;
+}
+
+export interface OpsAuditLogItem {
+  id: number;
+  actor_label: string;
+  action: string;
+  note: string;
+  created_at_utc: string;
+}
+
+export interface OpsRunContextSnapshot {
+  snapshot_id: string;
+  world_name: string;
+  latest_utc_date: string | null;
+  latest_day_index: number;
+  window_days: number;
+  baseline_dau: number;
+  latest_dau: number | null;
+  dau_avg_7d: number | null;
+  stage_failure_rate: number | null;
+  currency_supply: number | null;
+  currency_sink: number | null;
+  purchase_amount_usd: number | null;
+  existing_events: {
+    event_id: string;
+    event_kind: string;
+    title: string;
+    start_day: number;
+    end_day: number;
+  }[];
+}
+
+export interface OpsRunSummaryItem {
+  run_id: string;
+  kind: string;
+  status: OpsRunStatus;
+  source_type: string;
+  source_id: string;
+  snapshot_id: string | null;
+  event_kind: string;
+  segment: string;
+  rewrite_count: number;
+  total_ai_krw: number;
+  created_at_utc: string;
+  updated_at_utc: string;
+}
+
+export interface OpsRunDetailResponse {
+  run_id: string;
+  kind: string;
+  status: OpsRunStatus;
+  request: OpsRunCreateRequest;
+  source_type: string;
+  source_id: string;
+  snapshot_id: string | null;
+  rewrite_count: number;
+  context: OpsRunContextSnapshot | null;
+  steps: OpsRunStepItem[];
+  drafts: OpsDraftVersionItem[];
+  latest_violations: PolicyViolation[];
+  reward_table: RewardComputation | null;
+  documents: OpsRenderedDocuments | null;
+  apply_result: OpsApplyResult | null;
+  audit_log: OpsAuditLogItem[];
+  total_input_tokens: number;
+  total_output_tokens: number;
+  total_ai_krw: number;
+  total_duration_ms: number;
+  ai_status: AiStatusResponse;
+  created_at_utc: string;
+  updated_at_utc: string;
+}
+
+export interface OpsSimulateResponse {
+  passed: boolean;
+  violations: PolicyViolation[];
+  reward_table: RewardComputation;
+}

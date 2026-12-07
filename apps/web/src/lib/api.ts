@@ -8,6 +8,12 @@ import type {
   FixtureSummary,
   HealthResponse,
   ObservationInput,
+  OpsDraftContent,
+  OpsPolicy,
+  OpsRunCreateRequest,
+  OpsRunDetailResponse,
+  OpsRunSummaryItem,
+  OpsSimulateResponse,
   ProposalContextResponse,
   ProposalDecisionRecord,
   ProposalDecisionType,
@@ -307,4 +313,102 @@ export function submitProposalDecision(body: {
     method: "POST",
     body: JSON.stringify(body),
   });
+}
+
+// Stage 1: Ops Runs & Policy API
+export function fetchOpsPolicy(): Promise<OpsPolicy> {
+  return requestJson<OpsPolicy>("/api/v1/ops-runs/policy");
+}
+
+export function fetchOpsRuns(limit = 50): Promise<{ runs: OpsRunSummaryItem[] }> {
+  return requestJson<{ runs: OpsRunSummaryItem[] }>(
+    `/api/v1/ops-runs?limit=${limit}`
+  );
+}
+
+export function fetchOpsRunDetail(runId: string): Promise<OpsRunDetailResponse> {
+  return requestJson<OpsRunDetailResponse>(
+    `/api/v1/ops-runs/${encodeURIComponent(runId)}`
+  );
+}
+
+export function createOpsRun(
+  body: OpsRunCreateRequest
+): Promise<OpsRunDetailResponse> {
+  return requestJson<OpsRunDetailResponse>("/api/v1/ops-runs", {
+    method: "POST",
+    body: JSON.stringify(body),
+  });
+}
+
+export function saveOpsRunDraft(
+  runId: string,
+  body: { actor_label: string; note: string; content: OpsDraftContent }
+): Promise<OpsRunDetailResponse> {
+  return requestJson<OpsRunDetailResponse>(
+    `/api/v1/ops-runs/${encodeURIComponent(runId)}/drafts`,
+    {
+      method: "POST",
+      body: JSON.stringify(body),
+    }
+  );
+}
+
+export function simulateOpsRunRewards(
+  runId: string,
+  body: {
+    segment?: string;
+    start_day?: number;
+    end_day?: number;
+    rewards: { item_id: string; qty_per_user: number }[];
+    reward_multiplier?: number;
+    estimated_target_users?: number;
+  }
+): Promise<OpsSimulateResponse> {
+  return requestJson<OpsSimulateResponse>(
+    `/api/v1/ops-runs/${encodeURIComponent(runId)}/simulate`,
+    {
+      method: "POST",
+      body: JSON.stringify(body),
+    }
+  );
+}
+
+export function submitOpsRunDecision(
+  runId: string,
+  body: {
+    action: "approve" | "reject" | "request_changes";
+    actor_label: string;
+    note: string;
+  }
+): Promise<OpsRunDetailResponse> {
+  return requestJson<OpsRunDetailResponse>(
+    `/api/v1/ops-runs/${encodeURIComponent(runId)}/decision`,
+    {
+      method: "POST",
+      body: JSON.stringify(body),
+    }
+  );
+}
+
+export function applyOpsRun(
+  runId: string,
+  body: { actor_label: string; note: string }
+): Promise<OpsRunDetailResponse> {
+  return requestJson<OpsRunDetailResponse>(
+    `/api/v1/ops-runs/${encodeURIComponent(runId)}/apply`,
+    {
+      method: "POST",
+      body: JSON.stringify(body),
+    }
+  );
+}
+
+export function getOpsRunExportUrl(
+  runId: string,
+  doc: "notice" | "plan",
+  actorLabel = "liveops-lead"
+): string {
+  const qs = new URLSearchParams({ doc, actor_label: actorLabel });
+  return `${API_BASE}/api/v1/ops-runs/${encodeURIComponent(runId)}/export?${qs.toString()}`;
 }

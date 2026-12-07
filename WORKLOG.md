@@ -309,3 +309,13 @@
   - `docs/04-next-instructions.md` 체크리스트 1-4 완료 표시.
 - 검증: `pytest -q` **76 passed** (`test_ops_runs_api.py` 포함). 실제 AI 호출 0건.
 - 미수행: 1-5~1-7 구현, 푸시(1단계 완료 후 Claude 검증 대기).
+
+## 2026-12-07 · 1-5 완료 (화면 `/plan` 및 사이드바 "기획" 메뉴)
+
+- 변경:
+  - `apps/web/src/components/AppShell.tsx`: 사이드바에 "기획"(`/plan`) 항목 추가.
+  - `apps/web/src/types/gameops.ts`, `apps/web/src/lib/api.ts`: 1단계 정책·실행·시뮬레이션·수정·승인·반영·내보내기 타입 및 API 클라이언트 추가.
+  - `apps/web/src/app/plan/page.tsx`: 운영 요청 입력 폼, "시연 시작" 버튼(예산 초과 → 차단·재작성 흐름), 좌측 단계·소요 시간·AI 여부·토큰·원화 비용 추적, 우측 위반 항목 빨간 카드 및 v1 vs 최신본 초안 비교, 보상 수량·대상자 수 슬라이더 실시간 `/simulate`(미저장) 및 "수정 저장"(`/drafts`), 내부 기획서·유저 공지 2종 미리보기(출처·AI 작성 표시), 승인·수정 요청·반려 및 승인 전 반영/내보내기 잠금, 반영 결과(멱등 키·시도 횟수)·감사 기록, `requestIdRef` 스테일 응답 가드 구현.
+  - `docs/04-next-instructions.md` 체크리스트 1-5 완료 표시.
+- 검증: `apps/web` `npm run typecheck` 및 격리 빌드(`NEXT_DIST_DIR=.next-stage1-verify next build`, 13개 라우트 `/plan` 포함) 통과. `next-env.d.ts`·`tsconfig.json` 원복. 실제 AI 호출 0건.
+- 미수행: 1-6~1-7 구현, E2E 브라우저 검증, 푸시(1단계 완료 후 Claude 검증 대기).

@@ -2,6 +2,7 @@
 
 import {
   Activity,
+  ClipboardCheck,
   Coins,
   Database,
   FileText,
@@ -53,6 +54,7 @@ const NAV_SECTIONS: NavSection[] = [
   {
     title: "동향 · 라이브옵스",
     items: [
+      { href: "/plan", label: "기획", icon: ClipboardCheck },
       { href: "/trends", label: "일일 동향 브리핑", icon: TrendingUp },
       { href: "/proposals", label: "이벤트 제안", icon: Lightbulb },
     ],
